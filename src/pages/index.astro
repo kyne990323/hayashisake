@@ -1,11 +1,13 @@
 ---
+import Hills from '../components/Hills.astro';
 import '../styles/site.css';
+import '../styles/scroll.css';
 
 const themes = ['Washi', 'Cedar', 'Indigo'];
 const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
 ---
 <!doctype html>
-<html lang="en" id="top" data-theme="washi">
+<html lang="en" id="top" data-theme="cedar">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,7 +16,7 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
     <meta name="description" content="Japanese sake, food pairings and small gatherings around a shared table." />
     <script is:inline>
       const choice = new URLSearchParams(location.search).get('theme');
-      if (choice === 'cedar' || choice === 'indigo') document.documentElement.dataset.theme = choice;
+      if (choice === 'washi' || choice === 'indigo') document.documentElement.dataset.theme = choice;
     </script>
   </head>
   <body>
@@ -32,7 +34,7 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
           <span class="theme-label" aria-hidden="true">Theme</span>
           {themes.map(name => (
             <button type="button" data-choice={name.toLowerCase()} aria-label={name + ' theme'}
-              aria-pressed={name === 'Washi' ? 'true' : 'false'}>
+              aria-pressed={name === 'Cedar' ? 'true' : 'false'}>
               <span class="sample"></span><span class="tip" aria-hidden="true">{name}</span>
             </button>
           ))}
@@ -41,63 +43,111 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
           <span></span><span></span>
         </button>
       </div>
+      <div class="progress" aria-hidden="true"></div>
     </header>
     <main>
-      <section class="hero" aria-labelledby="title">
-        <div class="frame intro">
-          <div class="eyebrow" lang="ja">日本酒の会</div>
-          <h1 id="title">Hayashi <em>Sake Club</em></h1>
-          <p>We explore Japanese sake over a shared meal,<br class="wide" /> one bottle at a time.</p>
-          <a class="link" href="#about">Discover the club <span class="arrow" aria-hidden="true"></span></a>
-        </div>
-        <div class="landscape" aria-hidden="true">
-          <div class="sun"></div>
-          <div class="hills">
-            {['far','near','shore'].map((layer) => (
-              <div class={'ridge ' + layer}>
-                {Array.from({length: 32}, (_, i) => <i style={'--i:' + i}></i>)}
-              </div>
-            ))}
+      <section class="scene" aria-labelledby="title">
+        <div class="panel hero">
+          <div class="frame intro">
+            <div class="eyebrow" lang="ja">日本酒の会</div>
+            <h1 id="title">Hayashi <em>Sake Club</em></h1>
+            <p>We explore Japanese sake over a shared meal,<br class="wide" /> one bottle at a time.</p>
+            <a class="link" href="#about">Discover the club <span class="arrow" aria-hidden="true"></span></a>
+          </div>
+          <div class="landscape" aria-hidden="true">
+            <div class="sun"></div>
+            <Hills />
           </div>
         </div>
       </section>
-      <section class="chapter frame" id="about" aria-labelledby="club-heading">
-        <h2 class="label" id="club-heading"><span>01</span> The club</h2>
-        <div>
-          <h3>What changes after the first bite?</h3>
-          <p>We start with a sip of sake on its own. Then we try it with a bite of food and pass the dish around. Someone picks up a hint of pear. Someone else tastes rice. That’s when the conversation begins.</p>
-          <p>Whether you’re learning to read your first label or have a favorite brewery, there’s a place for you at the table.</p>
+
+      <section class="scene" id="about" aria-labelledby="club-heading">
+        <div class="panel">
+          <div class="chapter frame">
+            <div class="art water" aria-hidden="true">
+              <div class="drop"></div>
+              <div class="ripples">
+                {Array.from({ length: 18 }, (_, i) => <i style={'--i:' + i}></i>)}
+              </div>
+            </div>
+            <div class="copy">
+              <h2 class="label" id="club-heading"><span>01</span> The club</h2>
+              <h3>What changes after <em>the first bite?</em></h3>
+              <p>We start with a sip of sake on its own. Then we try it with a bite of food and pass the dish around. Someone picks up a hint of pear. Someone else tastes rice. That’s when the conversation begins.</p>
+              <p>Whether you’re learning to read your first label or have a favorite brewery, there’s a place for you at the table.</p>
+              <a class="link" href="#sake">Explore the sake <span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </div>
         </div>
       </section>
-      <section class="chapter frame" id="sake" aria-labelledby="sake-heading">
-        <h2 class="label" id="sake-heading"><span>02</span> Sake notes</h2>
-        <article>
-          <h3>Ohmine 3 Grain <em>Yamadanishiki</em></h3>
-          <p class="byline"><span lang="ja">大嶺 3粒 山田錦</span> <span>Ohmine Shuzou, Yamaguchi</span></p>
-          <details>
-            <summary>Tasting note &amp; pairing</summary>
-            <p>Ohmine describes Muscat grape and pineapple on the first sip, with a touch of matcha bitterness at the finish. Try a slice of sea bream sashimi between sips. Which flavor lingers?</p>
-          </details>
-        </article>
+
+      <section class="scene" id="sake" aria-labelledby="sake-heading">
+        <div class="panel">
+          <div class="chapter frame">
+            <article class="copy">
+              <h2 class="label" id="sake-heading"><span>02</span> Sake notes</h2>
+              <h3>Ohmine 3 Grain <em>Yamadanishiki</em></h3>
+              <p class="byline"><span lang="ja">大嶺 3粒 山田錦</span> <span>Ohmine Shuzou, Yamaguchi</span></p>
+              <details>
+                <summary>Tasting note &amp; pairing</summary>
+                <p>Ohmine describes Muscat grape and pineapple on the first sip, with a touch of matcha bitterness at the finish. Try a slice of sea bream sashimi between sips. Which flavor lingers?</p>
+              </details>
+              <a class="link" href="#gallery">View the gallery <span class="arrow" aria-hidden="true"></span></a>
+            </article>
+            <div class="art alcove" aria-hidden="true">
+              <div class="halo"></div>
+              <div class="bottle"><i></i></div>
+              <div class="cup"></div>
+            </div>
+          </div>
+        </div>
       </section>
-      <section class="chapter frame" id="gallery" aria-labelledby="gallery-heading">
-        <h2 class="label" id="gallery-heading"><span>03</span> Gallery</h2>
-        <div><h3>At the table</h3><p>Our first collection of photographs from the club will appear here.</p></div>
+
+      <section class="scene" id="gallery" aria-labelledby="gallery-heading">
+        <div class="panel panorama">
+          <div class="copy frame">
+            <h2 class="label" id="gallery-heading"><span>03</span> Gallery</h2>
+            <h3>At the <em>table</em></h3>
+            <p>Our first collection of photographs from the club will appear here.</p>
+            <a class="link" href="#gatherings">Upcoming gatherings <span class="arrow" aria-hidden="true"></span></a>
+          </div>
+          <Hills />
+        </div>
       </section>
-      <section class="chapter frame" id="gatherings" aria-labelledby="gatherings-heading">
-        <h2 class="label" id="gatherings-heading"><span>04</span> Gatherings</h2>
-        <div><h3>The next tasting</h3><p>We’ll share the date, the pairings and how to join us once the next gathering is confirmed.</p></div>
+
+      <section class="scene" id="gatherings" aria-labelledby="gatherings-heading">
+        <div class="panel">
+          <div class="chapter frame">
+            <div class="art orbits" aria-hidden="true">
+              <div></div><div></div>
+            </div>
+            <div class="copy">
+              <h2 class="label" id="gatherings-heading"><span>04</span> Gatherings</h2>
+              <h3>The next <em>tasting</em></h3>
+              <p>We’ll share the date, the pairings and how to join us once the next gathering is confirmed.</p>
+              <a class="link" href="#contact">Contact <span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </div>
       </section>
-      <section class="chapter frame" id="contact" aria-labelledby="contact-heading">
-        <h2 class="label" id="contact-heading"><span>05</span> Contact</h2>
-        <div><h3>A note to the host</h3><p>Curious about a bottle or interested in joining a tasting? Our club email will be listed here soon.</p></div>
+
+      <section class="scene" id="contact" aria-labelledby="contact-heading">
+        <div class="panel">
+          <div class="copy frame">
+            <h2 class="label" id="contact-heading"><span>05</span> Contact</h2>
+            <h3>A note to <em>the host</em></h3>
+            <p>Curious about a bottle or interested in joining a tasting? Our club email will be listed here soon.</p>
+          </div>
+          <footer class="frame">
+            <span>Hayashi Sake Club</span>
+            <a href="#top" class="link">Back to top <span class="arrow" aria-hidden="true"></span></a>
+          </footer>
+        </div>
       </section>
     </main>
-    <footer class="frame">
-      <span>Hayashi Sake Club</span>
-      <a href="#top" class="link">Back to top <span class="arrow" aria-hidden="true"></span></a>
-    </footer>
     <script>
+      import '../scripts/scroll';
+
       const root = document.documentElement;
       const swatches = document.querySelectorAll<HTMLButtonElement>('[data-choice]');
       function showSelection() {
@@ -118,7 +168,7 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
       });
       window.addEventListener('popstate', () => {
         const name = new URL(location.href).searchParams.get('theme');
-        root.dataset.theme = (name === 'cedar' || name === 'indigo') ? name : 'washi';
+        root.dataset.theme = (name === 'washi' || name === 'indigo') ? name : 'cedar';
         showSelection();
       });
 

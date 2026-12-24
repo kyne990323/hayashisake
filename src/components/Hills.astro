@@ -1,0 +1,7 @@
+<div class="hills" aria-hidden="true">
+  {['far', 'near', 'shore'].map((layer) => (
+    <div class={'ridge ' + layer}>
+      {Array.from({ length: 32 }, (_, i) => <i style={'--i:' + i}></i>)}
+    </div>
+  ))}
+</div>

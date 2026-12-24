@@ -8,6 +8,8 @@
 
 ## Website plan
 
+Cedar is the default theme. Each section covers the previous one as you scroll. The navigation tracks the current section. With reduced motion enabled, the site uses a normal scrolling layout without pinning or parallax.
+
 The homepage brings together five sections. The gallery, event calendar and host email are placeholders for now.
 
 | Section | Content |
@@ -31,7 +33,7 @@ npm ci
 npm run dev
 ```
 
-Open the development URL ending in `/hayashisake/`. Edit the content and controls in `src/pages/index.astro` and the theme variables in `src/styles/site.css`. The sample sake note draws on [Ohmine’s description and pairing suggestions](https://store.ohmine.jp/products/137165036).
+Open the development URL ending in `/hayashisake/`. Edit the content and controls in `src/pages/index.astro` and the theme variables in `src/styles/site.css`. Panel styles live in `src/styles/scroll.css` and scroll behavior in `src/scripts/scroll.ts`. The sample sake note draws on [Ohmine’s description and pairing suggestions](https://store.ohmine.jp/products/137165036).
 
 ## Publishing
 

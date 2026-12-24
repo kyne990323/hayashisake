@@ -12,6 +12,7 @@
   --mincho: "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif;
   --edge: clamp(24px, 6vw, 110px);
   --bar: clamp(76px, 7vw, 106px);
+  --screen: calc(100svh - var(--bar) - 1px);
   --rule: color-mix(in srgb, var(--ink) 19%, transparent);
 }
 [data-theme="cedar"] {
@@ -34,7 +35,7 @@
   --display: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
-html { scroll-padding-top: var(--bar); }
+html { scroll-padding-top: calc(var(--bar) + 1px); }
 body, h1, h2, h3, p { margin: 0; }
 body {
   font-family: var(--sans);
@@ -111,14 +112,9 @@ nav a:hover, summary:hover { color: var(--accent); }
 
 /* Opening spread */
 .hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: grid;
   align-items: center;
-  min-height: clamp(570px, 76svh, 910px);
-  padding-block: clamp(70px, 6.6vw, 122px);
-  border-bottom: 1px solid var(--rule);
+  padding-block: clamp(52px, 6svh, 92px);
 }
 .intro { padding-left: min(3vw, 48px); }
 .eyebrow {
@@ -151,7 +147,7 @@ h1 em { display: block; font-weight: 400; }
   letter-spacing: .045em;
   border-bottom: 1px solid var(--accent);
 }
-.intro .link { margin-top: clamp(18px, 2.1vw, 34px); }
+.intro .link, .copy .link { margin-top: clamp(18px, 2.1vw, 34px); }
 .link:hover { color: var(--accent); }
 .arrow { position: relative; height: 15px; width: 1px; margin-inline: 4px; background: currentColor; color: var(--accent); }
 .arrow::after {
@@ -188,12 +184,12 @@ h1 em { display: block; font-weight: 400; }
   position: absolute;
   inset: 0;
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent 11%, black 37%);
+  mask-image: linear-gradient(to right, transparent 11%, black 30%);
 }
 .ridge {
   position: absolute;
   border-radius: 50%;
-  background-color: var(--paper);
+  background-color: var(--surface);
   overflow: hidden;
   color: color-mix(in srgb, var(--etch) 75%, transparent);
 }
@@ -213,15 +209,16 @@ h1 em { display: block; font-weight: 400; }
 /* Editorial sections */
 .chapter {
   display: grid;
-  grid-template-columns: 32% minmax(0, 1fr);
-  gap: 4%;
-  padding: clamp(66px, 7vw, 120px) min(3vw, 48px);
-  border-bottom: 1px solid var(--rule);
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 100px);
+  padding: clamp(58px, 9svh, 110px) min(3vw, 48px);
 }
-.label { display: flex; gap: 18px; align-items: center; align-self: start; padding-top: 12px; font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.label { display: flex; gap: 18px; align-items: center; margin-bottom: clamp(22px, 3.6svh, 42px); font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
 .label span { color: var(--accent); letter-spacing: .04em; font: italic 18px/1 var(--serif); }
-h3 { font: 400 clamp(34px, 3.6vw, 64px)/1.1 var(--display); letter-spacing: -.036em; text-wrap: balance; }
-.chapter p { max-width: 60ch; font-size: clamp(16px, 1.18vw, 19px); line-height: 1.8; margin-top: 1.15em; color: var(--muted); }
+h3 { font: 400 clamp(42px, 5.35vw, 90px)/1.02 var(--display); letter-spacing: -.036em; text-wrap: balance; }
+h3 em { font-weight: inherit; color: var(--accent); }
+.copy p { max-width: 54ch; font-size: clamp(16px, 1.18vw, 19px); line-height: 1.8; margin-top: 1.15em; color: var(--muted); }
 .byline { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 24px; }
 .byline :lang(ja) { font-family: var(--mincho); color: var(--accent); }
 details { margin-top: 28px; max-width: 620px; }
@@ -229,14 +226,14 @@ summary { display: flex; justify-content: space-between; align-items: center; pa
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; font: 24px/1 var(--serif); color: var(--accent); }
 details[open] summary::after { content: "−"; }
-footer { padding-block: 38px; display: flex; justify-content: space-between; align-items: center; font: 22px/1 var(--serif); }
+footer { border-top: 1px solid var(--rule); padding-block: 38px; display: flex; justify-content: space-between; align-items: center; font: 22px/1 var(--serif); }
 footer .link { font-family: var(--sans); border-bottom: 0; }
 footer .arrow { transform: rotate(180deg); }
 
 @media (max-width: 1000px) {
   :root { --edge: 4.8vw; }
   .intro { padding-left: 1vw; }
-  .chapter { padding-inline: 1vw; grid-template-columns: 27% minmax(0, 1fr); }
+  .chapter { padding-inline: 1vw; gap: 5vw; }
   .theme-label { display: none; }
   nav { gap: 22px; }
   .intro p { max-width: 35ch; }
@@ -270,15 +267,19 @@ footer .arrow { transform: rotate(180deg); }
     overflow: auto;
   }
   nav a { font: 25px/1.25 var(--display); border-top: 1px solid var(--rule); }
-  .hero { min-height: 535px; padding-block: 62px; }
+  .hero { padding-block: 60px; }
   .intro p { max-width: 31ch; }
   h1 { font-size: 11.2vw; }
   [data-theme="indigo"] h1 { font-size: 9.5vw; }
-  .chapter { grid-template-columns: 1fr; gap: 25px; padding-block: 54px; }
-  .label { padding-top: 0; }
+  .chapter { grid-template-columns: 1fr; gap: 30px; padding-block: 50px; }
+  .copy { max-width: 550px; width: 100%; margin-inline: auto; }
+  .label { margin-bottom: 16px; }
+  h3 { font-size: clamp(38px, 9vw, 54px); }
+  .copy p { font-size: 16px; line-height: 1.6; }
 }
 @media (max-width: 640px) {
-  .hero { padding: 52px 0 0; }
+  .hero { padding: 0; grid-template-rows: 1fr auto; }
+  .hero .intro { padding-top: 44px; padding-bottom: 12px; }
   .intro { padding: 0; }
   .eyebrow { font-size: 13px; gap: 13px; }
   .eyebrow::before { width: 33px; }
@@ -286,8 +287,8 @@ footer .arrow { transform: rotate(180deg); }
   [data-theme="indigo"] h1 { font-size: min(16.5vw, 86px); line-height: 1.105; }
   .intro p { max-width: 35ch; font-size: 15px; }
   .intro .link { margin-top: 12px; }
-  .landscape { position: relative; width: 112%; height: min(74vw, 360px); margin: -6vw 0 0 -12%; }
-  .sun { left: 54%; bottom: 27%; width: min(33%, 185px); }
+  .landscape { position: relative; width: 112%; height: min(74vw, 37svh, 360px); margin: -6vw 0 0 -12%; }
+  .sun { left: 54%; bottom: 27%; width: min(33%, 21svh, 185px); }
   .hills { mask-image: none; }
   .far { top: 58%; }
   .near { top: 54%; }
