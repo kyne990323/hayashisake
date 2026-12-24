@@ -1,0 +1,153 @@
+---
+import '../styles/site.css';
+
+const themes = ['Washi', 'Cedar', 'Indigo'];
+const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
+---
+<!doctype html>
+<html lang="en" id="top" data-theme="washi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Hayashi Sake Club</title>
+    <meta name="description" content="Japanese sake, food pairings and small gatherings around a shared table." />
+    <script is:inline>
+      const choice = new URLSearchParams(location.search).get('theme');
+      if (choice === 'cedar' || choice === 'indigo') document.documentElement.dataset.theme = choice;
+    </script>
+  </head>
+  <body>
+    <a href="#about" class="skip">Skip to the club</a>
+    <header>
+      <div class="frame masthead">
+        <a class="wordmark" href="#top" aria-label="Hayashi Sake Club home">
+          <span class="seal" lang="ja" aria-hidden="true">林</span>
+          <span>Hayashi<small>Sake Club</small></span>
+        </a>
+        <nav id="navigation" aria-label="Club sections">
+          {sections.map(section => <a href={'#' + section.toLowerCase()}>{section}</a>)}
+        </nav>
+        <div class="themes" role="group" aria-label="Preview a theme">
+          <span class="theme-label" aria-hidden="true">Theme</span>
+          {themes.map(name => (
+            <button type="button" data-choice={name.toLowerCase()} aria-label={name + ' theme'}
+              aria-pressed={name === 'Washi' ? 'true' : 'false'}>
+              <span class="sample"></span><span class="tip" aria-hidden="true">{name}</span>
+            </button>
+          ))}
+        </div>
+        <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div class="frame intro">
+          <div class="eyebrow" lang="ja">日本酒の会</div>
+          <h1 id="title">Hayashi <em>Sake Club</em></h1>
+          <p>We explore Japanese sake over a shared meal,<br class="wide" /> one bottle at a time.</p>
+          <a class="link" href="#about">Discover the club <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+        <div class="landscape" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="hills">
+            {['far','near','shore'].map((layer) => (
+              <div class={'ridge ' + layer}>
+                {Array.from({length: 32}, (_, i) => <i style={'--i:' + i}></i>)}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section class="chapter frame" id="about" aria-labelledby="club-heading">
+        <h2 class="label" id="club-heading"><span>01</span> The club</h2>
+        <div>
+          <h3>What changes after the first bite?</h3>
+          <p>We start with a sip of sake on its own. Then we try it with a bite of food and pass the dish around. Someone picks up a hint of pear. Someone else tastes rice. That’s when the conversation begins.</p>
+          <p>Whether you’re learning to read your first label or have a favorite brewery, there’s a place for you at the table.</p>
+        </div>
+      </section>
+      <section class="chapter frame" id="sake" aria-labelledby="sake-heading">
+        <h2 class="label" id="sake-heading"><span>02</span> Sake notes</h2>
+        <article>
+          <h3>Ohmine 3 Grain <em>Yamadanishiki</em></h3>
+          <p class="byline"><span lang="ja">大嶺 3粒 山田錦</span> <span>Ohmine Shuzou, Yamaguchi</span></p>
+          <details>
+            <summary>Tasting note &amp; pairing</summary>
+            <p>Ohmine describes Muscat grape and pineapple on the first sip, with a touch of matcha bitterness at the finish. Try a slice of sea bream sashimi between sips. Which flavor lingers?</p>
+          </details>
+        </article>
+      </section>
+      <section class="chapter frame" id="gallery" aria-labelledby="gallery-heading">
+        <h2 class="label" id="gallery-heading"><span>03</span> Gallery</h2>
+        <div><h3>At the table</h3><p>Our first collection of photographs from the club will appear here.</p></div>
+      </section>
+      <section class="chapter frame" id="gatherings" aria-labelledby="gatherings-heading">
+        <h2 class="label" id="gatherings-heading"><span>04</span> Gatherings</h2>
+        <div><h3>The next tasting</h3><p>We’ll share the date, the pairings and how to join us once the next gathering is confirmed.</p></div>
+      </section>
+      <section class="chapter frame" id="contact" aria-labelledby="contact-heading">
+        <h2 class="label" id="contact-heading"><span>05</span> Contact</h2>
+        <div><h3>A note to the host</h3><p>Curious about a bottle or interested in joining a tasting? Our club email will be listed here soon.</p></div>
+      </section>
+    </main>
+    <footer class="frame">
+      <span>Hayashi Sake Club</span>
+      <a href="#top" class="link">Back to top <span class="arrow" aria-hidden="true"></span></a>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      const swatches = document.querySelectorAll<HTMLButtonElement>('[data-choice]');
+      function showSelection() {
+        swatches.forEach(button => {
+          button.setAttribute('aria-pressed', String(button.dataset.choice === root.dataset.theme));
+        });
+      }
+      showSelection();
+      swatches.forEach(button => {
+        button.addEventListener('click', () => {
+          const theme = button.dataset.choice!;
+          root.dataset.theme = theme;
+          showSelection();
+          const url = new URL(location.href);
+          url.searchParams.set('theme', theme);
+          history.replaceState(history.state, '', url);
+        });
+      });
+      window.addEventListener('popstate', () => {
+        const name = new URL(location.href).searchParams.get('theme');
+        root.dataset.theme = (name === 'cedar' || name === 'indigo') ? name : 'washi';
+        showSelection();
+      });
+
+      const menu = document.querySelector<HTMLButtonElement>('.menu')!;
+      const nav = document.querySelector('nav')!;
+      function toggleMenu(open: boolean) {
+        menu.setAttribute('aria-expanded', String(open));
+        menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        nav.classList.toggle('open', open);
+      }
+      menu.addEventListener('click', () => {
+        const open = !nav.classList.contains('open');
+        toggleMenu(open);
+        if (open) nav.querySelector('a')?.focus({ preventScroll: true });
+      });
+      nav.addEventListener('focusout', event => {
+        if (event.relatedTarget instanceof Node && !nav.contains(event.relatedTarget) && event.relatedTarget !== menu) {
+          toggleMenu(false);
+        }
+      });
+      document.addEventListener('click', event => {
+        if (!menu.contains(event.target as Node)) toggleMenu(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && nav.classList.contains('open')) {
+          toggleMenu(false);
+          menu.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

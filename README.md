@@ -1,10 +1,14 @@
 # Hayashi Sake Club
 
-A website for people who enjoy Japanese sake and want to compare tasting notes, discover food pairings and hear about upcoming gatherings.
+[View the club preview](https://kyne990323.github.io/hayashisake/) and select a color in the header to compare themes. Each choice can be bookmarked or shared.
+
+- [Washi](https://kyne990323.github.io/hayashisake/?theme=washi) pairs warm ivory with vermilion.
+- [Cedar](https://kyne990323.github.io/hayashisake/?theme=cedar) uses forest green, gold and a lighter serif.
+- [Indigo](https://kyne990323.github.io/hayashisake/?theme=indigo) uses blue, porcelain and sans-serif headings.
 
 ## Website plan
 
-The homepage will bring together five sections. Individual sakes and gatherings will have their own pages.
+The homepage brings together five sections. The gallery, event calendar and host email are placeholders for now.
 
 | Section | Content |
 | --- | --- |
@@ -16,24 +20,21 @@ The homepage will bring together five sections. Individual sakes and gatherings 
 
 The design takes cues from fine-dining restaurant websites, with generous spacing, understated typography and photography supplied by the host.
 
-## Development status
+## Local preview
 
-The project is in planning. The first release will use Astro, TypeScript and CSS to build a static website from Markdown entries. There is no application to install or run yet.
-
-## Getting started
-
-With Git installed, clone the repository once.
+Use Node.js 24 and npm. In an existing checkout, skip the first two commands.
 
 ```sh
 git clone https://github.com/kyne990323/hayashisake.git
 cd hayashisake
-git status
+npm ci
+npm run dev
 ```
 
-In an existing checkout, run `git pull --ff-only` to bring in the latest changes from `main`.
+Open the development URL ending in `/hayashisake/`. Edit the content and controls in `src/pages/index.astro` and the theme variables in `src/styles/site.css`. The sample sake note draws on [Ohmine’s description and pairing suggestions](https://store.ohmine.jp/products/137165036).
 
 ## Publishing
 
-GitHub Pages is the planned host. The project URL will use the base path `/hayashisake/`. No deployment is configured yet.
+Run `npm run build` and `npm run preview` to check the static output locally. Pushes to `main` trigger the GitHub Pages workflow. Only the built site in `dist/` is deployed. The preview asks search engines not to index it until the club information is ready.
 
 This repository is public. Keep drafts, guest details, private venue addresses and unpublished photos outside version control. Only commit photographs approved for publication.
