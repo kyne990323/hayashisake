@@ -1,5 +1,4 @@
 ---
-import Notebook from '../components/Notebook.astro';
 import Menu from '../components/Menu.astro';
 import { sections, destination } from '../sections';
 import '../styles/site.css';
@@ -10,14 +9,13 @@ import '../styles/folio.css';
 interface Props {
   title?: string;
   description?: string;
-  sakeName?: string;
+  onSake?: boolean;
 }
 const {
   title = 'Hayashi Sake Club',
   description = 'Explore Japanese sake styles, tasting notes and small gatherings around a shared table.',
-  sakeName,
+  onSake = false,
 } = Astro.props;
-const onSake = Boolean(sakeName);
 ---
 <!doctype html>
 <html lang="en" id="top" data-theme="cedar" data-season="autumn">
@@ -35,7 +33,7 @@ const onSake = Boolean(sakeName);
       if (choice === 'washi' || choice === 'indigo') document.documentElement.dataset.theme = choice;
     </script>
   </head>
-  <body data-sake-name={sakeName}>
+  <body>
     <a href="#main" class="skip">Skip to content</a>
     <header>
       <div class="frame masthead">
@@ -50,13 +48,6 @@ const onSake = Boolean(sakeName);
           ))}
         </nav>
         <div class="tools">
-          <button data-journal aria-haspopup="dialog">
-            <svg width="19" height="21" viewBox="0 0 19 21" fill="none" stroke="currentColor" aria-hidden="true">
-              <rect x="2" y="2" width="15" height="17" rx="2" /><path d="M6 2v17M10 2v8l2-2 2 2V2"/>
-            </svg>
-            <span class="nav-title">Journal<small lang="ja">わたしの手帖</small></span>
-            <small id="count" hidden></small>
-          </button>
           <button class="menu" aria-haspopup="dialog" aria-controls="options" aria-label="Menu and appearance">
             <span></span><span></span>
           </button>
@@ -67,11 +58,10 @@ const onSake = Boolean(sakeName);
     <main id="main">
       <slot />
     </main>
+    <slot name="dialogs" />
     <Menu onSake={onSake} />
-    <Notebook />
     <script>
       import '../scripts/club';
-      import '../scripts/notebook';
     </script>
   </body>
 </html>

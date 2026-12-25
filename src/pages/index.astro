@@ -1,5 +1,4 @@
 ---
-import Bloom from '../components/Bloom.astro';
 import Horizon from '../components/Horizon.astro';
 import SakeGallery from '../components/SakeGallery.astro';
 import Club from '../layouts/Club.astro';
@@ -15,7 +14,7 @@ import { sections, sakePath } from '../sections';
         <p>We explore Japanese sake over a shared meal,<br class="wide" /> one bottle at a time.</p>
         <div class="intro-actions">
           <a class="link" href="#about">Discover the club <span class="arrow" aria-hidden="true"></span></a>
-          <button class="quiet" data-new aria-haspopup="dialog"><Bloom /> Create a tasting print</button>
+          <a class="quiet" href={sakePath} data-club-link>Explore the collection <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <Horizon />
@@ -64,9 +63,8 @@ import { sections, sakePath } from '../sections';
             <summary>Tasting note &amp; pairing</summary>
             <p>Ohmine describes Muscat grape and pineapple on the first sip, with a touch of matcha bitterness at the finish. Try a slice of sea bream sashimi between sips. Which flavor lingers?</p>
           </details>
-          <button class="print-link" data-new aria-haspopup="dialog"><Bloom /> Record your tasting <span aria-hidden="true">↗</span></button>
           <div class="sake-links">
-            <a class="link" href={sakePath} data-club-link>Browse sake notes <span aria-hidden="true">→</span></a>
+            <a class="link" href={sakePath} data-club-link>Sake collection <span aria-hidden="true">→</span></a>
             <a class="link" href="#gallery">Gallery <span class="arrow" aria-hidden="true"></span></a>
           </div>
         </article>
@@ -118,7 +116,7 @@ import { sections, sakePath } from '../sections';
             <ol>
               <li><em>Pour</em> Start with a small taste and share a first impression.</li>
               <li><em>Pair</em> Take a bite together. See what changes in the glass.</li>
-              <li><em>Compare</em> Trade notes around the table or keep a print in your journal.</li>
+              <li><em>Compare</em> Trade impressions around the table. Which flavors linger?</li>
             </ol>
           </details>
           <a class="link" href="#contact">Contact <span class="arrow" aria-hidden="true"></span></a>
@@ -141,6 +139,11 @@ import { sections, sakePath } from '../sections';
       </footer>
     </div>
   </section>
+  <dialog slot="dialogs" id="copy-fallback" aria-labelledby="copy-title" class="folio">
+    <button class="circle close" aria-label="Close copy dialog" data-close>×</button>
+    <h2 id="copy-title">Copy manually</h2>
+    <textarea readonly rows="5" aria-label="Text to copy"></textarea>
+  </dialog>
 </Club>
 <script>
   import '../scripts/experience';

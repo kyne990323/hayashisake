@@ -1,6 +1,5 @@
 ---
 import Club from '../../layouts/Club.astro';
-import Bloom from '../../components/Bloom.astro';
 import Sakazuki from '../../components/Sakazuki.astro';
 import { sakePath, destination } from '../../sections';
 import { notes } from '../../notes';
@@ -8,7 +7,7 @@ import '../../styles/sake.css';
 
 export function getStaticPaths() {
   return notes.map((note, index) => ({
-    params: { bottle: note.slug || undefined },
+    params: { bottle: note.slug },
     props: { index },
   }));
 }
@@ -17,14 +16,14 @@ const { index } = Astro.props;
 const note = notes[index];
 const next = notes[(index + 1) % notes.length];
 const name = note.title + ' ' + note.subtitle;
-const pathFor = (slug: string) => sakePath + (slug ? slug + '/' : '');
+const pathFor = (slug: string) => sakePath + slug + '/';
 const steps = [
   ['First sip', 'ひとくち目', note.first],
   [note.dish, note.dishJa, note.pairing],
   ['Finish', '余韻', note.finish],
 ];
 ---
-<Club title={name + ' · Sake Notes | Hayashi Sake Club'} description={note.summary} sakeName={name}>
+<Club title={name + ' · Sake Notes | Hayashi Sake Club'} description={note.summary} onSake>
   <section class="scene" aria-labelledby="sake-name" data-palette={note.palette}>
     <div class="panel sake-cover">
       <div class="frame sake-spread">
@@ -38,7 +37,7 @@ const steps = [
           <p>{note.summary}</p>
           <div class="sake-actions">
             <a class="link" href="#note">Read the note <span class="arrow" aria-hidden="true"></span></a>
-            <button class="quiet" data-new aria-haspopup="dialog"><Bloom /> Record a tasting</button>
+            <a class="quiet" href={sakePath} data-club-link>All sake <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -76,7 +75,7 @@ const steps = [
               <p>{text}</p>
             </section>
           ))}
-          <button class="print-link" data-new aria-haspopup="dialog"><Bloom /> Record your tasting <span aria-hidden="true">↗</span></button>
+          <a class="link" href={sakePath} data-club-link>Browse the collection <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <footer class="frame sake-footer">

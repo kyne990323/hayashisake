@@ -13,23 +13,20 @@
 [data-theme="cedar"][data-season="summer"] { --paper: #073530; }
 [data-theme="cedar"][data-season="winter"] { --paper: #112a31; }
 [data-theme="indigo"] { --glaze: #d5e2ef; }
-.tools, [data-journal], .intro-actions, .print-link, .quiet, .paging, .circle, .solid {
+.tools, .intro-actions, .quiet, .paging, .circle {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 .tools { justify-self: end; gap: clamp(12px, 2vw, 35px); }
-[data-journal], .quiet, .print-link, .solid { font-size: 13px; letter-spacing: .03em; min-height: 44px; }
-[data-journal] svg, .bloom { color: var(--accent); }
-#count { font-variant-numeric: tabular-nums; background: var(--accent); color: var(--paper); border-radius: 20px; padding: 3px 6px; }
+.quiet { font-size: 13px; letter-spacing: .03em; min-height: 44px; }
 .menu { width: 44px; height: 44px; display: grid; align-content: center; justify-items: end; gap: 7px; }
 .menu span { display: block; width: 30px; height: 1px; background: currentColor; }
 .menu span:last-child { width: 21px; }
 .menu:hover span:last-child { width: 30px; }
 .intro-actions { flex-wrap: wrap; gap: 6px clamp(23px,3vw,48px); margin-top: clamp(19px,2.4vw,42px); }
 .intro-actions .link { margin-top: 0; }
-.bloom { width: 23px; height: 23px; }
-.quiet:hover, .print-link:hover, .tools button:hover { color: var(--accent); }
+.quiet:hover, .tools button:hover { color: var(--accent); }
 .circle {
   border-radius: 50%;
   border: 1px solid var(--hairline, var(--rule));
@@ -39,9 +36,7 @@
   justify-content: center;
   font: 23px/1 var(--serif);
 }
-.circle:hover, .solid { color: var(--paper); background-color: var(--accent); }
-.solid { justify-content: center; gap: 24px; padding: 0 20px; border-radius: 1px; }
-.solid:hover { background-color: var(--ink); }
+.circle:hover { color: var(--paper); background-color: var(--accent); }
 [hidden] { display: none !important; }
 
 /* The sky and hills move independently of the foreground. */
@@ -143,8 +138,6 @@
 html:not(.scrolling) .water.lit .ripples i:nth-child(3n) { border: 2px solid var(--accent); }
 .water:hover .drop { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent)); }
 .ripples i.wave { inset: 1%; border: 2px solid var(--light); }
-.print-link { width: 100%; gap: 12px; padding-block: 14px; border-bottom: 1px solid var(--rule); font-size: 15px; letter-spacing: 0; }
-.print-link span { margin-left: auto; color: var(--accent); font-size: 18px; }
 #gallery .panel { touch-action: pan-y pinch-zoom; }
 .spread .still-life { cursor: grab; pointer-events: auto; user-select: none; }
 .spread .still-life:active { cursor: grabbing; }
@@ -217,7 +210,6 @@ html:not(.scrolling) .water.lit .ripples i:nth-child(3n) { border: 2px solid var
   .hero .intro p { max-width: 35ch; }
   .intro .intro-actions { margin-top: 12px; flex-direction: row; gap: 0 17px; }
   .intro-actions :is(.link,.quiet) { letter-spacing: 0; font-size: 12px; gap: 6px; margin: 0; }
-  .intro-actions .bloom { width: 19px; height: 19px; }
   .landscape { position: relative; align-self: start; width: 114%; flex: 1 0 204px; max-height: min(46svh, 106vw); margin: 0 0 0 -12%; }
   .firmament { top: 43%; width: min(100%, 54svh); }
   .hero .hills { mask-image: none; }
@@ -227,7 +219,6 @@ html:not(.scrolling) .water.lit .ripples i:nth-child(3n) { border: 2px solid var
   .tools { gap: 10px; }
   .menu { width: 36px; }
   .menu span { width: 25px; }
-  [data-journal] { font-size: 12px; gap: 6px; }
   .season-index { font-size: 17px; margin-block: 10px; }
   .style-name { font-size: 17px; margin-top: 8px; }
   .spread { padding-block: 26px 38px; }
@@ -235,10 +226,7 @@ html:not(.scrolling) .water.lit .ripples i:nth-child(3n) { border: 2px solid var
 }
 @media (max-width: 370px) {
   .intro .intro-actions { gap: 0 12px; }
-  .intro-actions .bloom { display: none; }
   .tools { gap: 5px; }
-  [data-journal]:has(#count:not([hidden])) svg { display: none; }
-  #count { order: -1; font-size: 10px; padding: 3px 5px; }
   .seasons { gap: 3vw; }
 }
 
@@ -287,8 +275,6 @@ html:not(.scrolling) .water.lit .ripples i:nth-child(3n) { border: 2px solid var
 .scrolling .season-etching { rotate: calc(var(--travel)*35deg); transform-origin: center; }
 .scrolling .carafe { translate: 0 calc(var(--travel)*-7%); }
 .scrolling .styles-list [data-selection], .scrolling .folio[open] { animation: ink .45s ease-out; }
-.scrolling .bloom { transition: transform 1s; }
-.scrolling button:hover .bloom { transform: rotate(72deg); }
 .scrolling .menu span { transition: width .3s; }
 .scrolling .seasons button::after { transition: width .36s; }
 .scrolling .hero .intro { animation: ink .9s ease-out; }

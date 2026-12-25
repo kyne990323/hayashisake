@@ -26,7 +26,6 @@ html { scrollbar-gutter: stable; }
 }
 .signature { display: flex; align-items: center; gap: 12px; font: 22px/1 var(--serif); }
 .close { font: 27px/1 var(--sans); width: 42px; height: 42px; }
-#tasting { display: grid; grid-template-columns: 1fr 1fr; }
 #options { width: min(960px, 94vw); }
 #options-title { font-size: 26px; }
 .options-body {
@@ -54,7 +53,6 @@ html { scrollbar-gutter: stable; }
   white-space: nowrap;
 }
 .destinations a:hover { color: var(--accent); }
-.overline { font: 11px/1.4 var(--sans); letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
 .themes { display: flex; margin: 20px 0; justify-content: space-between; gap: 12px; }
 .themes button { display: grid; justify-items: center; gap: 4px; padding: 12px 2px; font: 19px/1.1 var(--serif); }
 .themes .sample { margin-bottom: 10px; }
@@ -65,120 +63,25 @@ html { scrollbar-gutter: stable; }
 [aria-checked="true"] .switch { background: var(--accent); border-color: var(--accent); }
 [aria-checked="true"] .switch::after { margin-left: auto; background: var(--paper); }
 .folio p { color: var(--muted); font-size: 15px; line-height: 1.6; }
-#motion-hint, .folio .notice { font-size: 13px; }
+#motion-hint { font-size: 13px; }
 #motion-hint :lang(ja) { display: block; margin-top: 4px; line-break: strict; }
-#journal-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px .24em; }
-#journal-title small { font-size: 16px; letter-spacing: .1em; margin-left: .3em; }
 
-.folio h2:not(.signature) { font: clamp(36px,4vw,53px)/1.1 var(--display); letter-spacing: -.03em; margin: 0 0 13px; }
-.folio h2 em { color: var(--accent); }
-.library { padding: var(--pad); }
-.library p { max-width: 50ch; }
-.library .solid { margin-block: 26px; }
-#empty { border-top: 1px solid var(--rule); padding-top: 26px; max-width: none; }
-.record { display: grid; grid-template-columns: auto 1fr auto; width: 100%; gap: 18px; border-top: 1px solid var(--rule); padding-block: 14px; text-align: left; align-items: center; }
-.record:hover strong, .record span:last-child { color: var(--accent); }
-.miniature { width: 70px; color: var(--accent); }
-.miniature svg { display: block; width: 100%; }
-.record strong { font: 23px/1.3 var(--display); overflow-wrap: anywhere; }
-.record small { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
-
-#studio { width: min(1120px, 94vw); }
-.impression {
-  min-width: 0;
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  background: radial-gradient(ellipse, var(--glaze), transparent 68%), color-mix(in srgb, var(--paper) 94%, black);
-  border-right: 1px solid var(--rule);
-}
-#flower { width: min(100%, 50svh); color: var(--accent); }
-#flower svg { display: block; width: 100%; font: italic 14px/1 var(--serif); overflow: visible; }
-.print-name { width: 100%; font: italic clamp(21px,2.3vw,33px)/1.14 var(--display); text-align: center; overflow-wrap: anywhere; }
-.fields { min-width: 0; padding: clamp(24px, 3vw, 46px) var(--pad); }
-.field { display: grid; gap: 6px; font-size: 14px; color: var(--accent); margin-top: 18px; }
-.field input, .folio textarea {
-  font: 16px/1.4 var(--sans);
-  width: 100%;
-  min-width: 0;
-  color: var(--ink);
-  padding: 9px;
-  resize: vertical;
-  border: 1px solid var(--rule);
-  background: color-mix(in srgb, var(--paper) 95%, var(--ink));
-  border-radius: 2px;
-}
-.folio textarea::placeholder, .field input::placeholder { color: var(--muted); opacity: .76; }
-.intensities { margin-top: 10px; }
-.intensities label { display: grid; grid-template-columns: 62px 1fr 16px; align-items: center; gap: 12px; font-size: 14px; }
-.intensities output { text-align: right; font: italic 21px var(--serif); color: var(--accent); }
-input[type="range"] {
-  width: 100%;
-  min-width: 0;
-  height: 34px;
-  margin: 0;
-  appearance: none;
-  background: linear-gradient(to right,var(--accent) var(--amount),var(--rule) var(--amount)) center / 100% 2px no-repeat;
-  cursor: pointer;
-}
-input[type="range"]::-webkit-slider-thumb { appearance: none; width: 15px; height: 15px; background: var(--accent); border-radius: 50%; }
-input[type="range"]::-moz-range-thumb { width: 15px; height: 15px; background: var(--accent); border: 0; border-radius: 50%; }
-.studio-actions { display: flex; align-items: center; gap: 0 20px; margin-top: 18px; flex-wrap: wrap; }
-.notice { margin-top: 8px; }
-#confirm, #copy-fallback { width: min(490px, 94vw); padding: 36px; }
-#confirm h2, #copy-fallback h2 { font-size: 32px; }
+#copy-fallback { width: min(490px, 94vw); padding: 36px; }
+#copy-fallback h2 { font: 32px/1.1 var(--display); }
 #copy-fallback .close { float: right; }
+#copy-fallback textarea { width: 100%; padding: 10px; margin-top: 16px; font: 16px/1.4 var(--sans); }
 
-@media (min-width: 691px) and (max-height: 810px) {
-  #studio { max-height: 96svh; }
-  #studio .dialog-bar { padding-block: 7px; }
-  .fields { padding-block: 20px; }
-  .fields h2:not(.signature) { font-size: 40px; margin-bottom: 5px; }
-  .field, .studio-actions { margin-top: 12px; }
-  .intensities { margin-top: 6px; }
-  .notice { margin-top: 5px; }
-}
-@media (max-width: 820px) {
-  #studio { --pad: 24px; }
-  .impression { padding: 20px; }
-  .fields .solid { padding-inline: 15px; }
-  .studio-actions { gap: 0 12px; }
-}
 @media (max-width: 690px) {
   .folio { max-height: 100dvh; width: 100%; --pad: 21px; }
   #options { width: 100%; --pad: clamp(16px, 5vw, 30px); }
   #options-title { font-size: 22px; }
-  #studio { width: 100%; --pad: 20px; }
   .dialog-bar { padding-block: 8px; }
   .signature { font-size: 19px; }
-  .options-body, #tasting { grid-template-columns: 1fr; }
+  .options-body { grid-template-columns: 1fr; }
   .options-body { gap: 24px; }
   .destinations { border-bottom: 1px solid var(--rule); }
   .destinations a { font-size: clamp(23px, 6.9vw, 32px); min-height: 46px; padding-block: .4em; }
   .destinations a span { font-size: 14px; }
   .destinations small { font-size: clamp(14px, 3.9vw, 16px); letter-spacing: .045em; }
   .themes { margin-block: 10px; }
-  .impression { gap: 6px; padding: 12px; border-right: 0; border-bottom: 1px solid var(--rule); }
-  #flower { width: clamp(170px, 27svh, 255px); }
-  .impression .overline { font-size: 9px; }
-  .print-name { font-size: 20px; }
-  .fields { padding-block: 18px 32px; }
-  .fields h2:not(.signature) { font-size: 33px; margin-bottom: 6px; }
-  .fields p { font-size: 14px; }
-  .intensities { margin-top: 8px; }
-  .field { margin-top: 10px; }
-  .record { gap: 10px; }
-  .miniature { width: 50px; }
-  .record strong { font-size: 19px; }
-}
-@media (max-width: 690px) and (max-height: 750px) {
-  .impression { padding-block: 8px; gap: 2px; }
-  .fields h2:not(.signature) { font-size: 26px; }
-  .fields { padding-top: 10px; }
-  .fields p { font-size: 13px; }
-  .print-name { font-size: 17px; }
-  .intensities input { height: 31px; }
 }

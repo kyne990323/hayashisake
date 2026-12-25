@@ -1,0 +1,334 @@
+/* A compact introduction above the shelf. */
+.catalog { --gap: clamp(18px, 2.1vw, 38px); }
+.catalog-intro {
+  display: grid;
+  grid-template-columns: 1.13fr 1fr;
+  align-items: center;
+  gap: var(--gap);
+  padding-block: clamp(18px, 2vw, 34px);
+  background: radial-gradient(ellipse 32% 80% at 75% 51%, color-mix(in srgb, var(--gold) 8%, transparent), transparent);
+}
+.catalog-intro .eyebrow { font-size: clamp(15px, 1.2vw, 20px); }
+.catalog-intro h1, [data-theme="indigo"] .catalog-intro h1 {
+  font-size: clamp(56px, 6.1vw, 106px);
+  margin: .17em 0 .23em -.04em;
+  line-height: 1.02;
+}
+.catalog-intro h1 em { display: inline; color: var(--accent); }
+.catalog-deck { font-size: clamp(16px, 1.14vw, 19px); line-height: 1.65; max-width: 47ch; text-wrap: pretty; color: var(--muted); }
+.origin-map { position: relative; color: var(--accent); width: min(100%, 66svh, 630px); justify-self: center; }
+.origin-map svg { display: block; width: 100%; overflow: visible; }
+.map-link {
+  position: absolute;
+  translate: 0 -50%;
+  display: grid;
+  min-height: 44px;
+  align-content: center;
+  padding-inline: 9px;
+  text-align: left;
+  gap: 2px;
+  font: clamp(17px, 1.32vw, 21px)/1.15 var(--serif);
+  color: var(--ink);
+}
+.map-link.west { translate: -100% -50%; text-align: right; }
+.map-link small { color: var(--accent); font: 13px/1.2 var(--mincho); letter-spacing: .18em; }
+.map-link:hover, .map-link[aria-pressed=true] { color: var(--accent); }
+.map-link[aria-pressed=true] { text-decoration: underline; text-underline-offset: 4px; }
+.origin-map [data-pin] { cursor: pointer; }
+.origin-map :is(.chosen, [data-pin]:hover) { stroke-width: 2; color: var(--ink); }
+.origin-map :is(.chosen, [data-pin]:hover) circle + circle:not(.pin-hit) { fill: var(--accent); r: 6; }
+
+/* Region and brand indexes double as filters. */
+.catalog-bar, .facet, .choices, .sake-search, .view-tools {
+  display: flex;
+  align-items: center;
+}
+.catalog-bar {
+  justify-content: space-between;
+  gap: 20px;
+  border-block: 1px solid var(--rule);
+  padding-block: 14px;
+}
+.facet { gap: clamp(16px, 1.75vw, 32px); }
+.facet-title {
+  display: flex;
+  width: 115px;
+  align-items: baseline;
+  justify-content: space-between;
+  border-right: 1px solid var(--rule);
+  padding-right: 18px;
+  font: 19px/1.1 var(--serif);
+}
+.facet-title small, .catalog footer [lang=ja], .guides small, .detail-text small {
+  font: 14px/1.3 var(--mincho);
+  color: var(--accent);
+  letter-spacing: .08em;
+}
+.choices { gap: clamp(15px, 2.12vw, 38px); }
+.choices button {
+  position: relative;
+  min-height: 40px;
+  font-size: clamp(14px, 1.03vw, 16px);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.choices button:hover, .choices button[aria-pressed=true], .view-tools [aria-pressed=true], .view-tools button:hover { color: var(--accent); }
+.choices [aria-pressed=true]::after { content: ''; position: absolute; bottom: 6px; inset-inline: 0; border-top: 1px solid; }
+.facet select { display: none; }
+.catalog-tools { width: clamp(202px, 17vw, 276px); }
+.sake-search { border-bottom: 1px solid var(--rule); color: var(--accent); gap: 10px; }
+.sake-search:focus-within { border-color: currentColor; }
+.sake-search input {
+  border: 0;
+  outline: none;
+  padding: 9px 0;
+  font: 15px/1.45 var(--sans);
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+}
+.sake-search input::placeholder { color: var(--muted); opacity: .88; }
+.view-tools { justify-content: end; }
+.view-tools button { display: grid; width: 38px; height: 40px; place-items: center; color: var(--muted); }
+.view-tools svg { width: 19px; }
+#results { margin-right: auto; font: italic 18px/1 var(--serif); color: var(--muted); }
+
+/* The light backgrounds preserve the labels and the original glass colors. */
+.sake-shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(36px, 4.5vw, 72px) var(--gap);
+  padding-block: clamp(22px, 2.3vw, 38px) 18px;
+}
+.bottle-card { min-width: 0; position: relative; }
+.bottle-card:focus-within { outline: 1px solid var(--accent); outline-offset: 6px; }
+.bottle-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1.09;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse 85% 84% at 50% 39%, #fffcf3, #eee8db 63%, #dbd2c2);
+  color: #514533;
+}
+[data-theme=washi] .bottle-photo { box-shadow: inset 0 0 0 1px #76624626; }
+.bottle-photo::before {
+  content: '';
+  position: absolute;
+  inset: 86% 12% 5%;
+  background: radial-gradient(ellipse, #50361555, transparent 68%);
+}
+.bottle-photo img {
+  position: absolute;
+  height: 80%;
+  width: auto;
+  max-width: none;
+  mix-blend-mode: multiply;
+  object-fit: contain;
+  transform-origin: center 92%;
+}
+[data-brand=denyu] .bottle-photo img, .bottle-photo[data-brand=denyu] img {
+  height: 106%;
+  bottom: 5%;
+  mask-image: linear-gradient(to bottom, transparent 9%, black 19% 95%, transparent),
+              linear-gradient(to right, transparent 20%, black 40% 60%, transparent 80%);
+  mask-composite: intersect;
+}
+[data-brand=suwa] .bottle-photo img, .bottle-photo[data-brand=suwa] img {
+  height: 93%;
+  mask-image: linear-gradient(to right, transparent 12%, black 33% 67%, transparent 88%),
+              linear-gradient(to bottom, transparent 1%, black 7% 93%, transparent 99%),
+              radial-gradient(ellipse 14% 43% at 50% 21%, black 55%, transparent),
+              linear-gradient(to bottom, transparent 15%, black 42%);
+  mask-composite: intersect, intersect, add;
+}
+[data-brand=mitsu] .bottle-photo img, .bottle-photo[data-brand=mitsu] img { height: 84%; }
+.bottle-photo [lang=ja] {
+  position: absolute;
+  top: 20px;
+  left: 17px;
+  writing-mode: vertical-rl;
+  font: 15px/1.2 var(--mincho);
+  letter-spacing: .23em;
+}
+.expand {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  font: 22px/1 var(--serif);
+  border: 1px solid #5a483757;
+  border-radius: 50%;
+}
+.bottle-info { padding-top: clamp(17px, 1.35vw, 24px); }
+.from { display: flex; align-items: center; gap: 10px; color: var(--accent); font: 500 clamp(10px, .79vw, 12px)/1.5 var(--sans); text-transform: uppercase; letter-spacing: .13em; }
+.from i { width: 3px; height: 3px; rotate: 45deg; background: currentColor; }
+.bottle-info h2, .detail-text h2 { font: 400 clamp(25px, 2vw, 34px)/1.06 var(--display); margin-block: .4em; letter-spacing: -.025em; }
+.bottle-info h2 button { text-align: left; letter-spacing: inherit; }
+.bottle-info h2 button::after { content: ''; position: absolute; inset: 0; }
+.bottle-info h2 em, .detail-text h2 em { display: block; margin-top: .13em; }
+.bottle-info [lang=ja], .detail-text > [lang=ja] { font: 15px/1.5 var(--mincho); color: var(--accent); letter-spacing: .09em; }
+.flavor, .detail-description { margin-top: 12px; font-size: clamp(15px, 1.06vw, 18px); line-height: 1.65; color: var(--muted); text-wrap: pretty; }
+.bottle-card:is(:hover,:focus-within) h2 { color: var(--accent); }
+.bottle-card:is(:hover,:focus-within) .expand { color: #fff5d7; background: #17352d; }
+.scrolling .bottle-photo img { transition: transform .6s cubic-bezier(.2,.78,.3,1); }
+.scrolling .expand, .scrolling .bottle-info h2 { transition: color .25s, background-color .25s; }
+@media (hover:hover) {
+  .scrolling .bottle-card:hover img { transform: scale(1.062); }
+}
+#no-results { padding-block: 40px; text-align: center; }
+#no-results p { font: 28px/1.3 var(--serif); }
+#no-results button { margin-top: 18px; }
+
+/* Compact list for side-by-side reading. */
+.sake-shelf[data-view=list] { display: block; padding-top: 0; }
+[data-view=list] .bottle-card {
+  display: grid;
+  grid-template-columns: 130px minmax(280px, .9fr) 1.2fr;
+  gap: 12px clamp(20px,4vw,65px);
+  align-items: center;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+[data-view=list] .bottle-info { padding: 0; }
+[data-view=list] .bottle-photo span { display: none; }
+[data-view=list] .flavor { max-width: 50ch; margin: 0; }
+
+/* Read an individual note without losing the filtered shelf. */
+#bottle-details { width: min(950px, 94vw); }
+#bottle-body { display: grid; grid-template-columns: 40% 1fr; }
+.detail-image { aspect-ratio: auto; min-height: 410px; }
+.detail-image img { max-height: 460px; }
+.detail-image[data-brand=denyu] img { max-height: 610px; bottom: auto; translate: 0 -7%; }
+.detail-image[data-brand=suwa] img { max-height: 535px; }
+.detail-text { padding: clamp(26px,3vw,54px); align-self: center; }
+.detail-text h2 { font-size: clamp(34px,3vw,48px); }
+.detail-text h2 em { color: var(--accent); }
+.detail-taste { font: 22px/1.32 var(--serif); margin-top: 22px; }
+#bottle-body .detail-taste { color: var(--ink); font-size: clamp(20px,1.6vw,26px); line-height: 1.3; }
+.detail-description { font-size: 15px; }
+.detail-text dl { margin: 24px 0 0; }
+.detail-text dl div { display: flex; gap: 12px; padding-block: 11px; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--rule); }
+.detail-text dt { font-size: 14px; white-space: nowrap; }
+.detail-text dd { margin: 0; text-align: right; font: 19px/1.2 var(--serif); }
+.detail-text dd small { display: block; margin-top: 4px; }
+.bottle-actions { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule); padding: 10px var(--pad); background: var(--paper); }
+.bottle-actions button { display: flex; gap: 10px; align-items: center; min-height: 44px; font: 23px var(--serif); }
+.bottle-actions button:hover, #bottle-position { color: var(--accent); }
+.bottle-actions button:disabled { opacity: .32; cursor: default; }
+.bottle-actions button span { font: 14px var(--sans); }
+#bottle-position { font: italic 18px var(--serif); }
+.guides { padding-block: clamp(30px, 5vw, 82px); margin-top: 60px; border-top: 1px solid var(--rule); }
+.guides h2 { font: clamp(32px, 3.3vw, 58px)/1.15 var(--display); margin-bottom: .85em; }
+.guides h2 small { display: inline-block; margin-left: 12px; font-size: 16px; }
+.guides > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.guides a { display: grid; grid-template-columns: 1fr auto; align-items: center; padding-block: 20px; border-top: 1px solid var(--rule); gap: 12px; font: clamp(21px, 1.6vw, 28px)/1.25 var(--serif); }
+.guides a small { grid-column: 1/-1; }
+.guides a:hover, .guides a span:last-child { color: var(--accent); }
+.catalog footer .link { gap: 12px; }
+
+@media (max-width: 1100px) {
+  .facet-title { width: 95px; font-size: 17px; padding-right: 10px; }
+  .choices { gap: 14px; }
+  .bottle-info h2 { font-size: 23px; }
+  .from { gap: 7px; letter-spacing: .09em; flex-wrap: wrap; }
+  .bottle-info [lang=ja] { font-size: 14px; letter-spacing: .04em; }
+  .catalog-intro h1, [data-theme=indigo] .catalog-intro h1 { font-size: 5.9vw; }
+  .catalog-intro { min-height: 265px; }
+  .catalog .eyebrow { font-size: 14px; }
+  .map-link { font-size: 16px; }
+}
+@media (max-width: 980px) {
+  .sake-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .catalog-bar { gap: 12px; }
+  .filters { display: flex; gap: 18px; }
+  .facet { display: block; }
+  .choices { display: none; }
+  .facet-title { width: auto; justify-content: start; border: none; gap: 7px; padding: 0; }
+  .facet-title small { font-size: 12px; }
+  .facet select {
+    display: block;
+    width: min(23vw, 230px);
+    margin-top: 6px;
+    padding: 6px 0;
+    min-height: 40px;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    border-radius: 0;
+    font: 16px var(--sans);
+    text-overflow: ellipsis;
+    color: var(--ink);
+    background-color: var(--paper);
+  }
+  .catalog-tools { width: min(32vw,260px); }
+  .catalog-deck { font-size: 15px; }
+  .map-link { padding-inline: 3px; font-size: 15px; }
+  .map-link small { font-size: 12px; }
+  [data-view=list] .bottle-card { grid-template-columns: 110px 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .catalog-intro {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    padding: 34px 0 18px;
+    gap: 8px;
+    background-position: center;
+  }
+  .catalog-intro h1, [data-theme=indigo] .catalog-intro h1 { font-size: clamp(38px, 10.4vw, 62px); margin-top: 12px; }
+  .catalog-intro .eyebrow { justify-content: center; gap: 14px; }
+  .catalog-intro .eyebrow::before, .catalog-intro .eyebrow::after { content: ''; width: 25px; border-top: 1px solid; }
+  .catalog-deck { margin: auto; line-height: 1.55; }
+  .origin-map { width: min(100%, 420px); }
+  .map-link { font-size: 15px; padding-inline: 4px; }
+  .map-link small { font-size: 11px; }
+  .catalog-bar { display: block; padding: 16px 0 8px; }
+  .filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+  .facet { min-width: 0; }
+  .facet select { margin-top: 0; width: 100%; font-size: 15px; }
+  .catalog-tools { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; }
+  .sake-search { width: min(50%, 240px); border-color: transparent; gap: 6px; }
+  .sake-search input { font-size: 14px; }
+  .view-tools { flex-shrink: 0; }
+  .view-tools button { width: 34px; }
+  #results { font-size: 16px; margin-right: 6px; }
+  .sake-shelf { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 14px; }
+  .bottle-photo { aspect-ratio: .83; }
+  .bottle-photo [lang=ja] { left: 9px; top: 12px; font-size: 12px; }
+  .expand { right: 7px; bottom: 7px; width: 25px; height: 25px; font-size: 19px; }
+  .bottle-info { padding-top: 14px; }
+  .bottle-info h2 { font-size: clamp(20px,4.6vw,25px); line-height: 1.1; }
+  .bottle-info [lang=ja] { font-size: 13px; text-wrap: pretty; }
+  .flavor { margin-top: 8px; line-height: 1.48; font-size: 14px; }
+  .bottle-info .from { display: block; font-size: 10px; }
+  .bottle-info .from i { display: block; margin: 0; width: 0; height: 0; }
+  [data-view=list] .bottle-card { grid-template-columns: 29% 1fr; gap: 4px 18px; padding-block: 20px; }
+  [data-view=list] .bottle-photo { grid-row: 1/3; }
+  [data-view=list] .flavor { grid-column: 2; }
+  [data-view=list] .from i { display: inline-block; height: 3px; width: 3px; margin: 0 6px 2px; }
+  .guides > div { grid-template-columns: 1fr; gap: 0; }
+  .guides h2 small { margin: 6px 0; display: block; }
+  .catalog footer .link { gap: 8px; }
+  .catalog footer .link [lang=ja] { display: none; }
+  #bottle-details { width: 100%; max-height: 100dvh; }
+  #bottle-body { grid-template-columns: 1fr; }
+  .detail-image { aspect-ratio: auto; min-height: 0; height: clamp(200px, 32svh, 330px); }
+  .detail-text { padding: 24px var(--pad); }
+  .detail-text h2 { font-size: 31px; }
+  .detail-text dd { font-size: 17px; }
+  .bottle-actions { padding-block: 4px; }
+}
+@media (max-width: 410px) {
+  .catalog { width: calc(100% - 32px); }
+  .catalog-deck { font-size: 14px; }
+  .origin-map .map-link { font-size: 14px; padding-inline: 1px; }
+  .bottle-info h2 { font-size: clamp(18px, 5.1vw, 21px); }
+  .sake-search input { font-size: 13px; }
+  .sake-search { flex-grow: 1; }
+  .bottle-info [lang=ja] { font-size: 12px; }
+}

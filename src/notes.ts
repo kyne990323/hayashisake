@@ -1,8 +1,7 @@
-// The opening note lives at /sake/. Other notes have permanent, shareable paths.
 // Flavor descriptions are adapted from the breweries. Pairings and questions are editorial.
 export const notes = [
   {
-    slug: '', short: 'Ohmine', kanji: '大嶺',
+    slug: 'ohmine', short: 'Ohmine', kanji: '大嶺',
     title: 'Ohmine 3 Grain', subtitle: 'Yamadanishiki', japanese: '大嶺 3粒 山田錦',
     brewery: 'Ohmine Shuzou', region: 'Yamaguchi', prefecture: '山口県',
     rice: 'Yamadanishiki', dish: 'Sea bream sashimi', dishJa: '鯛のお刺身',

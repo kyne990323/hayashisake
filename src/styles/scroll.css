@@ -94,7 +94,7 @@ nav a[aria-current]::after {
   border-radius: 50%;
 }
 
-/* A loose page of the club journal, set against its linen cover. */
+/* A tasting note on dark paper. */
 .stationery {
   width: min(73%, 46svh, 420px);
   aspect-ratio: .89;

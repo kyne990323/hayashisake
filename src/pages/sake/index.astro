@@ -1,0 +1,141 @@
+---
+import Club from '../../layouts/Club.astro';
+import OriginMap from '../../components/OriginMap.astro';
+import { bottles, brands, regions } from '../../catalog';
+import { notes } from '../../notes';
+import { sakePath, destination } from '../../sections';
+import '../../styles/catalog.css';
+
+const groups = [
+  { key: 'region', label: 'Region', ja: '産地', items: regions.map(r => ({id: r.id, name: r.en, ja: r.ja, region: r.id})) },
+  { key: 'brand', label: 'Brand', ja: '銘柄', items: Object.entries(brands).map(([id, brand]) => ({id, ...brand})) },
+];
+const collection = bottles.map(bottle => {
+  const maker = brands[bottle.brand];
+  const area = regions.find(r => r.id === maker.region)!;
+  return { ...bottle, maker, area, image: sakePath + bottle.id + '.webp' };
+});
+---
+<Club title="Sake Collection | Hayashi Sake Club" onSake
+  description="Explore the Hayashi Sake Club tasting selection by region, brand and flavor. Read tasting notes and find a pairing for each sake.">
+  <div class="catalog frame">
+    <div class="catalog-intro">
+      <div>
+        <p class="eyebrow" lang="ja">お酒の品揃え</p>
+        <h1>Sake <em>collection</em></h1>
+        <p class="catalog-deck">A preview of the sake we offer at club tastings. Explore by region or brand, and find a flavor you’d like to try.</p>
+      </div>
+      <OriginMap />
+    </div>
+
+    <div class="catalog-bar" id="selection">
+      <div class="filters">
+        {groups.map(({key, label, ja, items}) => (
+          <div class="facet" role="group" aria-label={label}>
+            <span class="facet-title">{label} <small lang="ja">{ja}</small></span>
+            <div class="choices">
+              <button data-facet={key} data-value="" aria-pressed="true">All</button>
+              {items.map(item => (
+                <button data-facet={key} data-value={item.id} data-area={item.region} aria-pressed="false">{item.name}</button>
+              ))}
+            </div>
+            <select data-select={key} aria-label={label}>
+              <option value="">All {label.toLowerCase()}s</option>
+              {items.map(item => <option value={item.id} data-area={item.region}>{item.name} · {item.ja}</option>)}
+            </select>
+          </div>
+        ))}
+      </div>
+      <div class="catalog-tools">
+        <label class="sake-search">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg>
+          <input id="find-sake" type="search" aria-label="Search sake by name, place or flavor" placeholder="Sake or flavor" autocomplete="off" />
+        </label>
+        <div class="view-tools">
+          <span id="results" role="status">{collection.length} sakes</span>
+          <button data-layout="grid" aria-label="Grid view" aria-pressed="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M2 2H8V8H2ZM12 2H18V8H12ZM2 12H8V18H2ZM12 12H18V18H12Z" />
+            </svg>
+          </button>
+          <button data-layout="list" aria-label="List view" aria-pressed="false">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2 4H5M8 4H19M2 10H5M8 10H19M2 16H5M8 16H19"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="sake-shelf" data-view="grid">
+      {collection.map((b, i) => (
+        <article class="bottle-card" data-bottle={b.id} data-area={b.area.id} data-brand={b.brand}
+          data-keywords={[b.area.en, b.area.ja, b.maker.brewery, b.type, b.pairing, b.dish].join(' ')}>
+          <div class="bottle-photo">
+            <img src={b.image} alt="" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+            <span lang="ja">{b.maker.place}</span>
+            <span class="expand" aria-hidden="true">+</span>
+          </div>
+          <div class="bottle-info">
+            <div class="from">{b.maker.prefecture} <i></i> {b.name === b.type ? b.area.en : b.type}</div>
+            <h2><button aria-haspopup="dialog" aria-controls="bottle-details">
+              {b.maker.name} <em>{b.name}</em>
+            </button></h2>
+            <div lang="ja">{b.maker.ja}　{b.ja}</div>
+          </div>
+          <p class="flavor">{b.taste}</p>
+          <template>
+            <div class="detail-image bottle-photo" data-brand={b.brand}>
+              <img src={b.image} alt={b.maker.name + ' ' + b.name + ' sake bottle'}/>
+              <span lang="ja">{b.maker.place}</span>
+            </div>
+            <div class="detail-text">
+              <div class="from">{b.area.en} <i></i> {b.maker.prefecture}</div>
+              <h2 id="bottle-title">{b.maker.name} <em>{b.name}</em></h2>
+              <div lang="ja">{b.maker.ja}　{b.ja}</div>
+              <p class="detail-taste">{b.taste}</p>
+              <p class="detail-description">{b.detail}</p>
+              <dl>
+                <div><dt>Brewery <small lang="ja">酒蔵</small></dt><dd>{b.maker.brewery}</dd></div>
+                <div><dt>Style <small lang="ja">種類</small></dt><dd>{b.type}</dd></div>
+                <div><dt>Pair with <small lang="ja">一皿</small></dt><dd>{b.pairing}<small lang="ja">{b.dish}</small></dd></div>
+              </dl>
+            </div>
+          </template>
+        </article>
+      ))}
+    </div>
+    <div id="no-results" hidden>
+      <p>No sake matches this selection.</p>
+      <button class="link" id="clear-sake">Show all sake</button>
+    </div>
+    <section class="guides" aria-labelledby="guides-heading">
+      <h2 id="guides-heading">Tasting guides <small lang="ja">味わいの手引き</small></h2>
+      <div>
+        {notes.map(n => <a href={sakePath + n.slug + '/'} data-club-link>
+          <small lang="ja">{n.japanese}</small>
+          <span>{n.title} <em>{n.subtitle}</em></span>
+          <span aria-hidden="true">→</span>
+        </a>)}
+      </div>
+    </section>
+    <footer>
+      <a class="link" href={destination('gallery',true)} data-club-link>Seasonal gallery <span lang="ja">四季のお酒</span></a>
+      <a class="link" href="#top">Back to top <span class="arrow" aria-hidden="true"></span></a>
+    </footer>
+  </div>
+  <dialog slot="dialogs" class="folio" id="bottle-details" aria-labelledby="bottle-title">
+    <div class="dialog-bar">
+      <span class="signature">Tasting note <small lang="ja">味わい</small></span>
+      <button class="circle close" aria-label="Close tasting note" data-close autofocus>×</button>
+    </div>
+    <div id="bottle-body"></div>
+    <div class="bottle-actions">
+      <button data-step="-1" aria-label="Previous sake">← <span>Previous</span></button>
+      <span role="status" id="bottle-position"></span>
+      <button data-step="1" aria-label="Next sake"><span>Next</span> →</button>
+    </div>
+  </dialog>
+</Club>
+<script>
+  import '../../scripts/catalog';
+</script>

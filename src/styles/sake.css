@@ -156,7 +156,7 @@
 .tasting-steps h3 small { margin-left: 10px; white-space: nowrap; }
 .tasting-steps p { margin-top: .65em; }
 .tasting-steps section + section { margin-top: clamp(24px, 4svh, 48px); }
-.tasting-steps button { margin-top: 22px; color: var(--accent); }
+.tasting-steps .link { margin-top: 22px; color: var(--accent); }
 .sake-footer { padding-block: clamp(20px, 4svh, 38px); gap: 18px; }
 .sake-footer .link { gap: 14px; }
 .sake-footer a:hover { color: var(--accent); }
@@ -217,7 +217,6 @@
   .sake-list a { padding-block: 10px; }
 }
 @media (max-width: 357px) {
-  .sake-actions .bloom { display: none; }
   .sake-origin, .sake-origin span { font-size: 14px; }
   .sake-list a { font-size: 16px; }
 }

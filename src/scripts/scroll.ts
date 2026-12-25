@@ -52,7 +52,7 @@ function render() {
 
   if (current !== active) {
     chapters[active]?.link?.removeAttribute('aria-current');
-    chapters[current].link?.setAttribute('aria-current', 'location');
+    chapters[current]?.link?.setAttribute('aria-current', 'location');
     active = current;
   }
   progress.style.setProperty('--progress', String(distance > 0 ? unit(scrollY / distance) : 0));
