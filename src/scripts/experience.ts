@@ -88,9 +88,8 @@ const switcher = get<HTMLButtonElement>('.motion-pref');
 function reflectMotion() {
   switcher.setAttribute('aria-checked', String(root.classList.contains('scrolling')));
   switcher.disabled = !motion.matches;
-  get('#motion-hint').textContent = motion.matches
-    ? 'Turn off moving scenery and overlapping sections.'
-    : 'Your device’s reduced motion setting is on.';
+  get('[data-motion-on]').hidden = !motion.matches;
+  get('[data-motion-reduced]').hidden = motion.matches;
 }
 switcher.onclick = () => {
   setMotion(!root.classList.contains('scrolling'));

@@ -57,6 +57,6 @@ const clouds = [
 </div>
 <div class="seasons" role="group" aria-label="Change the season">
   {seasons.map(s=><button type="button" data-season-choice={s.id} aria-pressed={String(s.id==='autumn')}>
-    <span lang="ja" aria-hidden="true">{s.kanji}</span>{s.name}
+    <span lang="ja">{s.kanji}<small aria-hidden="true">{s.reading}</small></span>{s.name}
   </button>)}
 </div>

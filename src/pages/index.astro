@@ -4,11 +4,11 @@ import Horizon from '../components/Horizon.astro';
 import SakeGallery from '../components/SakeGallery.astro';
 import Notebook from '../components/Notebook.astro';
 import Menu from '../components/Menu.astro';
+import { sections } from '../sections';
 import '../styles/site.css';
 import '../styles/scroll.css';
 import '../styles/experience.css';
 import '../styles/folio.css';
-const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
 ---
 <!doctype html>
 <html lang="en" id="top" data-theme="cedar" data-season="autumn">
@@ -35,14 +35,17 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
           <span>Hayashi<small>Sake Club</small></span>
         </a>
         <nav id="navigation" aria-label="Club sections">
-          {sections.map(section => <a href={'#' + section.toLowerCase()}>{section}</a>)}
+          {Object.entries(sections).map(([id, { en, ja }]) => (
+            <a href={'#' + id} class="nav-title">{en}<small lang="ja">{ja}</small></a>
+          ))}
         </nav>
         <div class="tools">
           <button data-journal aria-haspopup="dialog">
             <svg width="19" height="21" viewBox="0 0 19 21" fill="none" stroke="currentColor" aria-hidden="true">
               <rect x="2" y="2" width="15" height="17" rx="2" /><path d="M6 2v17M10 2v8l2-2 2 2V2"/>
             </svg>
-            <span>Journal</span><small id="count" hidden></small>
+            <span class="nav-title">Journal<small lang="ja">わたしの手帖</small></span>
+            <small id="count" hidden></small>
           </button>
           <button class="menu" aria-haspopup="dialog" aria-controls="options" aria-label="Menu and appearance">
             <span></span><span></span>
@@ -55,8 +58,9 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
       <section class="scene" aria-labelledby="title">
         <div class="panel hero">
           <div class="frame intro">
-            <div class="eyebrow" lang="ja">日本酒の会</div>
+            <div class="eyebrow" lang="ja">日本酒のクラブ</div>
             <h1 id="title">Hayashi <em>Sake Club</em></h1>
+            <p class="welcome" lang="ja">おいしいお酒を、ごいっしょに。</p>
             <p>We explore Japanese sake over a shared meal,<br class="wide" /> one bottle at a time.</p>
             <div class="intro-actions">
               <a class="link" href="#about">Discover the club <span class="arrow" aria-hidden="true"></span></a>
@@ -88,7 +92,7 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
               </span>
             </button>
             <div class="copy">
-              <h2 class="label" id="club-heading"><span>01</span> The club</h2>
+              <h2 class="label" id="club-heading"><span>01</span> The club <small lang="ja">{sections.about.ja}</small></h2>
               <h3>What changes after <em>the first bite?</em></h3>
               <p>We start with a sip of sake on its own. Then we try it with a bite of food and pass the dish around. Someone picks up a hint of pear. Someone else tastes rice. That’s when the conversation begins.</p>
               <p>Whether you’re learning to read your first label or have a favorite brewery, there’s a place for you at the table.</p>
@@ -102,7 +106,7 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
         <div class="panel">
           <div class="chapter frame">
             <article class="copy">
-              <h2 class="label" id="sake-heading"><span>02</span> Sake notes</h2>
+              <h2 class="label" id="sake-heading"><span>02</span> Sake notes <small lang="ja">{sections.sake.ja}</small></h2>
               <h3>Ohmine 3 Grain <em>Yamadanishiki</em></h3>
               <p class="byline"><span lang="ja">大嶺 3粒 山田錦</span> <span>Ohmine Shuzou, Yamaguchi</span></p>
               <details>
@@ -116,8 +120,8 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
               <div class="note-sheet">
                 <div class="note-head"><span lang="ja">林</span> Hayashi Sake Club <i>№ 01</i></div>
                 <div class="note-lines">
-                  <span>First sip</span><em>Muscat &amp; pineapple</em>
-                  <span>Finish</span><em>A hint of matcha</em>
+                  <span>First sip <small lang="ja">ひとくち目</small></span><em>Muscat &amp; pineapple</em>
+                  <span>Finish <small lang="ja">余韻</small></span><em>A hint of matcha</em>
                 </div>
                 <svg class="note-hills" viewBox="0 0 320 77" fill="none">
                   <circle cx="228" cy="46" r="33" fill="var(--note-gold)" />
@@ -152,7 +156,7 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
               <div></div><div></div>
             </div>
             <div class="copy">
-              <h2 class="label" id="gatherings-heading"><span>04</span> Gatherings</h2>
+              <h2 class="label" id="gatherings-heading"><span>04</span> Gatherings <small lang="ja">{sections.gatherings.ja}</small></h2>
               <h3>The next <em>tasting</em></h3>
               <p>We’ll share the date, the pairings and how to join us once the next gathering is confirmed.</p>
               <details class="ritual">
@@ -172,8 +176,9 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
       <section class="scene" id="contact" aria-labelledby="contact-heading">
         <div class="panel">
           <div class="copy frame">
-            <h2 class="label" id="contact-heading"><span>05</span> Contact</h2>
+            <h2 class="label" id="contact-heading"><span>05</span> Contact <small lang="ja">{sections.contact.ja}</small></h2>
             <h3>A note to <em>the host</em></h3>
+            <p class="welcome" lang="ja">お酒のこと、集いのこと。<wbr />どうぞお気軽に。</p>
             <p>Curious about a bottle or interested in joining a tasting? Our club email will be listed here soon.</p>
           </div>
           <footer class="frame">
@@ -183,7 +188,7 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
         </div>
       </section>
     </main>
-    <Menu sections={sections} />
+    <Menu />
     <Notebook />
     <script>
       import '../scripts/scroll';

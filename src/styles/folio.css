@@ -26,15 +26,38 @@ html { scrollbar-gutter: stable; }
 }
 .signature { display: flex; align-items: center; gap: 12px; font: 22px/1 var(--serif); }
 .close { font: 27px/1 var(--sans); width: 42px; height: 42px; }
-.options-body, #tasting { display: grid; grid-template-columns: 1fr 1fr; }
-.options-body { padding: var(--pad); gap: 24px; }
+#tasting { display: grid; grid-template-columns: 1fr 1fr; }
+#options { width: min(960px, 94vw); }
+#options-title { font-size: 26px; }
+.options-body {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(32px, 6vw, 80px);
+  padding: var(--pad);
+  align-items: center;
+}
 .destinations { display: grid; }
-.destinations a { font: 30px/1.5 var(--display); }
-.destinations a span { color: var(--accent); font: italic 17px var(--serif); margin-right: 21px; }
+.destinations a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: clamp(10px, 1.6vw, 22px);
+  align-items: center;
+  padding-block: .3em;
+  font: clamp(28px, 3.6vw, 38px)/1.15 var(--serif);
+}
+.destinations a + a { border-top: 1px solid var(--rule); }
+.destinations a span { color: var(--accent); font: italic 17px var(--serif); }
+.destinations small, .themes small {
+  color: var(--accent);
+  font: clamp(15px, 1.55vw, 18px)/1.4 var(--mincho);
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
 .destinations a:hover { color: var(--accent); }
 .overline { font: 11px/1.4 var(--sans); letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
-.themes { display: flex; margin: 12px 0 24px; justify-content: space-between; gap: 12px; }
-.themes button { display: grid; justify-items: center; gap: 14px; padding: 12px 2px; font-size: 14px; }
+.themes { display: flex; margin: 20px 0; justify-content: space-between; gap: 12px; }
+.themes button { display: grid; justify-items: center; gap: 4px; padding: 12px 2px; font: 19px/1.1 var(--serif); }
+.themes .sample { margin-bottom: 10px; }
 .motion-pref { display: flex; align-items: center; justify-content: space-between; width: 100%; border-top: 1px solid var(--rule); padding: 17px 0 8px; }
 .motion-pref:disabled { cursor: default; }
 .switch { width: 42px; border: 1px solid var(--muted); border-radius: 20px; padding: 4px; }
@@ -43,6 +66,9 @@ html { scrollbar-gutter: stable; }
 [aria-checked="true"] .switch::after { margin-left: auto; background: var(--paper); }
 .folio p { color: var(--muted); font-size: 15px; line-height: 1.6; }
 #motion-hint, .folio .notice { font-size: 13px; }
+#motion-hint :lang(ja) { display: block; margin-top: 4px; line-break: strict; }
+#journal-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px .24em; }
+#journal-title small { font-size: 16px; letter-spacing: .1em; margin-left: .3em; }
 
 .folio h2:not(.signature) { font: clamp(36px,4vw,53px)/1.1 var(--display); letter-spacing: -.03em; margin: 0 0 13px; }
 .folio h2 em { color: var(--accent); }
@@ -123,14 +149,18 @@ input[type="range"]::-moz-range-thumb { width: 15px; height: 15px; background: v
 }
 @media (max-width: 690px) {
   .folio { max-height: 100dvh; width: 100%; --pad: 21px; }
+  #options { width: 100%; --pad: clamp(16px, 5vw, 30px); }
+  #options-title { font-size: 22px; }
   #studio { width: 100%; --pad: 20px; }
   .dialog-bar { padding-block: 8px; }
   .signature { font-size: 19px; }
   .options-body, #tasting { grid-template-columns: 1fr; }
-  .destinations { grid-template-columns: 1fr 1fr; gap: 4px 6px; border-bottom: 1px solid var(--rule); padding-bottom: 18px; }
-  .destinations a { font-size: clamp(20px, 5.8vw, 28px); line-height: 1.85; }
-  .destinations a span { font-size: 14px; margin-right: 8px; }
-  .themes { margin-bottom: 8px; }
+  .options-body { gap: 24px; }
+  .destinations { border-bottom: 1px solid var(--rule); }
+  .destinations a { font-size: clamp(23px, 6.9vw, 32px); min-height: 46px; padding-block: .4em; }
+  .destinations a span { font-size: 14px; }
+  .destinations small { font-size: clamp(14px, 3.9vw, 16px); letter-spacing: .045em; }
+  .themes { margin-block: 10px; }
   .impression { gap: 6px; padding: 12px; border-right: 0; border-bottom: 1px solid var(--rule); }
   #flower { width: clamp(170px, 27svh, 255px); }
   .impression .overline { font-size: 9px; }

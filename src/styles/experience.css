@@ -111,6 +111,7 @@
 [data-season="winter"] .weather i:nth-child(even) { box-shadow: 2vw 2vw 0 currentColor, 9vw 11vw 0 currentColor; }
 .seasons {
   position: absolute;
+  width: max-content;
   bottom: clamp(22px,5svh,70px);
   left: min(71.2%, 50% + 409px);
   display: flex;
@@ -129,7 +130,8 @@
   position: relative;
   color: var(--muted);
 }
-.seasons span { font: 19px/1 var(--mincho); margin-bottom: 8px; }
+.seasons span { font: 19px/1 var(--mincho); white-space: nowrap; margin-bottom: 8px; }
+.seasons small { font-size: 13px; margin-left: .3em; }
 .seasons button[aria-pressed=true], .seasons button:hover { color: var(--accent); }
 .seasons button::after { position: absolute; content: ""; width: 0; top: 100%; border-bottom: 1px solid currentColor; }
 .seasons button[aria-pressed=true]::after { width: 85%; }
@@ -210,17 +212,18 @@ html:not(.scrolling) .water.lit .ripples i:nth-child(3n) { border: 2px solid var
   .hero .hills::after { background: linear-gradient(transparent, var(--surface) 82%); }
 }
 @media (max-width: 640px) {
-  .hero { grid-template-rows: 1fr auto; background: radial-gradient(ellipse 66% 37% at 53% 78%, color-mix(in srgb, var(--gold) 12%, transparent), transparent), var(--paper); }
-  .hero .intro { padding-top: clamp(25px, 4svh, 58px); padding-bottom: 0; }
+  .hero { display: flex; flex-direction: column; background: radial-gradient(ellipse 66% 37% at 53% 78%, color-mix(in srgb, var(--gold) 12%, transparent), transparent), var(--paper); }
+  .hero .intro { flex: none; margin-block: auto; padding-top: clamp(25px, 4svh, 58px); padding-bottom: 0; }
   .hero .intro p { max-width: 35ch; }
   .intro .intro-actions { margin-top: 12px; flex-direction: row; gap: 0 17px; }
   .intro-actions :is(.link,.quiet) { letter-spacing: 0; font-size: 12px; gap: 6px; margin: 0; }
   .intro-actions .bloom { width: 19px; height: 19px; }
-  .landscape { position: relative; width: 114%; height: clamp(310px, 46svh, 106vw); margin: 0 0 0 -12%; }
+  .landscape { position: relative; align-self: start; width: 114%; flex: 1 0 204px; max-height: min(46svh, 106vw); margin: 0 0 0 -12%; }
   .firmament { top: 43%; width: min(100%, 54svh); }
   .hero .hills { mask-image: none; }
   .seasons { left: 50%; bottom: 15px; gap: 5vw; }
   .seasons span { font-size: 16px; margin-bottom: 6px; }
+  .seasons small { font-size: 12px; }
   .tools { gap: 10px; }
   .menu { width: 36px; }
   .menu span { width: 25px; }
@@ -228,13 +231,14 @@ html:not(.scrolling) .water.lit .ripples i:nth-child(3n) { border: 2px solid var
   .season-index { font-size: 17px; margin-block: 10px; }
   .style-name { font-size: 17px; margin-top: 8px; }
   .spread { padding-block: 26px 38px; }
-  .spread .label { font-size: 10px; }
   .spread .paging { margin-top: 15px; }
 }
 @media (max-width: 370px) {
   .intro .intro-actions { gap: 0 12px; }
   .intro-actions .bloom { display: none; }
   .tools { gap: 5px; }
+  [data-journal]:has(#count:not([hidden])) svg { display: none; }
+  #count { order: -1; font-size: 10px; padding: 3px 5px; }
   .seasons { gap: 3vw; }
 }
 
@@ -245,7 +249,7 @@ html:not(.scrolling) .water.lit .ripples i:nth-child(3n) { border: 2px solid var
 @media (max-width: 640px) and (max-height: 730px) {
   .hero .intro { padding-top: 21px; }
   .hero h1 { font-size: min(18.5vw, 10svh); margin-block: .23em; }
-  .landscape { height: max(244px, 41svh); }
+  .landscape { max-height: max(220px, 41svh); }
   .firmament { width: min(98%, 46svh); top: 39%; }
   .seasons { bottom: 10px; }
   .hero .hills::after { inset-block-start: 53%; }
@@ -257,10 +261,11 @@ html:not(.scrolling) .water.lit .ripples i:nth-child(3n) { border: 2px solid var
   .spread .label { gap: 12px; letter-spacing: .1em; }
 }
 @media (max-width: 340px) and (max-height: 590px) {
-  .hero .intro .eyebrow { font-size: 11px; }
+  .hero .intro { padding-top: 14px; }
+  .hero .intro .eyebrow { font-size: 14px; }
   .hero .intro .intro-actions { margin-top: 4px; }
   .hero .intro h1 { font-size: 9.25svh; }
-  .hero .landscape { height: 225px; }
+  .hero .firmament { width: min(98%, 42svh); }
 }
 /* Motion is suspended off-screen, while reading a dialog and in quiet mode. */
 @keyframes wind {

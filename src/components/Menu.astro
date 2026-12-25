@@ -1,24 +1,33 @@
 ---
-const { sections } = Astro.props as { sections: string[] };
+import { sections } from '../sections';
+const destinations = { top: { en: 'Home', ja: 'はじめに' }, ...sections };
+const themes = { Washi: '和紙', Cedar: '杉', Indigo: '藍' };
 ---
 <dialog id="options" aria-labelledby="options-title" class="folio">
   <div class="dialog-bar">
-    <h2 class="signature" id="options-title">Club menu</h2>
+    <h2 class="signature" id="options-title">Club menu <small lang="ja">メニュー</small></h2>
     <button class="circle close" aria-label="Close menu" data-close>×</button>
   </div>
   <div class="options-body">
     <div class="destinations">
-      {['Home',...sections].map((name,i)=><a href={i===0?'#top':'#'+name.toLowerCase()}><span aria-hidden="true">0{i}</span>{name}</a>)}
+      {Object.entries(destinations).map(([id, { en, ja }], i) => (
+        <a href={'#' + id}><span aria-hidden="true">0{i}</span>{en}<small lang="ja">{ja}</small></a>
+      ))}
     </div>
     <div>
-      <h3 class="overline">Appearance</h3>
-      <div class="themes" role="group" aria-label="Preview a theme">
-        {['Washi','Cedar','Indigo'].map(name=><button type="button" data-choice={name.toLowerCase()} aria-pressed={String(name==='Cedar')}>
-          <span class="sample"></span>{name}
+      <h3 class="signature" id="appearance">Appearance <small lang="ja">表示設定</small></h3>
+      <div class="themes" role="group" aria-labelledby="appearance">
+        {Object.entries(themes).map(([name, ja]) => <button type="button" data-choice={name.toLowerCase()} aria-pressed={String(name==='Cedar')}>
+          <span class="sample"></span>{name}<small lang="ja">{ja}</small>
         </button>)}
       </div>
-      <button class="motion-pref" role="switch" aria-checked="true" aria-label="Motion"><span>Motion</span><span class="switch"></span></button>
-      <p id="motion-hint"></p>
+      <button class="motion-pref" role="switch" aria-checked="true" aria-describedby="motion-hint">
+        <span class="signature">Motion <small lang="ja">動き</small></span><span class="switch"></span>
+      </button>
+      <p id="motion-hint">
+        <span data-motion-on>Animate the landscape and transitions.<span lang="ja">風景や場面の切り替えに動きをつけます。</span></span>
+        <span data-motion-reduced hidden>Your device’s reduced motion setting is on.<span lang="ja">端末の設定で動きが抑えられています。</span></span>
+      </p>
     </div>
   </div>
 </dialog>
