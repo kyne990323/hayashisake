@@ -1,0 +1,104 @@
+---
+import { seasons } from '../seasons';
+const ring = (count: number) => Array.from({ length: count }, (_, i) => i * 360 / count);
+const sprays = [
+  [-147, -87, .93, -18], [-85, -141, .4, 35], [129, -100, .62, -25],
+  [181, -12, .32, 10], [132, 69, 1.04, 34], [-161, 48, .46, 22], [-99, 114, .68, -29]
+];
+---
+<div class="art still-life" aria-hidden="true">
+  <svg viewBox="-240 -240 480 480" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round">
+    <defs>
+      <linearGradient id="sake-glass">
+        <stop stop-color="var(--glass-edge)" />
+        <stop offset=".09" stop-color="var(--glass-body)" />
+        <stop offset=".19" stop-color="var(--glass-light)" />
+        <stop offset=".28" stop-color="var(--glass-body)" />
+        <stop offset=".79" stop-color="var(--glass-edge)" />
+        <stop offset=".94" stop-color="var(--glass-body)" />
+        <stop offset="1" stop-color="var(--glass-edge)" />
+      </linearGradient>
+      <linearGradient id="sake-foil">
+        <stop stop-color="#987044" /><stop offset=".23" stop-color="#ffe6b1" />
+        <stop offset=".68" stop-color="#b28148" /><stop offset="1" stop-color="#f5d599" />
+      </linearGradient>
+      <linearGradient id="sake-paper">
+        <stop stop-color="#c3ad88" /><stop offset=".22" stop-color="#fff3d8" />
+        <stop offset=".65" stop-color="#f1e0be" /><stop offset="1" stop-color="#ad9975" />
+      </linearGradient>
+      <clipPath id="label-cut"><rect x="-59" y="9" width="118" height="140" rx="2" /></clipPath>
+      <g id="sakura">
+        {ring(5).map(a => <g transform={'rotate('+a+')'}>
+          <path d="M0-3Q-28-32-6-44L0-37L6-44Q28-32 0-3Z" fill="var(--gold)" fill-opacity=".16"/>
+          <path d="M0-4V-21M-5-5L-9-16M5-5L9-16"/>
+          <circle cy="-21" r="1.5" fill="currentColor"/>
+        </g>)}
+        <circle r="5" fill="currentColor"/>
+      </g>
+      <g id="sparkle">
+        <circle r="28" fill="var(--gold)" fill-opacity=".08"/>
+        <path d="M-20-4Q-17-19 0-21" stroke-width="2"/>
+        <circle cx="28" cy="-41" r="7"/><circle cx="-17" cy="-59" r="3"/>
+        <circle cx="-38" cy="24" r="9"/><circle cx="-39" cy="-11" r="4"/>
+      </g>
+      <g id="maple">
+        <path d="M0-48L9-14L32-35L26-3L45-10L30 16L9 21L16 33L0 25L-16 33L-9 21L-30 16L-45-10L-26-3L-32-35L-9-14Z" fill="var(--gold)" fill-opacity=".18"/>
+        <path d="M0-44V21Q0 34-7 44M-30-31L0 21L30-31M-42-8L0 21L42-8M-21-4L-12 1L-11-10M11-10L12 1L21-4"/>
+      </g>
+      <g id="snow">
+        {ring(6).map(a => <path d="M0 0V-44M-11-34L0-24L11-34M-7-15L0-9L7-15" transform={'rotate('+a+')'}/>)}
+      </g>
+    </defs>
+    <circle r="201" stroke-opacity=".32"/>
+    <circle r="193" stroke-dasharray="1 5" stroke-width="2" opacity=".6"/>
+    <circle r="157" fill="var(--gold)" fill-opacity=".045" stroke-opacity=".35"/>
+    <g class="season-etching">
+      {['sakura','sparkle','maple','snow'].map((motif,i) => (
+        <g data-selection={seasons[i].id}>
+          {sprays.map(([x,y,k,a]) => <use href={'#'+motif} transform={`translate(${x} ${y}) rotate(${a}) scale(${k})`} />)}
+        </g>
+      ))}
+    </g>
+    <g opacity=".64">
+      {[0,1,2,3].map(i => <ellipse cy="198" rx={93+i*33} ry={6+i*6} opacity={1-i*.22} />)}
+    </g>
+    <g class="carafe" stroke="url(#sake-foil)">
+      <path d="M-26-190L-28-125C-30-69-69-82-69-8V182Q-69 201-51 201H51Q69 201 69 182V-8C69-82 30-69 28-125L26-190Z" fill="url(#sake-glass)" />
+      <path d="M-18-166V-128C-18-68-55-79-55-12M-54 163V182Q-54 189-43 189" stroke="#fff" stroke-opacity=".32" stroke-linecap="round" stroke-width="4" />
+      <path d="M-66 183Q-67 197-45 197H45Q67 197 66 183" stroke-opacity=".6" />
+      <rect x="-29" y="-208" width="58" height="32" rx="4" fill="url(#sake-foil)" />
+      <path d="M-29-184H29M-29-180H29M-29-202H29" stroke="#3d2918" stroke-opacity=".55"/>
+      <path d="M-26-156H26M-26-152H26" />
+      <g transform="translate(0 -39)">
+        <circle r="19" />
+        {ring(12).map(a => <ellipse cy="-7" rx="4.5" ry="9" transform={'rotate('+a+')'} />)}
+      </g>
+      <g clip-path="url(#label-cut)" stroke="none">
+        <rect x="-59" y="9" width="118" height="140" fill="url(#sake-paper)" />
+        <circle cy="64" r="37" fill="var(--label-sun)" />
+        {seasons.map(s => <text data-selection={s.id} y="82" lang="ja" text-anchor="middle" font-size="55" font-family="var(--mincho)" fill="#20342c">{s.kanji}</text>)}
+        {[-37,55].map((x,i) => <g transform={`translate(${x} ${185-i*11}) rotate(${i? -14:16})`}>
+          {ring(14).map((_,j) => <ellipse rx={118-j*5} ry={74-j*3} fill="#19392f" stroke="#e5c78e" stroke-width=".86"/>)}
+        </g>)}
+      </g>
+      <path d="M-59 5H59M-59 153H59"/>
+    </g>
+  </svg>
+</div>
+<div class="copy">
+  <h2 class="label" id="gallery-heading"><span>03</span> Gallery &nbsp; / &nbsp; Sake styles</h2>
+  <div class="styles-list" aria-live="polite" aria-atomic="true">
+    {seasons.map((s,i) => <div data-selection={s.id}>
+      <div class="season-index"><span lang="ja">{s.kanji}</span> {s.name} &nbsp; / &nbsp; 0{i+1} of 0{seasons.length}</div>
+      <h3>{s.style}</h3>
+      <div class="style-name" lang="ja">{s.japanese}</div>
+      <p>{s.note}</p>
+    </div>)}
+  </div>
+  <div class="paging">
+    <button class="circle" type="button" aria-label="Previous sake style" data-direction="-1">←</button>
+    <button class="circle" type="button" aria-label="Next sake style" data-direction="1">→</button>
+    <button class="quiet" type="button" id="share-style">Copy style link</button>
+  </div>
+  <a class="link" href="#gatherings">Upcoming gatherings <span class="arrow" aria-hidden="true"></span></a>
+</div>

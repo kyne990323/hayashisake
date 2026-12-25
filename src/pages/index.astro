@@ -1,7 +1,7 @@
 ---
 import Bloom from '../components/Bloom.astro';
 import Horizon from '../components/Horizon.astro';
-import Plate from '../components/Plate.astro';
+import SakeGallery from '../components/SakeGallery.astro';
 import Notebook from '../components/Notebook.astro';
 import Menu from '../components/Menu.astro';
 import '../styles/site.css';
@@ -17,7 +17,7 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Hayashi Sake Club</title>
-    <meta name="description" content="Japanese sake, food pairings and small gatherings around a shared table." />
+    <meta name="description" content="Explore Japanese sake styles, tasting notes and small gatherings around a shared table." />
     <script is:inline>
       const params = new URLSearchParams(location.search);
       const season = params.get('season');
@@ -70,14 +70,13 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
       <section class="scene" id="about" aria-labelledby="club-heading">
         <div class="panel">
           <div class="chapter frame">
-            <button class="art water" aria-label="Tap the water for a tasting prompt">
+            <button class="art water" type="button" aria-label="Create a ripple">
               <span class="pool" aria-hidden="true">
                 <span class="drop"></span>
                 <span class="ripples">
                   {Array.from({ length: 18 }, (_, i) => <i style={'--i:' + i}></i>)}
                 </span>
               </span>
-              <span class="water-prompt" aria-live="polite">Tap the water</span>
             </button>
             <div class="copy">
               <h2 class="label" id="club-heading"><span>01</span> The club</h2>
@@ -116,7 +115,7 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
       <section class="scene" id="gallery" aria-labelledby="gallery-heading">
         <div class="panel">
           <div class="chapter frame spread">
-            <Plate />
+            <SakeGallery />
           </div>
         </div>
       </section>

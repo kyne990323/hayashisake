@@ -75,7 +75,7 @@ function swipe(target: HTMLElement) {
 swipe(gallery);
 swipe(sky);
 
-const share = get<HTMLButtonElement>('#share-pairing');
+const share = get<HTMLButtonElement>('#share-style');
 share.onclick = () => {
   const url = new URL(location.pathname, location.origin);
   url.searchParams.set('season', root.dataset.season!);
@@ -106,21 +106,13 @@ document.querySelectorAll<HTMLElement>('[data-close]').forEach(btn => btn.onclic
   if (typeof dialog.requestClose === 'function') dialog.requestClose();
   else if (dialog.dispatchEvent(new Event('cancel', {cancelable:true}))) dialog.close();
 });
-document.addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || document.querySelector('dialog[open]') ||
-      (e.target instanceof HTMLElement && e.target.matches('input,textarea,[contenteditable]'))) return;
-  if (e.key.toLowerCase() === 'm') openDialog(options);
-  if (e.key.toLowerCase() === 'j') get('[data-journal]').click();
-});
 
 const water = get<HTMLButtonElement>('.water');
-const questions = ['What do you smell before you sip?', 'Where do you feel the first sip?', 'Does the flavor change with food?', 'What lingers when the glass is empty?'];
-let question = 0;
 water.onclick = () => {
-  const prompt = questions[question++ % questions.length];
-  get('.water-prompt').textContent = prompt;
-  water.setAttribute('aria-label', prompt + ' Tap for another prompt.');
-  if (!root.classList.contains('scrolling')) return;
+  if (!root.classList.contains('scrolling')) {
+    water.classList.toggle('lit');
+    return;
+  }
   const ripple = document.createElement('i');
   ripple.className = 'wave';
   get('.ripples').appendChild(ripple);

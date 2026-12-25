@@ -1,23 +1,23 @@
-// Editorial pairing ideas for the preview, shared by the opening and gallery.
+// The club's seasonal selections, not an availability calendar.
 export const seasons = [
   {
     id: 'spring', name: 'Spring', kanji: '春',
-    dish: 'Peas &', finish: 'young mint',
-    note: 'Crush a few sweet peas onto warm rice. Try a sip before and after a mint leaf. Does the sake seem more fragrant?',
+    style: 'Junmai Ginjo', japanese: '純米吟醸',
+    note: 'A cool, slow fermentation brings out delicate aromas in this style, brewed without added alcohol. Look for a hint of blossom or ripe fruit as the glass warms.',
   },
   {
     id: 'summer', name: 'Summer', kanji: '夏',
-    dish: 'Sea bream', finish: '& lime',
-    note: 'Taste a slice of sea bream on its own, then add a drop of fresh lime. Take a sip and see how long the citrus stays with you.',
+    style: 'Sparkling Sake', japanese: '発泡清酒',
+    note: 'Some brewers let fermentation create the bubbles. Others add carbonation. Watch the fine bubbles climb the glass, then notice the texture as they fade.',
   },
   {
     id: 'autumn', name: 'Autumn', kanji: '秋',
-    dish: 'Shiitake', finish: '& chestnut',
-    note: 'Try a roasted shiitake with a sliver of sweet chestnut. Return to your glass. Which do you notice first, the fruit or the rice?',
+    style: 'Hiyaoroshi', japanese: 'ひやおろし',
+    note: 'Brewers traditionally pasteurize this sake once in spring and let it rest through summer. By its autumn release, the flavors have had time to soften and come together.',
   },
   {
     id: 'winter', name: 'Winter', kanji: '冬',
-    dish: 'Daikon', finish: '& yuzu',
-    note: 'Spoon a little warm broth over tender daikon and finish with a curl of yuzu peel. How does the next sip feel after the warmth of the broth?',
+    style: 'Nigori', japanese: 'にごり酒',
+    note: 'A coarse mesh lets fine particles of rice through during pressing. They give nigori its cloudy appearance and a texture that can range from silky to rich and creamy.',
   },
 ] as const;

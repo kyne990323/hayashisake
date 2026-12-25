@@ -42,9 +42,7 @@ html { scrollbar-gutter: stable; }
 [aria-checked="true"] .switch { background: var(--accent); border-color: var(--accent); }
 [aria-checked="true"] .switch::after { margin-left: auto; background: var(--paper); }
 .folio p { color: var(--muted); font-size: 15px; line-height: 1.6; }
-#motion-hint, .folio .shortcuts, .folio .notice { font-size: 13px; }
-.shortcuts { margin-top: 40px; }
-kbd { font: 12px var(--sans); padding: 3px 6px; border: 1px solid var(--rule); border-radius: 4px; }
+#motion-hint, .folio .notice { font-size: 13px; }
 
 .folio h2:not(.signature) { font: clamp(36px,4vw,53px)/1.1 var(--display); letter-spacing: -.03em; margin: 0 0 13px; }
 .folio h2 em { color: var(--accent); }
@@ -133,7 +131,6 @@ input[type="range"]::-moz-range-thumb { width: 15px; height: 15px; background: v
   .destinations a { font-size: clamp(20px, 5.8vw, 28px); line-height: 1.85; }
   .destinations a span { font-size: 14px; margin-right: 8px; }
   .themes { margin-bottom: 8px; }
-  .shortcuts { display: none; }
   .impression { gap: 6px; padding: 12px; border-right: 0; border-bottom: 1px solid var(--rule); }
   #flower { width: clamp(170px, 27svh, 255px); }
   .impression .overline { font-size: 9px; }

@@ -8,25 +8,27 @@
 
 ## Interactive preview
 
-- Drag across the sky or select Spring, Summer, Autumn or Winter. The gallery follows the same season. Its arrows, left and right keys and horizontal swipes change the pairing. [Try the winter plate](https://kyne990323.github.io/hayashisake/?season=winter#gallery).
-- Tap the water in About for a tasting prompt. Open Gatherings for a three-step introduction.
+- Drag across the sky or select Spring, Summer, Autumn or Winter. The gallery follows the same season. Swipe or use the gallery arrows to browse Junmai Ginjo, Sparkling Sake, Hiyaoroshi and Nigori. [Try the winter sake](https://kyne990323.github.io/hayashisake/?season=winter#gallery).
+- Tap the water in About to create ripples. Open Gatherings for a three-step introduction.
 - Choose **Create a tasting print** or **Record your tasting**. Five sliders shape a flower. Change the sake name to record another bottle. The initial scores illustrate how the controls work.
-- Open **Journal** to review, edit, copy or delete your notes. Entries and the motion preference use local storage in this browser profile. Clearing site data removes them. Copy a note to keep a separate record. Pairing links contain only the season, optional theme and gallery anchor.
-- Press **M** for the menu, **J** for the journal or **Esc** to close a dialog. In the menu, turn off motion to remove parallax, drifting scenery and overlapping sections. The device’s reduced motion setting takes priority.
+- Open **Journal** to review, edit, copy or delete your notes. Entries and the motion preference use local storage in this browser profile. Clearing site data removes them. Copy a note to keep a separate record. Sake style links contain only the season, optional theme and gallery anchor.
+- Use the header menu to turn off parallax, drifting scenery and overlapping sections. The device’s reduced motion setting takes priority.
 
-The seasonal pairings are sample ideas, independent of club events. The landscape, tableware and tasting prints use inline SVG and CSS. No photo library, remote fonts or extra runtime packages are required.
+The four seasonal selections are editorial choices. The landscape, bottle illustrations and tasting prints use inline SVG and CSS. No photo library, remote fonts or extra runtime packages are required.
+
+Style descriptions draw on the Japan Sake and Shochu Makers Association’s [label guide](https://japansake.or.jp/sake/en/basic/how-to-read-sake-bottle-labels/), [glossary](https://japansake.or.jp/sake/en/basic/glossary/) and [guide to Hiyaoroshi](https://japansake.or.jp/sake/en/topic/quick-guides/hiyaoroshi-enjoy-the-aroma-and-taste-of-autumn/).
 
 ## Website plan
 
 Cedar is the default theme. Each section covers the previous one as you scroll. The navigation tracks the current section. With reduced motion enabled, the site uses a normal scrolling layout without pinning or parallax.
 
-The homepage brings together five sections. The illustrated pairing gallery is temporary. Original photos, event dates and the host email are still to come.
+The homepage brings together five sections. Original photos, event dates and the host email are still to come.
 
 | Section | Content |
 | --- | --- |
 | About | The host, the club and what to expect at a tasting |
 | Sake | English and Japanese bottle names, breweries, tasting notes and food pairings |
-| Gallery | Original photographs of bottles, dishes and past gatherings |
+| Gallery | Seasonal sake styles, with space for future photographs of bottles and gatherings |
 | Gatherings | Upcoming dates, themes and recaps of past events |
 | Contact | A direct email link for questions about a sake or a gathering |
 
@@ -43,7 +45,7 @@ npm ci
 npm run dev
 ```
 
-Open the development URL ending in `/hayashisake/`. Edit the page in `src/pages/index.astro`, the seasonal dishes in `src/seasons.ts` and the theme variables in `src/styles/site.css`. The landscape, plates, notebook and menu live in `src/components/`. Interaction logic lives in `src/scripts/` and styles in `src/styles/`. The sample sake note draws on [Ohmine’s description and pairing suggestions](https://store.ohmine.jp/products/137165036).
+Open the development URL ending in `/hayashisake/`. Edit the page in `src/pages/index.astro`, the seasonal sake styles in `src/seasons.ts` and the theme variables in `src/styles/site.css`. The landscape, sake gallery, notebook and menu live in `src/components/`. Interaction logic lives in `src/scripts/` and styles in `src/styles/`. The sample sake note draws on [Ohmine’s description and pairing suggestions](https://store.ohmine.jp/products/137165036).
 
 ## Publishing
 
