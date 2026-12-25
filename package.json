@@ -8,10 +8,15 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "catalog": "node scripts/catalog.mjs",
+    "test": "node --test scripts/catalog.test.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {
     "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5"
   }
 }

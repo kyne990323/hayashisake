@@ -12,7 +12,26 @@ Open the [Sake collection](https://kyne990323.github.io/hayashisake/sake/) to br
 
 The three illustrated guides draw on the breweries’ descriptions of [Ohmine 3 Grain](https://store.ohmine.jp/products/137165036), [Hakkaisan Tokubetsu Honjozo](https://www.hakkaisan.com/our-products/hakkaisan-tokubetsu-honjozo/) and [Nanbu Bijin Tokubetsu Junmai](https://www.nanbubijin.co.jp/sake/type/tokubetsu_junmaishu/). The tasting questions and meal suggestions are editorial examples.
 
-Edit `src/catalog.ts` for the selection and `src/notes.ts` for the guides. The shared layout and navigation live in `src/layouts/Club.astro` and `src/sections.ts`.
+## Sake database
+
+[The SQLite database](data/sake.sqlite) is the single source for the catalog, the three tasting guides and the homepage tasting note. Astro reads it during the build. Visitors browse static HTML. The repository and the database are public, so keep private information elsewhere.
+
+Use Node.js 24 from the project root. Run `npm run catalog` for the list of IDs. To inspect one sake and change its tasting note, use the following commands with your own text.
+
+```sh
+npm run catalog -- show yamada-45
+npm run catalog -- set yamada-45 tasting_note "Ripe apple with a dry opening and a gently sweet finish."
+npm test
+npm run build
+```
+
+The command can edit `name`, `name_ja`, `style`, `tasting_note`, `description`, `pairing` and `pairing_ja`. For adding bottles or changing relationships, open `data/sake.sqlite` with a SQLite editor and enable foreign keys.
+
+- Each row in `sakes` has a permanent ID used in bottle links and guide URLs. Set `brand_id` to an existing brand. The `brands` and `regions` tables provide the filter labels.
+- To list a sake, supply its style, description, tasting note, pairing, English and Japanese names, photo filename and a unique positive `catalog_position`. Put the approved photo in `public/sake/`. Set the position to `NULL` to remove it from the shelf without deleting its record.
+- A row in `tasting_guides` links a longer guide to a sake via `sake_id`. The first guide by position also supplies the homepage note.
+
+Refresh the dev page after editing. Restart the dev server for new guide URLs. Close the database editor, then commit the database and any new photos together. Pushing to `main` rebuilds the public site.
 
 ## Catalog photography and references
 
@@ -25,8 +44,6 @@ The club preview uses small WebP copies of product photographs from the brewerie
 | [Suwaizumi · Suwa Shuzo](https://suwaizumi.info/ja/document/) | [Usagi](https://suwaizumi.info/ja/document/img/pdf_jyunmaishu_720.pdf), [Momonga](https://suwaizumi.info/ja/document/img/pdf_momonga_yamada.pdf), [Ootori Gold](https://suwaizumi.info/ja/document/img/pdf_ootori_gold.pdf) |
 | [Mitsutake Shuzojo](https://www.kinpa.jp/media.php) | [Tezukuri Junmai](https://www.kinpa.jp/products/sake/tezukurijummaishu.php) |
 | [Asabiraki](https://www.asabiraki-net.jp/download/) | [Red Label](https://www.asabiraki-net.jp/item/188/), [White Label](https://www.asabiraki-net.jp/item/200/) |
-
-The regional locator uses a simplified outline of Japan from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/). Pins indicate representative locations in the four regions in this selection.
 
 ## Homepage
 
@@ -52,7 +69,7 @@ The homepage brings together five sections. Original photos, event dates and the
 | Gatherings | Upcoming dates, themes and recaps of past events |
 | Contact | A direct email link for questions about a sake or a gathering |
 
-The design takes cues from fine-dining restaurant websites, with generous spacing, understated typography and photography supplied by the host.
+The design takes cues from fine-dining restaurant websites, with generous spacing, understated typography and photographs from the breweries.
 
 ## Local preview
 
@@ -65,7 +82,7 @@ npm ci
 npm run dev
 ```
 
-Open the development URL ending in `/hayashisake/`. Edit the page in `src/pages/index.astro`, the seasonal sake styles in `src/seasons.ts` and the theme variables in `src/styles/site.css`. The landscape, sake gallery, map and menu live in `src/components/`. Interaction logic lives in `src/scripts/` and styles in `src/styles/`. The sample sake note draws on [Ohmine’s description and pairing suggestions](https://store.ohmine.jp/products/137165036).
+Open the development URL ending in `/hayashisake/`. Edit the page in `src/pages/index.astro`, the seasonal sake styles in `src/seasons.ts` and the theme variables in `src/styles/site.css`. The landscape, sake gallery and menu live in `src/components/`. Interaction logic lives in `src/scripts/` and styles in `src/styles/`. The sample sake note draws on [Ohmine’s description and pairing suggestions](https://store.ohmine.jp/products/137165036).
 
 ## Publishing
 

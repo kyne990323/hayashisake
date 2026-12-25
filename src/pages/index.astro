@@ -3,6 +3,9 @@ import Horizon from '../components/Horizon.astro';
 import SakeGallery from '../components/SakeGallery.astro';
 import Club from '../layouts/Club.astro';
 import { sections, sakePath } from '../sections';
+import { readCatalog } from '../catalog';
+
+const featured = readCatalog().notes[0];
 ---
 <Club>
   <section class="scene" aria-labelledby="title">
@@ -57,11 +60,11 @@ import { sections, sakePath } from '../sections';
       <div class="chapter frame">
         <article class="copy">
           <h2 class="label" id="sake-heading"><span>02</span> Sake notes <small lang="ja">{sections.sake.ja}</small></h2>
-          <h3>Ohmine 3 Grain <em>Yamadanishiki</em></h3>
-          <p class="byline"><span lang="ja">大嶺 3粒 山田錦</span> <span>Ohmine Shuzou, Yamaguchi</span></p>
+          <h3>{featured.title} <em>{featured.subtitle}</em></h3>
+          <p class="byline"><span lang="ja">{featured.japanese}</span> <span>{featured.brewery}, {featured.region}</span></p>
           <details>
             <summary>Tasting note &amp; pairing</summary>
-            <p>Ohmine describes Muscat grape and pineapple on the first sip, with a touch of matcha bitterness at the finish. Try a slice of sea bream sashimi between sips. Which flavor lingers?</p>
+            <p>{featured.summary} {featured.pairing}</p>
           </details>
           <div class="sake-links">
             <a class="link" href={sakePath} data-club-link>Sake collection <span aria-hidden="true">→</span></a>
@@ -72,8 +75,8 @@ import { sections, sakePath } from '../sections';
           <div class="note-sheet">
             <div class="note-head"><span lang="ja">林</span> Hayashi Sake Club <i>№ 01</i></div>
             <div class="note-lines">
-              <span>First sip <small lang="ja">ひとくち目</small></span><em>Muscat &amp; pineapple</em>
-              <span>Finish <small lang="ja">余韻</small></span><em>A hint of matcha</em>
+              <span>First sip <small lang="ja">ひとくち目</small></span><em>{featured.firstShort}</em>
+              <span>Finish <small lang="ja">余韻</small></span><em>{featured.finishShort}</em>
             </div>
             <svg class="note-hills" viewBox="0 0 320 77" fill="none">
               <circle cx="228" cy="46" r="33" fill="var(--note-gold)" />

@@ -13,8 +13,6 @@ const steps = all<HTMLButtonElement>('[data-step]');
 const region = get<HTMLSelectElement>('[data-select="region"]');
 const brand = get<HTMLSelectElement>('[data-select="brand"]');
 const facets = all('[data-facet]');
-const map = all('.map-link');
-const pins = Array.from(document.querySelectorAll<SVGGElement>('[data-pin]'));
 const layouts = all('[data-layout]');
 let current: HTMLElement | undefined;
 let visible = cards;
@@ -45,8 +43,6 @@ function render() {
     button.hidden = !!(isBrand && area && button.dataset.value && button.dataset.area !== area);
     button.setAttribute('aria-pressed', String(button.dataset.value === (isBrand ? brand.value : area)));
   }
-  for (const pin of map) pin.setAttribute('aria-pressed', String(pin.dataset.region === area));
-  for (const pin of pins) pin.classList.toggle('chosen', pin.dataset.pin === area);
   for (const btn of layouts) btn.setAttribute('aria-pressed', String(btn.dataset.layout === shelf.dataset.view));
   visible = cards.filter((card, i) => {
     card.hidden = !!((area && card.dataset.area !== area) || (brand.value && card.dataset.brand !== brand.value)
@@ -66,12 +62,6 @@ function choose(key: string, value: string) {
   render();
 }
 facets.forEach(btn => btn.onclick = () => choose(btn.dataset.facet!, btn.dataset.value!));
-function selectOnMap(area: string) {
-  choose('region', region.value === area ? '' : area);
-  get('#selection').scrollIntoView({ block: 'start' });
-}
-map.forEach(btn => btn.onclick = () => selectOnMap(btn.dataset.region!));
-pins.forEach(pin => pin.onclick = () => selectOnMap(pin.dataset.pin!));
 region.onchange = () => choose('region', region.value);
 brand.onchange = () => choose('brand', brand.value);
 search.oninput = render;

@@ -2,17 +2,15 @@
 import Club from '../../layouts/Club.astro';
 import Sakazuki from '../../components/Sakazuki.astro';
 import { sakePath, destination } from '../../sections';
-import { notes } from '../../notes';
+import { readCatalog } from '../../catalog';
 import '../../styles/sake.css';
 
 export function getStaticPaths() {
-  return notes.map((note, index) => ({
-    params: { bottle: note.slug },
-    props: { index },
-  }));
+  return readCatalog().notes.map(note => ({ params: { bottle: note.slug } }));
 }
 
-const { index } = Astro.props;
+const { notes } = readCatalog();
+const index = notes.findIndex(item => item.slug === Astro.params.bottle);
 const note = notes[index];
 const next = notes[(index + 1) % notes.length];
 const name = note.title + ' ' + note.subtitle;
