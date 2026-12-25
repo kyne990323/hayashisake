@@ -1,0 +1,25 @@
+---
+const { sections } = Astro.props as { sections: string[] };
+---
+<dialog id="options" aria-labelledby="options-title" class="folio">
+  <div class="dialog-bar">
+    <h2 class="signature" id="options-title">Club menu</h2>
+    <button class="circle close" aria-label="Close menu" data-close>×</button>
+  </div>
+  <div class="options-body">
+    <div class="destinations">
+      {['Home',...sections].map((name,i)=><a href={i===0?'#top':'#'+name.toLowerCase()}><span aria-hidden="true">0{i}</span>{name}</a>)}
+    </div>
+    <div>
+      <h3 class="overline">Appearance</h3>
+      <div class="themes" role="group" aria-label="Preview a theme">
+        {['Washi','Cedar','Indigo'].map(name=><button type="button" data-choice={name.toLowerCase()} aria-pressed={String(name==='Cedar')}>
+          <span class="sample"></span>{name}
+        </button>)}
+      </div>
+      <button class="motion-pref" role="switch" aria-checked="true" aria-label="Motion"><span>Motion</span><span class="switch"></span></button>
+      <p id="motion-hint"></p>
+      <p class="shortcuts"><kbd>M</kbd> Menu &nbsp; <kbd>J</kbd> Journal &nbsp; <kbd>Esc</kbd> Close</p>
+    </div>
+  </div>
+</dialog>

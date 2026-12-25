@@ -1,0 +1,91 @@
+---
+import { seasons } from '../seasons';
+---
+<div class="art still-life" aria-hidden="true">
+  <svg viewBox="-248 -248 496 496" fill="none" stroke="currentColor" stroke-width="1.3">
+    <defs>
+      <radialGradient id="glaze" cx=".36" cy=".3" r=".73">
+        <stop stop-color="var(--glaze)" />
+        <stop offset=".85" stop-color="var(--dish)" />
+        <stop offset="1" stop-color="var(--glaze)" />
+      </radialGradient>
+      <g id="leaf">
+        <path fill="var(--glaze)" d="M0 0Q-39-34 3-85Q36-25 0 0Z"/>
+        <path d="M0 3Q2-37 3-85 M-2-21l-10-13 M1-26l11-15 M0-39l-11-15 M2-47l8-13"/>
+      </g>
+      <g id="lime">
+        <path d="M-60 0a60 60 0 0 0 120 0Z" fill="var(--glaze)"/>
+        <path d="M-50 6a50 47 0 0 0 100 0Z" />
+        {Array.from({length:6},(_,i)=><path d="M0 6L0 52" transform={'rotate('+(i*30-75)+' 0 6)'} />)}
+      </g>
+      <g id="chestnut">
+        <path d="M-29 0Q-31-14 0-39Q28-22 29-1Q29 19 0 19Q-27 19-29 0Z" fill="var(--dish)"/>
+        <path d="M-27 9Q-23 20 0 19Q24 20 27 8Q0-1-27 9" fill="currentColor"/>
+        <path d="M0-33Q-16-8-10 0 M4-30Q-6-11-2 0 M8-26Q3-12 6-1 M12-23Q17-10 15 1" opacity=".65"/>
+      </g>
+    </defs>
+    <circle r="213" stroke-opacity=".38" stroke-dasharray="1 5" />
+    <circle r="199" fill="url(#glaze)" stroke-width="2.5"/>
+    <circle r="192"/><circle r="166" stroke-width=".7"/><circle r="157"/>
+    {Array.from({length:96},(_,i)=><path d="M0-189q-11 11 0 21q11-10 0-21Z" transform={'rotate('+(i*3.75)+')'} opacity=".6" stroke-width=".75"/>)}
+    <circle r="130" stroke-dasharray="1 6"/>
+    <g data-course="spring">
+      <use href="#leaf" transform="translate(-5 -10) rotate(-58)"/>
+      <use href="#leaf" transform="translate(-7 -11) rotate(-4) scale(.88)"/>
+      <use href="#leaf" transform="translate(0 -12) rotate(45) scale(1.18)"/>
+      <path d="M-92 42Q-37-42 96 1Q33 85-92 42Z" fill="var(--dish)"/>
+      {Array.from({length:5},(_,i)=><circle cx={-55+i*29} cy={29-i*6+(i-2)**2*2} r={13-Math.abs(i-2)*1.7} fill="var(--glaze)" />)}
+      <g transform="translate(0 73) rotate(-14)">{Array.from({length:13},(_,i)=><ellipse cx={(i*43)%91-38} cy={(i*19)%26} rx="5" ry="2" transform={`rotate(${i*30} ${(i*43)%91-38} ${(i*19)%26})`} />)}</g>
+    </g>
+    <g data-course="summer">
+      <use href="#leaf" transform="translate(-66 12) rotate(19) scale(1.14)"/>
+      <use href="#leaf" transform="translate(-66 12) rotate(-12) scale(.78)"/>
+      {[0,1,2,3].map(i=><g transform={`translate(${i*26-42} ${32-i*14}) rotate(-18)`}>
+        <path d="M-24 45Q-22-23 0-64L35-56Q11-11 15 52Z" fill="var(--glaze)"/>
+        {Array.from({length:7},(_,j)=><path d={`M${-20+(6-j)**2*.57} ${j*13-43}q13-13 34 3`} opacity=".7" />)}
+      </g>)}
+      <use href="#lime" transform="translate(46 42) rotate(-28) scale(.84)"/>
+    </g>
+    <g data-course="autumn">
+      <g transform="translate(-22 -11) rotate(-18)">
+        <path d="M0-72Q74-71 74-3Q67 76-4 75Q-80 70-75-7Q-61-76 0-72Z" fill="var(--glaze)"/>
+        <circle r="63" stroke-dasharray="1 5" stroke-width="3" />
+        <path d="M0-57L7-11L48-29L12 0L48 29L7 11L0 57L-7 11L-48 29L-12 0L-48-29L-7-11Z" fill="currentColor"/>
+        {Array.from({length:6},(_,i)=><path d="M19-21Q37-35 15-43 M21-28Q25-33 20-38" transform={'rotate('+i*60+')'}/>)}
+      </g>
+      <use href="#leaf" transform="translate(33 3) rotate(20) scale(.92)"/>
+      <use href="#chestnut" transform="translate(66 18) rotate(21)" />
+      <use href="#chestnut" transform="translate(27 68) rotate(-19) scale(1.12)"/>
+      <use href="#chestnut" transform="translate(-32 82) rotate(-46) scale(.75)"/>
+    </g>
+    <g data-course="winter">
+      <circle r="97" stroke-dasharray="38 8 16 4" opacity=".62"/>
+      <circle r="73" fill="var(--glaze)" />
+      <circle r="65" />
+      {[-1,1].map(k=><g transform={'rotate('+(k*45)+')'}><path d="M-20-60v120M20-60v120" opacity=".62"/></g>)}
+      <path d="M-24 29Q33 12 7-14C-23-45 57-56 40-26C18 8-59-14-42 26Q-22 61 33 18" stroke-width="6"/>
+      <use href="#lime" transform="translate(-14 -65) rotate(191) scale(.68)"/>
+      <use href="#leaf" transform="translate(24 68) rotate(71) scale(.7)"/>
+    </g>
+    <g transform="rotate(24) translate(0 204)">
+      <rect x="94" y="-33" width="24" height="65" rx="9" fill="var(--glaze)" />
+      {[-1,1].map(k=><path d="M-227-1L200-5V5L-227 1Z" transform={`translate(0 ${k*11}) rotate(${k*1.36})`} fill="var(--dish)" stroke-width="2" />)}
+    </g>
+  </svg>
+</div>
+<div class="copy">
+  <h2 class="label" id="gallery-heading"><span>03</span> Gallery &nbsp; / &nbsp; Seasonal pairings</h2>
+  <div class="plates" aria-live="polite" aria-atomic="true">
+    {seasons.map((s,i)=><div data-course={s.id}>
+      <div class="plate-num"><span lang="ja">{s.kanji}</span> {s.name} &nbsp; / &nbsp; 0{i+1} of 04</div>
+      <h3>{s.dish} <em>{s.finish}</em></h3>
+      <p>{s.note}</p>
+    </div>)}
+  </div>
+  <div class="paging">
+    <button class="circle" aria-label="Previous pairing" data-direction="-1">←</button>
+    <button class="circle" aria-label="Next pairing" data-direction="1">→</button>
+    <button class="quiet" id="share-pairing">Copy pairing link</button>
+  </div>
+  <a class="link" href="#gatherings">Upcoming gatherings <span class="arrow" aria-hidden="true"></span></a>
+</div>

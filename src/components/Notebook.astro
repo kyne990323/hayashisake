@@ -1,0 +1,71 @@
+---
+import Bloom from './Bloom.astro';
+const prompts = ['Fruit', 'Flowers', 'Rice', 'Umami', 'Acidity'];
+---
+<dialog id="journal" aria-labelledby="journal-title" class="folio">
+  <div class="dialog-bar">
+    <span class="signature"><Bloom /> Hayashi Sake Club</span>
+    <button class="circle close" aria-label="Close journal" data-close>×</button>
+  </div>
+  <div class="library">
+    <h2 id="journal-title">My <em>journal</em></h2>
+    <p>Keep a personal record of each tasting. Notes stay in this browser and are never sent to the club.</p>
+    <button class="solid" data-new>New tasting print <span aria-hidden="true">＋</span></button>
+    <div id="entries"></div>
+    <p id="empty">Your saved prints will appear here.</p>
+  </div>
+  <template id="journal-row">
+    <button class="record">
+      <span class="miniature"></span>
+      <span><strong></strong><small></small></span>
+      <span aria-hidden="true">↗</span>
+    </button>
+  </template>
+</dialog>
+
+<dialog id="studio" aria-labelledby="studio-title" class="folio">
+  <div class="dialog-bar">
+    <span class="signature"><Bloom /> Hayashi Sake Club</span>
+    <button class="circle close" aria-label="Close tasting print" data-close>×</button>
+  </div>
+  <form id="tasting">
+    <div class="impression">
+      <div class="overline">My tasting print &nbsp; / &nbsp; <time></time></div>
+      <div id="flower" aria-hidden="true"></div>
+      <div class="print-name"></div>
+    </div>
+    <div class="fields">
+      <h2 id="studio-title">Taste <em>in bloom</em></h2>
+      <p>Move the sliders from 0 to 5 to draw your tasting print.</p>
+      <label class="field">Sake<input type="text" name="bottle" required maxlength="90" autocomplete="off" placeholder="Name of the sake"/></label>
+      <div class="intensities">
+        {prompts.map((name, i)=><label>{name}
+          <input type="range" name="taste" min="0" max="5" value={[4,2,3,1,2][i]} aria-label={name} />
+          <output></output>
+        </label>)}
+      </div>
+      <label class="field">My notes <textarea name="note" rows="2" maxlength="1000" placeholder="What stayed with you?" /></label>
+      <div class="studio-actions">
+        <button type="submit" class="solid">Save to journal</button>
+        <button type="button" class="quiet" id="copy-print">Copy note</button>
+        <button type="button" class="quiet" id="remove-print">Delete</button>
+      </div>
+      <p role="status" class="notice"></p>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm" aria-labelledby="confirm-title" class="folio">
+  <h2 id="confirm-title"></h2>
+  <p id="explain"></p>
+  <div class="studio-actions">
+    <button class="quiet" data-close autofocus>Go back</button>
+    <button class="solid" id="proceed"></button>
+  </div>
+</dialog>
+
+<dialog id="copy-fallback" aria-labelledby="copy-title" class="folio">
+  <button class="circle close" aria-label="Close copy dialog" data-close>×</button>
+  <h2 id="copy-title">Copy manually</h2>
+  <textarea readonly rows="5" aria-label="Text to copy"></textarea>
+</dialog>

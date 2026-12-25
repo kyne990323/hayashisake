@@ -1,0 +1,62 @@
+---
+import Hills from './Hills.astro';
+import { seasons } from '../seasons';
+const ticks = Array.from({length: 120}, (_, i) => i);
+const clouds = [
+  [-24, 328, 1.05], [134, 276, .53], [571, 203, 1.12], [685, 270, .6]
+];
+---
+<div class="landscape" aria-hidden="true">
+  <div class="firmament">
+    <svg viewBox="0 0 800 650" fill="none" stroke="currentColor" class="sky">
+      <defs>
+        <linearGradient id="sunlight" x2="0.2" y2="1">
+          <stop stop-color="var(--sun-top)" />
+          <stop offset=".62" stop-color="var(--sun-center)" />
+          <stop offset="1" stop-color="var(--sun-base)" />
+        </linearGradient>
+        <clipPath id="horizon"><circle cx="440" cy="305" r="149" /></clipPath>
+        <g id="vapor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 0h224q13 0 13-6t-13-6h-89q-16 0-16-7t16-7h130M39 7h216q12 0 12-6t-12-6h-3M152-19h174M96 14h216" />
+          <path d="M62-7h112M257-12h27M292-26h4M321 14h5" />
+        </g>
+        <path id="crane" d="M-30-10 Q-12-8 -2 1 Q8-13 26-17 Q9-9 1 4 L10 6 L0 6 L-7 10 L-4 5 Q-9-2 -30-10Z" stroke="none" fill="currentColor" />
+        <path id="gleam" d="M0-9Q0 0 6 0Q0 0 0 9Q0 0-6 0Q0 0 0-9Z" fill="currentColor" />
+      </defs>
+      <g class="dial">
+        <circle cx="440" cy="305" r="242" opacity=".38" stroke-width=".75"/>
+        <circle cx="440" cy="305" r="207" opacity=".65" stroke-width=".8" stroke-dasharray="1 5"/>
+        <circle cx="440" cy="305" r="166" opacity=".55" stroke-width=".8"/>
+        {ticks.map(i => <path d={'M440 63v' + (i%10===0?18:i%5===0?10:4)} opacity={i%5===0?'.92':'.55'} transform={'rotate(' + 3*i + ' 440 305)'} />)}
+        <use href="#gleam" transform="translate(440 63) scale(1.4)"/>
+        <use href="#gleam" transform="translate(269 134)"/>
+        <use href="#gleam" transform="translate(611 134)"/>
+        <circle cx="198" cy="305" r="3.8" fill="currentColor"/>
+        <circle cx="682" cy="305" r="3.8" fill="currentColor"/>
+      </g>
+      <g class="orb" stroke="none">
+        <circle cx="440" cy="305" r="149" fill="url(#sunlight)" />
+        <g clip-path="url(#horizon)" stroke="var(--sun-base)">
+          {Array.from({length:34}, (_,i)=><path d={'M285 ' + (218+i*6.5) + 'h310'} opacity={.045 + i*.007} stroke-width={.35+i*.045} />)}
+        </g>
+        <g fill="var(--sky-ink)" opacity=".89" class="flock">
+          <use href="#crane" style="color:var(--sky-ink)" transform="translate(420 239) rotate(-9) scale(.64)" />
+          <use href="#crane" style="color:var(--sky-ink)" transform="translate(468 220) rotate(16) scale(.36)" />
+          <use href="#crane" style="color:var(--sky-ink)" transform="translate(385 265) rotate(2) scale(.32)" />
+        </g>
+      </g>
+      <g class="vapors" opacity=".72">{clouds.map(([x,y,k]) => <use href="#vapor" transform={`translate(${x} ${y}) scale(${k})`} />)}</g>
+    </svg>
+  </div>
+  <Hills />
+  <div class="weather">
+    {Array.from({length:32}, (_, i) => (
+      <i style={`--x:${(i*37+32)%99}%;--y:${(i*53+7)%82}%;--delay:-${(i*7.9)%17}s;--time:${14+i%8}s;--size:${i%4+2}px;--tilt:${(i*83)%360}deg`}></i>
+    ))}
+  </div>
+</div>
+<div class="seasons" role="group" aria-label="Change the season">
+  {seasons.map(s=><button type="button" data-season-choice={s.id} aria-pressed={String(s.id==='autumn')}>
+    <span lang="ja" aria-hidden="true">{s.kanji}</span>{s.name}
+  </button>)}
+</div>

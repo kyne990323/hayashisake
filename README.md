@@ -1,16 +1,26 @@
 # Hayashi Sake Club
 
-[View the club preview](https://kyne990323.github.io/hayashisake/) and select a color in the header to compare themes. Each choice can be bookmarked or shared.
+[View the club preview](https://kyne990323.github.io/hayashisake/) and open the menu in the upper right to compare themes. Each choice can be bookmarked or shared.
 
 - [Washi](https://kyne990323.github.io/hayashisake/?theme=washi) pairs warm ivory with vermilion.
 - [Cedar](https://kyne990323.github.io/hayashisake/?theme=cedar) uses forest green, gold and a lighter serif.
 - [Indigo](https://kyne990323.github.io/hayashisake/?theme=indigo) uses blue, porcelain and sans-serif headings.
 
+## Interactive preview
+
+- Drag across the sky or select Spring, Summer, Autumn or Winter. The gallery follows the same season. Its arrows, left and right keys and horizontal swipes change the pairing. [Try the winter plate](https://kyne990323.github.io/hayashisake/?season=winter#gallery).
+- Tap the water in About for a tasting prompt. Open Gatherings for a three-step introduction.
+- Choose **Create a tasting print** or **Record your tasting**. Five sliders shape a flower. Change the sake name to record another bottle. The initial scores illustrate how the controls work.
+- Open **Journal** to review, edit, copy or delete your notes. Entries and the motion preference use local storage in this browser profile. Clearing site data removes them. Copy a note to keep a separate record. Pairing links contain only the season, optional theme and gallery anchor.
+- Press **M** for the menu, **J** for the journal or **Esc** to close a dialog. In the menu, turn off motion to remove parallax, drifting scenery and overlapping sections. The device’s reduced motion setting takes priority.
+
+The seasonal pairings are sample ideas, independent of club events. The landscape, tableware and tasting prints use inline SVG and CSS. No photo library, remote fonts or extra runtime packages are required.
+
 ## Website plan
 
 Cedar is the default theme. Each section covers the previous one as you scroll. The navigation tracks the current section. With reduced motion enabled, the site uses a normal scrolling layout without pinning or parallax.
 
-The homepage brings together five sections. The gallery, event calendar and host email are placeholders for now.
+The homepage brings together five sections. The illustrated pairing gallery is temporary. Original photos, event dates and the host email are still to come.
 
 | Section | Content |
 | --- | --- |
@@ -33,7 +43,7 @@ npm ci
 npm run dev
 ```
 
-Open the development URL ending in `/hayashisake/`. Edit the content and controls in `src/pages/index.astro` and the theme variables in `src/styles/site.css`. Panel styles live in `src/styles/scroll.css` and scroll behavior in `src/scripts/scroll.ts`. The sample sake note draws on [Ohmine’s description and pairing suggestions](https://store.ohmine.jp/products/137165036).
+Open the development URL ending in `/hayashisake/`. Edit the page in `src/pages/index.astro`, the seasonal dishes in `src/seasons.ts` and the theme variables in `src/styles/site.css`. The landscape, plates, notebook and menu live in `src/components/`. Interaction logic lives in `src/scripts/` and styles in `src/styles/`. The sample sake note draws on [Ohmine’s description and pairing suggestions](https://store.ohmine.jp/products/137165036).
 
 ## Publishing
 

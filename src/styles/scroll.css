@@ -145,21 +145,6 @@ nav a[aria-current] { color: var(--accent); text-decoration: underline; text-und
 .bottle i::after { content: ""; position: absolute; inset: 35% 39% auto; aspect-ratio: 1; background: var(--disk); border-radius: 50%; }
 .cup { left: 59%; width: 23%; height: 12%; border-top: 2px solid var(--etch); border-radius: 4% 4% 44% 44% / 8% 8% 85% 85%; }
 
-.panorama { text-align: center; padding: 9svh var(--edge) 24svh; }
-.panorama .copy { width: 100%; }
-.panorama h3 { font-size: clamp(72px, 9vw, 155px); }
-.panorama .label { justify-content: center; }
-.panorama p { margin-inline: auto; max-width: 40ch; text-wrap: balance; }
-.panorama .hills {
-  z-index: -1;
-  inset: auto 0 0;
-  height: 58%;
-  mask-image: linear-gradient(transparent 32%, black 67%);
-}
-.panorama .far { top: 42%; width: 132%; left: -43%; }
-.panorama .near { top: 45%; left: 15%; width: 134%; }
-.panorama .shore { top: 80%; transform: rotate(-4deg); }
-
 .orbits { transform: rotate(calc(var(--travel) * 64deg - 35deg)); }
 .orbits div {
   width: 67%;
@@ -201,13 +186,11 @@ nav a[aria-current] { color: var(--accent); text-decoration: underline; text-und
   .water { aspect-ratio: 1.45; width: min(74vw, 34svh); }
   .alcove { width: min(47vw, 23svh); grid-row: 1; }
   .chapter { align-content: center; }
-  .panorama h3 { font-size: clamp(48px, 14vw, 86px); }
-  .panorama .hills { height: 48%; }
   #contact .copy { padding-inline: 0; }
   #contact .panel::before { top: 26%; right: 0; font-size: 70vw; }
 }
 @media (max-height: 520px) and (max-width: 820px) {
-  .art { display: none; }
+  .art:not(.water) { display: none; }
 }
 
 /* The extra track lets each panel stick until the next panel covers it.
@@ -234,7 +217,7 @@ nav a[aria-current] { color: var(--accent); text-decoration: underline; text-und
     transform: translateY(calc(var(--arriving) * 10svh - var(--leaving) * 9svh));
     opacity: clamp(0, 1.2 - var(--leaving) * 1.44, 1);
   }
-  .scrolling .sun { transform: translateY(calc(var(--leaving) * 93%)) scale(calc(1 + var(--leaving) * .22)); }
+  .scrolling .orb { transform-box: fill-box; transform-origin: center; transform: translateY(calc(var(--leaving) * 93%)) scale(calc(1 + var(--leaving) * .22)); }
   .scrolling .far { translate: calc(-4% * var(--travel)) calc(-9% * var(--travel)); }
   .scrolling .near { translate: calc(5% * var(--travel)) calc(-14% * var(--travel)); }
   .scrolling .shore { translate: calc(-7% * var(--travel)) calc(-21% * var(--travel)); }

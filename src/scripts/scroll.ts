@@ -1,7 +1,15 @@
 const root = document.documentElement;
 const header = document.querySelector('header')!;
 const progress = header.querySelector<HTMLElement>('.progress')!;
-const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+export const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+let allowMotion = true;
+try { allowMotion = localStorage.getItem('hayashi.motion') !== 'off'; } catch { /* Session only. */ }
+export function setMotion(enabled: boolean) {
+  allowMotion = enabled;
+  try { localStorage.setItem('hayashi.motion', enabled ? 'on' : 'off'); } catch { /* Session only. */ }
+  refresh();
+}
+
 const chapters = Array.from(document.querySelectorAll<HTMLElement>('.scene'), scene => ({
   scene,
   panel: scene.querySelector<HTMLElement>('.panel')!,
@@ -29,7 +37,7 @@ function render() {
   bounds.forEach(({ y, size }, i) => {
     if (y <= height * .42) current = i;
     const { scene } = chapters[i];
-    if (!motion.matches) return;
+    if (!root.classList.contains('scrolling')) return;
     const excess = Math.max(0, size - height);
     const arriving = unit(y / height);
     const leaving = unit((-y - excess) / height);
@@ -57,10 +65,10 @@ function requestFrame() {
 }
 
 function refresh() {
-  root.classList.toggle('scrolling', motion.matches);
+  root.classList.toggle('scrolling', motion.matches && allowMotion);
   for (const chapter of chapters) {
     chapter.previous = NaN;
-    if (!motion.matches) {
+    if (!root.classList.contains('scrolling')) {
       for (const key of ['--arriving', '--leaving', '--curve', '--excess']) chapter.scene.style.removeProperty(key);
     }
   }
@@ -79,7 +87,7 @@ window.addEventListener('scroll', requestFrame, { passive: true });
 document.addEventListener('focusin', event => {
   if (!(event.target instanceof HTMLElement) || !event.target.matches(':focus-visible')) return;
   const chapter = event.target.closest<HTMLElement>('.scene');
-  if (chapter && motion.matches && chapter !== chapters[active]?.scene) {
+  if (chapter && root.classList.contains('scrolling') && chapter !== chapters[active]?.scene) {
     chapter.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 });
