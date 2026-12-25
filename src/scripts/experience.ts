@@ -116,14 +116,23 @@ water.onclick = () => {
   const ripple = document.createElement('i');
   ripple.className = 'wave';
   get('.ripples').appendChild(ripple);
-  const wave = ripple.animate([{scale:'.08',opacity:1}, {scale:'1',opacity:0}],{duration:1450,easing:'ease-out'});
+  const wave = ripple.animate([{scale:'.08',opacity:1}, {scale:'1',opacity:0}],{duration:1450,delay:210,fill:'backwards',easing:'ease-out'});
   wave.onfinish = wave.oncancel = () => ripple.remove();
-  get('.drop').animate([{translate:'0 0'},{translate:'0 275%', opacity:0, offset:.32},{translate:'0 -20%',opacity:0,offset:.33},{translate:'0 0',opacity:1}],{duration:900});
+  // Travel from the tip of the hanging drop to the centre of the pool.
+  const drop = water.querySelector<SVGSVGElement>('.drop')!;
+  const fall = water.clientHeight * .575 - parseFloat(getComputedStyle(drop).top) - drop.getBoundingClientRect().height;
+  drop.animate([
+    {translate:'0 0', opacity:1, easing:'ease-in'},
+    {translate:'0 ' + fall + 'px', opacity:1, offset:.29},
+    {translate:'0 ' + fall + 'px', opacity:0, offset:.32},
+    {translate:'0 -20%', opacity:0, offset:.33},
+    {translate:'0 0', opacity:1}
+  ], {duration:840});
 };
 
 // The pointer only shifts composited layers, with no perpetual JavaScript loop.
-for (const panel of [get('.hero'), get('#sake .panel')]) {
-  const layer = panel.querySelector<HTMLElement>('.landscape,.alcove')!;
+for (const panel of [get('.hero'), get('#sake .panel'), gallery]) {
+  const layer = panel.querySelector<HTMLElement>('.landscape,.stationery,.still-life')!;
   let frame = 0;
   panel.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || !root.classList.contains('scrolling') || frame) return;

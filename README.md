@@ -8,15 +8,15 @@
 
 ## Interactive preview
 
-- Drag across the sky or select Spring, Summer, Autumn or Winter. The gallery follows the same season. Swipe or use the gallery arrows to browse Junmai Ginjo, Sparkling Sake, Hiyaoroshi and Nigori. [Try the winter sake](https://kyne990323.github.io/hayashisake/?season=winter#gallery).
+- Drag across the sky or select Spring, Summer, Autumn or Winter. The gallery follows the same season. Swipe or use the gallery arrows to browse Haruzake (はるざけ), Natsuzake (なつざけ), Hiyaoroshi (ひやおろし) and Shiboritate (しぼりたて). [Try the winter sake](https://kyne990323.github.io/hayashisake/?season=winter#gallery).
 - Tap the water in About to create ripples. Open Gatherings for a three-step introduction.
 - Choose **Create a tasting print** or **Record your tasting**. Five sliders shape a flower. Change the sake name to record another bottle. The initial scores illustrate how the controls work.
 - Open **Journal** to review, edit, copy or delete your notes. Entries and the motion preference use local storage in this browser profile. Clearing site data removes them. Copy a note to keep a separate record. Sake style links contain only the season, optional theme and gallery anchor.
 - Use the header menu to turn off parallax, drifting scenery and overlapping sections. The device’s reduced motion setting takes priority.
 
-The four seasonal selections are editorial choices. The landscape, bottle illustrations and tasting prints use inline SVG and CSS. No photo library, remote fonts or extra runtime packages are required.
+The seasonal gallery uses vertical hiragana labels. The landscape, bottle illustrations, tasting slip and tasting prints use inline SVG and CSS. No photo library, remote fonts or extra runtime packages are required.
 
-Style descriptions draw on the Japan Sake and Shochu Makers Association’s [label guide](https://japansake.or.jp/sake/en/basic/how-to-read-sake-bottle-labels/), [glossary](https://japansake.or.jp/sake/en/basic/glossary/) and [guide to Hiyaoroshi](https://japansake.or.jp/sake/en/topic/quick-guides/hiyaoroshi-enjoy-the-aroma-and-taste-of-autumn/).
+Style descriptions draw on the Japan Sake and Shochu Makers Association’s [label guide](https://japansake.or.jp/sake/en/basic/how-to-read-sake-bottle-labels/), [glossary](https://japansake.or.jp/sake/en/basic/glossary/) and [seasonal sake guide](https://japansake.or.jp/sake/en/topic/quick-guides/hiyaoroshi-enjoy-the-aroma-and-taste-of-autumn/).
 
 ## Website plan
 

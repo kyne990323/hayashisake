@@ -72,7 +72,16 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
           <div class="chapter frame">
             <button class="art water" type="button" aria-label="Create a ripple">
               <span class="pool" aria-hidden="true">
-                <span class="drop"></span>
+                <svg class="drop" viewBox="0 0 32 68" fill="none">
+                  <defs>
+                    <linearGradient id="droplet-ink" x1="0" y1="0" x2="1" y2="1">
+                      <stop stop-color="var(--accent)" />
+                      <stop offset="1" stop-color="var(--disk)" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M16 0C14 22 1 38 1 51C1 73 31 73 31 51C31 38 18 22 16 0Z" fill="url(#droplet-ink)" />
+                  <path d="M6 48Q4 57 12 61" stroke="white" stroke-opacity=".66" stroke-linecap="round" stroke-width="1.7" />
+                </svg>
                 <span class="ripples">
                   {Array.from({ length: 18 }, (_, i) => <i style={'--i:' + i}></i>)}
                 </span>
@@ -103,10 +112,26 @@ const sections = ['About', 'Sake', 'Gallery', 'Gatherings', 'Contact'];
               <button class="print-link" data-new aria-haspopup="dialog"><Bloom /> Record your tasting <span aria-hidden="true">↗</span></button>
               <a class="link" href="#gallery">View the gallery <span class="arrow" aria-hidden="true"></span></a>
             </article>
-            <div class="art alcove" aria-hidden="true">
-              <div class="halo"></div>
-              <div class="bottle"><i></i><span class="reflection"></span></div>
-              <div class="cup"></div>
+            <div class="art stationery" aria-hidden="true">
+              <div class="note-sheet">
+                <div class="note-head"><span lang="ja">林</span> Hayashi Sake Club <i>№ 01</i></div>
+                <div class="note-lines">
+                  <span>First sip</span><em>Muscat &amp; pineapple</em>
+                  <span>Finish</span><em>A hint of matcha</em>
+                </div>
+                <svg class="note-hills" viewBox="0 0 320 77" fill="none">
+                  <circle cx="228" cy="46" r="33" fill="var(--note-gold)" />
+                  {[0,1,2].map((ridge) => (
+                    <g transform={['translate(0 9)','translate(0 12)','translate(0 39)'][ridge]}>
+                      {Array.from({length: 12}, (_,i) => (
+                        <path transform={'translate(0 '+i*4+')'} stroke="currentColor" stroke-width=".85"
+                          fill={i === 0 ? 'var(--note-paper)' : 'none'}
+                          d={['M-8 32Q59 -9 187 46T340 46V94H-8Z','M-8 66C159 88 211 5 340 22V94H-8Z','M-8 13C75 -26 231 62 340 6V94H-8Z'][ridge]} />
+                      ))}
+                    </g>
+                  ))}
+                </svg>
+              </div>
             </div>
           </div>
         </div>

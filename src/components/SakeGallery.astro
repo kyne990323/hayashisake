@@ -18,6 +18,11 @@ const sprays = [
         <stop offset=".94" stop-color="var(--glass-body)" />
         <stop offset="1" stop-color="var(--glass-edge)" />
       </linearGradient>
+      <linearGradient id="sake-glint">
+        <stop stop-color="#fff" stop-opacity="0" />
+        <stop offset=".5" stop-color="#fff" stop-opacity=".15" />
+        <stop offset="1" stop-color="#fff" stop-opacity="0" />
+      </linearGradient>
       <linearGradient id="sake-foil">
         <stop stop-color="#987044" /><stop offset=".23" stop-color="#ffe6b1" />
         <stop offset=".68" stop-color="#b28148" /><stop offset="1" stop-color="#f5d599" />
@@ -26,7 +31,7 @@ const sprays = [
         <stop stop-color="#c3ad88" /><stop offset=".22" stop-color="#fff3d8" />
         <stop offset=".65" stop-color="#f1e0be" /><stop offset="1" stop-color="#ad9975" />
       </linearGradient>
-      <clipPath id="label-cut"><rect x="-59" y="9" width="118" height="140" rx="2" /></clipPath>
+      <clipPath id="label-cut"><rect x="-59" y="-4" width="118" height="174" rx="2" /></clipPath>
       <g id="sakura">
         {ring(5).map(a => <g transform={'rotate('+a+')'}>
           <path d="M0-3Q-28-32-6-44L0-37L6-44Q28-32 0-3Z" fill="var(--gold)" fill-opacity=".16"/>
@@ -63,7 +68,11 @@ const sprays = [
       {[0,1,2,3].map(i => <ellipse cy="198" rx={93+i*33} ry={6+i*6} opacity={1-i*.22} />)}
     </g>
     <g class="carafe" stroke="url(#sake-foil)">
-      <path d="M-26-190L-28-125C-30-69-69-82-69-8V182Q-69 201-51 201H51Q69 201 69 182V-8C69-82 30-69 28-125L26-190Z" fill="url(#sake-glass)" />
+      <path id="bottle-form" d="M-26-190L-28-125C-30-69-69-82-69-8V182Q-69 201-51 201H51Q69 201 69 182V-8C69-82 30-69 28-125L26-190Z" fill="url(#sake-glass)" />
+      <clipPath id="glass-cut"><use href="#bottle-form" /></clipPath>
+      <g clip-path="url(#glass-cut)" stroke="none">
+        <path class="glass-glint" fill="url(#sake-glint)" d="M-11-190H43L3 201H-51Z"/>
+      </g>
       <path d="M-18-166V-128C-18-68-55-79-55-12M-54 163V182Q-54 189-43 189" stroke="#fff" stroke-opacity=".32" stroke-linecap="round" stroke-width="4" />
       <path d="M-66 183Q-67 197-45 197H45Q67 197 66 183" stroke-opacity=".6" />
       <rect x="-29" y="-208" width="58" height="32" rx="4" fill="url(#sake-foil)" />
@@ -74,14 +83,24 @@ const sprays = [
         {ring(12).map(a => <ellipse cy="-7" rx="4.5" ry="9" transform={'rotate('+a+')'} />)}
       </g>
       <g clip-path="url(#label-cut)" stroke="none">
-        <rect x="-59" y="9" width="118" height="140" fill="url(#sake-paper)" />
-        <circle cy="64" r="37" fill="var(--label-sun)" />
-        {seasons.map(s => <text data-selection={s.id} y="82" lang="ja" text-anchor="middle" font-size="55" font-family="var(--mincho)" fill="#20342c">{s.kanji}</text>)}
-        {[-37,55].map((x,i) => <g transform={`translate(${x} ${185-i*11}) rotate(${i? -14:16})`}>
+        <rect x="-59" y="-4" width="118" height="174" fill="url(#sake-paper)" />
+        <circle cx="23" cy="43" r="28" fill="var(--label-sun)" opacity=".78" />
+        <path d="M-48 5V151M48 5V151" stroke="#966d3c" stroke-width=".8" opacity=".7"/>
+        {[-37,55].map((x,i) => <g transform={`translate(${x} ${211-i*11}) rotate(${i? -14:16})`}>
           {ring(14).map((_,j) => <ellipse rx={118-j*5} ry={74-j*3} fill="#19392f" stroke="#e5c78e" stroke-width=".86"/>)}
         </g>)}
+        {seasons.map(({ id, japanese }) => {
+          const kana = Array.from(japanese);
+          const spacing = 134 / kana.length;
+          return (
+            <text data-selection={id} lang="ja" text-anchor="middle" font-family="var(--mincho)"
+              font-size={Math.min(30, spacing - 1)} font-weight="600" fill="#142e25">
+              {kana.map((letter, i) => <tspan x="0" y={1 + (i + .85) * spacing}>{letter}</tspan>)}
+            </text>
+          );
+        })}
       </g>
-      <path d="M-59 5H59M-59 153H59"/>
+      <path d="M-59-8H59M-59 174H59"/>
     </g>
   </svg>
 </div>

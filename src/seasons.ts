@@ -1,14 +1,14 @@
-// The club's seasonal selections, not an availability calendar.
+// Shared by the seasonal gallery, bottle lettering and landscape controls.
 export const seasons = [
   {
     id: 'spring', name: 'Spring', kanji: '春',
-    style: 'Junmai Ginjo', japanese: '純米吟醸',
-    note: 'A cool, slow fermentation brings out delicate aromas in this style, brewed without added alcohol. Look for a hint of blossom or ripe fruit as the glass warms.',
+    style: 'Haruzake', japanese: 'はるざけ',
+    note: 'Haruzake is the name for spring releases. For a gathering under the blossoms, we look for a delicate fragrance and a soft first sip.',
   },
   {
     id: 'summer', name: 'Summer', kanji: '夏',
-    style: 'Sparkling Sake', japanese: '発泡清酒',
-    note: 'Some brewers let fermentation create the bubbles. Others add carbonation. Watch the fine bubbles climb the glass, then notice the texture as they fade.',
+    style: 'Natsuzake', japanese: 'なつざけ',
+    note: 'Natsuzake is a summer release, often light and refreshing. Try it chilled and notice how its aroma opens up as the glass warms in your hand.',
   },
   {
     id: 'autumn', name: 'Autumn', kanji: '秋',
@@ -17,7 +17,7 @@ export const seasons = [
   },
   {
     id: 'winter', name: 'Winter', kanji: '冬',
-    style: 'Nigori', japanese: 'にごり酒',
-    note: 'A coarse mesh lets fine particles of rice through during pressing. They give nigori its cloudy appearance and a texture that can range from silky to rich and creamy.',
+    style: 'Shiboritate', japanese: 'しぼりたて',
+    note: 'Shiboritate reaches the table soon after pressing. A winter favorite, it offers a glimpse of the new brewing season while the sake is still young and bright.',
   },
 ] as const;
