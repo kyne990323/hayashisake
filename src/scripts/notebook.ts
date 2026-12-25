@@ -68,7 +68,7 @@ function edit(entry?:Entry) {
   form.reset();
   name.setCustomValidity('');
   current = entry ?? {
-    id:'', date:Date.now(), bottle:'Ohmine 3 Grain Yamadanishiki', note:'',
+    id:'', date:Date.now(), bottle:document.body.dataset.sakeName || 'Ohmine 3 Grain Yamadanishiki', note:'',
     tastes:scales.map(input => +input.defaultValue)
   };
   name.value = current.bottle;

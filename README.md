@@ -8,6 +8,12 @@
 
 ## Interactive preview
 
+Open [Sake notes](https://kyne990323.github.io/hayashisake/sake/) for three sample profiles. Select a name below the cup to switch profiles. **Read the note** opens the tasting guide. **Record a tasting** starts a private journal entry with the current sake name filled in.
+
+The notes draw on the breweries’ descriptions of [Ohmine 3 Grain](https://store.ohmine.jp/products/137165036), [Hakkaisan Tokubetsu Honjozo](https://www.hakkaisan.com/our-products/hakkaisan-tokubetsu-honjozo/) and [Nanbu Bijin Tokubetsu Junmai](https://www.nanbubijin.co.jp/sake/type/tokubetsu_junmaishu/). The tasting questions and meal suggestions are editorial examples.
+
+Edit `src/notes.ts` to revise the selection. The empty slug maps to `/sake/` and each other slug creates a separate static page under `/sake/`. The shared layout and navigation live in `src/layouts/Club.astro` and `src/sections.ts`.
+
 - Drag across the sky or select Spring, Summer, Autumn or Winter. The gallery follows the same season. Swipe or use the gallery arrows to browse Haruzake (はるざけ), Natsuzake (なつざけ), Hiyaoroshi (ひやおろし) and Shiboritate (しぼりたて). [Try the winter sake](https://kyne990323.github.io/hayashisake/?season=winter#gallery).
 - Tap the water in About to create ripples. Open Gatherings for a three-step introduction.
 - Choose **Create a tasting print** or **Record your tasting**. Five sliders shape a flower. Change the sake name to record another bottle. The initial scores illustrate how the controls work.

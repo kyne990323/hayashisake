@@ -1,0 +1,237 @@
+/* The window and the cup share a glaze, independent of the site's seasonal ink. */
+[data-palette="amber"] {
+  --setting-sun: #e88942;
+  --horizon-dark: #244845;
+  --horizon-light: #f3bf79;
+  --mountain: #746850;
+  --pot-light: #347466;
+  --pot-mid: #18453f;
+  --pot-dark: #061e20;
+}
+[data-palette="mist"] {
+  --setting-sun: #d8e6ef;
+  --horizon-dark: #294865;
+  --horizon-light: #d4e1e6;
+  --mountain: #607d99;
+  --pot-light: #6c97b4;
+  --pot-mid: #365976;
+  --pot-dark: #0b203e;
+}
+[data-palette="plum"] {
+  --setting-sun: #f09c80;
+  --horizon-dark: #573842;
+  --horizon-light: #fcc496;
+  --mountain: #995c59;
+  --pot-light: #a05054;
+  --pot-mid: #642937;
+  --pot-dark: #291421;
+}
+.sake-cover {
+  grid-template-rows: 1fr auto;
+  background: radial-gradient(ellipse 45% 74% at 72% 39%, color-mix(in srgb,var(--horizon-light) 12%,transparent), transparent 78%), var(--paper);
+}
+.sake-spread {
+  display: grid;
+  grid-template-columns: 51% 49%;
+  grid-template-rows: auto auto;
+  align-items: center;
+  align-content: center;
+  padding: clamp(32px, 5svh, 80px) 0 clamp(22px, 3svh, 48px) min(3vw, 48px);
+}
+.sake-title { grid-area: 1 / 1; align-self: end; }
+.sake-title .label { margin-bottom: clamp(24px, 4svh, 56px); }
+.sake-title .label span { font-size: 21px; }
+.sake-title .label span::after {
+  content: '';
+  display: inline-block;
+  width: 42px;
+  margin-left: 18px;
+  border-top: 1px solid;
+  vertical-align: middle;
+}
+.sake-title #sake-name {
+  font: 400 clamp(50px, 6.15vw, 108px)/1.02 var(--display);
+  margin: 0 0 0 -.035em;
+  letter-spacing: -.043em;
+}
+.sake-title #sake-name em { font-size: .91em; color: var(--accent); }
+[data-theme="indigo"] .sake-title #sake-name { font-size: clamp(41px, 5vw, 85px); letter-spacing: -.06em; font-weight: 300; }
+[data-palette="mist"] #sake-name em, [data-palette="plum"] #sake-name em { font-size: .79em; }
+.sake-origin {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: clamp(18px, 3svh, 34px);
+  font: italic clamp(18px, 1.5vw, 24px)/1.4 var(--serif);
+  color: var(--muted);
+}
+.sake-origin span {
+  font: clamp(17px, 1.4vw, 23px)/1.2 var(--mincho);
+  letter-spacing: .14em;
+  color: var(--accent);
+  padding-right: 20px;
+  border-right: 1px solid var(--rule);
+}
+.sake-lead { grid-area: 2 / 1; align-self: start; }
+.sake-lead p, .tasting-steps p {
+  font-size: clamp(16px, 1.18vw, 19px);
+  line-height: 1.75;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.sake-lead p { margin-top: clamp(21px, 3svh, 36px); max-width: min(42ch, 92%); }
+.sake-actions { margin-top: clamp(20px, 3.3svh, 44px); display: flex; align-items: center; flex-wrap: wrap; gap: 8px clamp(24px, 3vw, 54px); }
+.sake-actions :is(.link,.quiet) { font-size: clamp(14px, 1vw, 17px); }
+.sake-actions .link, .next-note span { color: var(--accent); }
+.sakazuki {
+  grid-area: 1 / 2 / 3;
+  width: min(110%, max(340px, 83svh - var(--bar) - 6px));
+  justify-self: center;
+  color: var(--accent);
+  pointer-events: none;
+}
+.sakazuki svg { display: block; width: 100%; overflow: visible; }
+.sake-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+  list-style: none;
+  margin-block: 0;
+  border-top: 1px solid var(--rule);
+}
+.sake-list a {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 22px);
+  padding-block: clamp(24px, 4.6svh, 56px);
+  font: clamp(22px, 1.85vw, 32px)/1.2 var(--serif);
+  color: var(--muted);
+}
+.sake-list li + li a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 30%;
+  border-left: 1px solid var(--rule);
+}
+.sake-number { font: italic .7em/1 var(--serif); color: var(--accent); }
+.sake-list small, .tasting-page small { color: var(--accent); font: clamp(14px, 1.07vw, 17px)/1.4 var(--mincho); letter-spacing: .1em; }
+.sake-list [aria-current], .sake-list a:hover { color: var(--accent); }
+.sake-list [aria-current]::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 12%;
+  width: 76%;
+  border-top: 2px solid;
+}
+.sake-list [aria-current] .sake-number::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 16px;
+  background: currentColor;
+  rotate: 45deg;
+  vertical-align: middle;
+}
+
+/* A second spread gives the pairing and the reader's own notes room. */
+#note { --surface: color-mix(in srgb, var(--paper) 94%, var(--ink)); }
+[data-theme="cedar"] #note { --surface: color-mix(in srgb, var(--paper) 70%, #030f0c); }
+.tasting-page { grid-template-rows: 1fr auto; }
+.tasting-spread { display: grid; grid-template-columns: .9fr 1fr; gap: min(9vw, 150px); padding: clamp(52px, 9svh, 150px) min(3vw,48px); }
+.tasting-info h2 { font: clamp(55px, 6vw, 100px)/1 var(--display); letter-spacing: -.045em; }
+.tasting-info h2 em { color: var(--accent); }
+.tasting-info p { margin-top: 16px; color: var(--accent); font: 18px/1.5 var(--mincho); letter-spacing: .2em; }
+.tasting-info dl { margin: clamp(32px, 6svh, 72px) 0 0; border-bottom: 1px solid var(--rule); }
+.tasting-info dl div { display: flex; justify-content: space-between; gap: 22px; border-top: 1px solid var(--rule); align-items: baseline; padding-block: 18px; }
+.tasting-info dt { font-size: 14px; white-space: nowrap; }
+.tasting-info small { margin-left: 6px; }
+.tasting-info dd { font: 21px/1.35 var(--serif); margin: 0; text-align: right; text-wrap: balance; }
+.tasting-steps h3 { font: 400 clamp(28px, 2.3vw, 41px)/1.15 var(--display); letter-spacing: -.02em; }
+.tasting-steps h3 small { margin-left: 10px; white-space: nowrap; }
+.tasting-steps p { margin-top: .65em; }
+.tasting-steps section + section { margin-top: clamp(24px, 4svh, 48px); }
+.tasting-steps button { margin-top: 22px; color: var(--accent); }
+.sake-footer { padding-block: clamp(20px, 4svh, 38px); gap: 18px; }
+.sake-footer .link { gap: 14px; }
+.sake-footer a:hover { color: var(--accent); }
+.next-note { display: flex; align-items: center; gap: 18px; font-size: clamp(22px, 2vw, 34px); }
+.next-note span:first-child { font: 13px var(--sans); letter-spacing: .05em; }
+.sake-footer small { font-size: 14px; }
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .sake-spread, .tasting-spread { padding-inline: 0; }
+  .sake-title #sake-name { font-size: 6.55vw; }
+  .sake-origin { gap: 12px; font-size: 17px; }
+  .sake-origin span { font-size: 16px; padding-right: 12px; }
+  .sake-actions .link { gap: 12px; }
+  .sake-list a { font-size: 20px; gap: 10px; }
+  .tasting-spread { gap: 6vw; }
+}
+@media (max-width: 760px) {
+  .sake-cover { background: radial-gradient(ellipse 80% 43% at 50% 49%, color-mix(in srgb,var(--horizon-light) 13%,transparent), transparent), var(--paper); }
+  .sake-spread { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; justify-items: center; padding: clamp(24px, 4svh, 38px) 0; text-align: center; }
+  .sake-title .label { justify-content: center; margin-bottom: 18px; }
+  .sake-title .label span::after { width: 23px; margin-left: 12px; }
+  .sake-title #sake-name { font-size: min(12.3vw, 68px); }
+  [data-theme="indigo"] .sake-title #sake-name { font-size: min(10.3vw,58px); }
+  .sake-origin { justify-content: center; gap: 10px; font-size: 16px; margin-top: 15px; }
+  .sake-origin span { padding-right: 10px; font-size: 15px; letter-spacing: .05em; }
+  .sakazuki { grid-area: 2 / 1; width: min(96%, 41svh, 440px); margin-block: 6px; }
+  .sake-lead { grid-area: 3 / 1; }
+  .sake-lead p { margin-inline: auto; margin-top: 0; max-width: 38ch; font-size: 15px; line-height: 1.55; }
+  .sake-actions { margin-top: 14px; justify-content: center; gap: 6px 5vw; }
+  .sake-actions :is(.link,.quiet) { font-size: 13px; gap: 8px; letter-spacing: .01em; }
+  .sake-list a { flex-direction: column; gap: 6px; padding-block: 19px; font-size: clamp(17px,4.6vw,22px); white-space: nowrap; }
+  .sake-list small { font-size: 13px; }
+  .sake-number { display: none; }
+  .tasting-spread { display: block; max-width: 550px; padding: 52px 0; }
+  .tasting-info h2 { font-size: clamp(43px, 12vw, 64px); }
+  .tasting-info dd { font-size: 18px; }
+  .tasting-info dl div { padding-block: 13px; gap: 12px; }
+  .tasting-steps { margin-top: 42px; }
+  .tasting-steps p { line-height: 1.65; }
+  .sake-footer .link, .next-note { display: grid; gap: 6px; }
+  .next-note { grid-template-columns: 1fr auto; align-items: center; text-align: right; font-size: 20px; }
+  .next-note span:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) and (max-height: 790px) {
+  .sake-spread { padding-block: 20px; }
+  .sake-title .label { margin-bottom: 12px; }
+  .sake-title #sake-name { font-size: min(11.8vw, 7svh); }
+  .sake-origin { margin-top: 9px; }
+  .sakazuki { width: min(80%, 35svh); }
+  .sake-actions { margin-top: 8px; }
+  .sake-list a { padding-block: 13px; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .sake-spread { padding-block: 12px; }
+  .sake-title .label { margin-bottom: 8px; }
+  .sakazuki { width: clamp(158px, 100svh - 410px, 35svh); margin-block: 3px; }
+  .sake-lead p { font-size: 14px; line-height: 1.45; }
+  .sake-list a { padding-block: 10px; }
+}
+@media (max-width: 357px) {
+  .sake-actions .bloom { display: none; }
+  .sake-origin, .sake-origin span { font-size: 14px; }
+  .sake-list a { font-size: 16px; }
+}
+@keyframes sake-ripple {
+  from { transform: scale(.18); opacity: 0; }
+  18% { opacity: .95; }
+  to { transform: scale(2.25); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scrolling .sake-cover :is(.sake-title, .sake-lead) { translate: 0 calc(var(--leaving) * -8svh); }
+  .scrolling .vista, .scrolling .tasting-sun { translate: 0 calc(var(--leaving) * 15%); }
+  .scrolling .rice-stems { translate: 0 calc(var(--leaving) * -11%); }
+  .scrolling .cup-wave { transform-origin: 324px 358px; animation: sake-ripple 5s ease-out infinite paused; }
+  .scrolling .cup-wave + .cup-wave { animation-delay: .7s; }
+  .scrolling:not(:has(dialog[open])) .sake-cover.onscreen .cup-wave { animation-play-state: running; }
+  .scrolling .sake-list a { transition: color .25s; }
+}

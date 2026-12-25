@@ -13,7 +13,7 @@ export function setMotion(enabled: boolean) {
 const chapters = Array.from(document.querySelectorAll<HTMLElement>('.scene'), scene => ({
   scene,
   panel: scene.querySelector<HTMLElement>('.panel')!,
-  link: scene.id ? header.querySelector<HTMLAnchorElement>('nav a[href="#' + scene.id + '"]') : null,
+  link: scene.id ? header.querySelector<HTMLAnchorElement>('nav a[data-section="' + scene.id + '"]') : null,
   previous: NaN,
 }));
 

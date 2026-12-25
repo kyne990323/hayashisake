@@ -156,6 +156,8 @@ h1 em { display: block; font-weight: 400; }
 }
 .intro .link, .copy .link { margin-top: clamp(18px, 2.1vw, 34px); }
 .link:hover { color: var(--accent); }
+.sake-links { display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 3vw, 44px); }
+.sake-links .link { gap: 12px; }
 .arrow { position: relative; height: 15px; width: 1px; margin-inline: 4px; background: currentColor; color: var(--accent); }
 .arrow::after {
   content: "";

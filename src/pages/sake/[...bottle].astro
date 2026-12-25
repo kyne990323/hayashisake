@@ -1,0 +1,88 @@
+---
+import Club from '../../layouts/Club.astro';
+import Bloom from '../../components/Bloom.astro';
+import Sakazuki from '../../components/Sakazuki.astro';
+import { sakePath, destination } from '../../sections';
+import { notes } from '../../notes';
+import '../../styles/sake.css';
+
+export function getStaticPaths() {
+  return notes.map((note, index) => ({
+    params: { bottle: note.slug || undefined },
+    props: { index },
+  }));
+}
+
+const { index } = Astro.props;
+const note = notes[index];
+const next = notes[(index + 1) % notes.length];
+const name = note.title + ' ' + note.subtitle;
+const pathFor = (slug: string) => sakePath + (slug ? slug + '/' : '');
+const steps = [
+  ['First sip', 'ひとくち目', note.first],
+  [note.dish, note.dishJa, note.pairing],
+  ['Finish', '余韻', note.finish],
+];
+---
+<Club title={name + ' · Sake Notes | Hayashi Sake Club'} description={note.summary} sakeName={name}>
+  <section class="scene" aria-labelledby="sake-name" data-palette={note.palette}>
+    <div class="panel sake-cover">
+      <div class="frame sake-spread">
+        <div class="sake-title">
+          <div class="label"><span>0{index + 1}</span> Sake notes <small lang="ja">お酒の紹介</small></div>
+          <h1 id="sake-name">{note.title} <em>{note.subtitle}</em></h1>
+          <div class="sake-origin"><span lang="ja">{note.japanese}</span>{note.region}, Japan</div>
+        </div>
+        <Sakazuki />
+        <div class="sake-lead">
+          <p>{note.summary}</p>
+          <div class="sake-actions">
+            <a class="link" href="#note">Read the note <span class="arrow" aria-hidden="true"></span></a>
+            <button class="quiet" data-new aria-haspopup="dialog"><Bloom /> Record a tasting</button>
+          </div>
+        </div>
+      </div>
+      <ol class="frame sake-list" aria-label="Browse sake notes">
+        {notes.map((item, i) => (
+          <li>
+            <a href={i === index ? '#top' : pathFor(item.slug)} data-club-link aria-current={i === index ? 'page' : undefined}>
+              <span class="sake-number" aria-hidden="true">0{i + 1}</span>
+              {item.short}
+              <small lang="ja">{item.kanji}</small>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="scene" id="note" aria-labelledby="table-heading">
+    <div class="panel tasting-page">
+      <div class="frame tasting-spread">
+        <div class="tasting-info">
+          <div class="label"><span>0{index + 1}</span> {note.short} <small lang="ja">{note.kanji}</small></div>
+          <h2 id="table-heading">At the <em>table</em></h2>
+          <p lang="ja">いっしょに味わう</p>
+          <dl>
+            <div><dt>Brewery <small lang="ja">酒蔵</small></dt><dd>{note.brewery}</dd></div>
+            <div><dt>Origin <small lang="ja">産地</small></dt><dd>{note.region} <small lang="ja">{note.prefecture}</small></dd></div>
+            <div><dt>Rice <small lang="ja">お米</small></dt><dd>{note.rice}</dd></div>
+          </dl>
+        </div>
+        <div class="tasting-steps">
+          {steps.map(([en, ja, text]) => (
+            <section>
+              <h3>{en} <small lang="ja">{ja}</small></h3>
+              <p>{text}</p>
+            </section>
+          ))}
+          <button class="print-link" data-new aria-haspopup="dialog"><Bloom /> Record your tasting <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <footer class="frame sake-footer">
+        <a class="link" href={destination('gallery', true)} data-club-link>Seasonal gallery <small lang="ja">四季のお酒</small></a>
+        <a class="next-note" href={pathFor(next.slug)} data-club-link><span>Next sake</span> {next.short} <span aria-hidden="true">→</span></a>
+      </footer>
+    </div>
+  </section>
+</Club>

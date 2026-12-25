@@ -2,198 +2,146 @@
 import Bloom from '../components/Bloom.astro';
 import Horizon from '../components/Horizon.astro';
 import SakeGallery from '../components/SakeGallery.astro';
-import Notebook from '../components/Notebook.astro';
-import Menu from '../components/Menu.astro';
-import { sections } from '../sections';
-import '../styles/site.css';
-import '../styles/scroll.css';
-import '../styles/experience.css';
-import '../styles/folio.css';
+import Club from '../layouts/Club.astro';
+import { sections, sakePath } from '../sections';
 ---
-<!doctype html>
-<html lang="en" id="top" data-theme="cedar" data-season="autumn">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>Hayashi Sake Club</title>
-    <meta name="description" content="Explore Japanese sake styles, tasting notes and small gatherings around a shared table." />
-    <script is:inline>
-      const params = new URLSearchParams(location.search);
-      const season = params.get('season');
-      if (['spring','summer','winter'].includes(season)) document.documentElement.dataset.season = season;
-      const choice = params.get('theme');
-      if (choice === 'washi' || choice === 'indigo') document.documentElement.dataset.theme = choice;
-    </script>
-  </head>
-  <body>
-    <a href="#about" class="skip">Skip to the club</a>
-    <header>
-      <div class="frame masthead">
-        <a class="wordmark" href="#top" aria-label="Hayashi Sake Club home">
-          <span class="seal" lang="ja" aria-hidden="true">林</span>
-          <span>Hayashi<small>Sake Club</small></span>
-        </a>
-        <nav id="navigation" aria-label="Club sections">
-          {Object.entries(sections).map(([id, { en, ja }]) => (
-            <a href={'#' + id} class="nav-title">{en}<small lang="ja">{ja}</small></a>
-          ))}
-        </nav>
-        <div class="tools">
-          <button data-journal aria-haspopup="dialog">
-            <svg width="19" height="21" viewBox="0 0 19 21" fill="none" stroke="currentColor" aria-hidden="true">
-              <rect x="2" y="2" width="15" height="17" rx="2" /><path d="M6 2v17M10 2v8l2-2 2 2V2"/>
-            </svg>
-            <span class="nav-title">Journal<small lang="ja">わたしの手帖</small></span>
-            <small id="count" hidden></small>
-          </button>
-          <button class="menu" aria-haspopup="dialog" aria-controls="options" aria-label="Menu and appearance">
-            <span></span><span></span>
-          </button>
+<Club>
+  <section class="scene" aria-labelledby="title">
+    <div class="panel hero">
+      <div class="frame intro">
+        <div class="eyebrow" lang="ja">日本酒のクラブ</div>
+        <h1 id="title">Hayashi <em>Sake Club</em></h1>
+        <p class="welcome" lang="ja">おいしいお酒を、ごいっしょに。</p>
+        <p>We explore Japanese sake over a shared meal,<br class="wide" /> one bottle at a time.</p>
+        <div class="intro-actions">
+          <a class="link" href="#about">Discover the club <span class="arrow" aria-hidden="true"></span></a>
+          <button class="quiet" data-new aria-haspopup="dialog"><Bloom /> Create a tasting print</button>
         </div>
       </div>
-      <div class="progress" aria-hidden="true"></div>
-    </header>
-    <main>
-      <section class="scene" aria-labelledby="title">
-        <div class="panel hero">
-          <div class="frame intro">
-            <div class="eyebrow" lang="ja">日本酒のクラブ</div>
-            <h1 id="title">Hayashi <em>Sake Club</em></h1>
-            <p class="welcome" lang="ja">おいしいお酒を、ごいっしょに。</p>
-            <p>We explore Japanese sake over a shared meal,<br class="wide" /> one bottle at a time.</p>
-            <div class="intro-actions">
-              <a class="link" href="#about">Discover the club <span class="arrow" aria-hidden="true"></span></a>
-              <button class="quiet" data-new aria-haspopup="dialog"><Bloom /> Create a tasting print</button>
-            </div>
-          </div>
-          <Horizon />
-        </div>
-      </section>
+      <Horizon />
+    </div>
+  </section>
 
-      <section class="scene" id="about" aria-labelledby="club-heading">
-        <div class="panel">
-          <div class="chapter frame">
-            <button class="art water" type="button" aria-label="Create a ripple">
-              <span class="pool" aria-hidden="true">
-                <svg class="drop" viewBox="0 0 32 68" fill="none">
-                  <defs>
-                    <linearGradient id="droplet-ink" x1="0" y1="0" x2="1" y2="1">
-                      <stop stop-color="var(--accent)" />
-                      <stop offset="1" stop-color="var(--disk)" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M16 0C14 22 1 38 1 51C1 73 31 73 31 51C31 38 18 22 16 0Z" fill="url(#droplet-ink)" />
-                  <path d="M6 48Q4 57 12 61" stroke="white" stroke-opacity=".66" stroke-linecap="round" stroke-width="1.7" />
-                </svg>
-                <span class="ripples">
-                  {Array.from({ length: 18 }, (_, i) => <i style={'--i:' + i}></i>)}
-                </span>
-              </span>
-            </button>
-            <div class="copy">
-              <h2 class="label" id="club-heading"><span>01</span> The club <small lang="ja">{sections.about.ja}</small></h2>
-              <h3>What changes after <em>the first bite?</em></h3>
-              <p>We start with a sip of sake on its own. Then we try it with a bite of food and pass the dish around. Someone picks up a hint of pear. Someone else tastes rice. That’s when the conversation begins.</p>
-              <p>Whether you’re learning to read your first label or have a favorite brewery, there’s a place for you at the table.</p>
-              <a class="link" href="#sake">Explore the sake <span class="arrow" aria-hidden="true"></span></a>
-            </div>
-          </div>
+  <section class="scene" id="about" aria-labelledby="club-heading">
+    <div class="panel">
+      <div class="chapter frame">
+        <button class="art water" type="button" aria-label="Create a ripple">
+          <span class="pool" aria-hidden="true">
+            <svg class="drop" viewBox="0 0 32 68" fill="none">
+              <defs>
+                <linearGradient id="droplet-ink" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="var(--accent)" />
+                  <stop offset="1" stop-color="var(--disk)" />
+                </linearGradient>
+              </defs>
+              <path d="M16 0C14 22 1 38 1 51C1 73 31 73 31 51C31 38 18 22 16 0Z" fill="url(#droplet-ink)" />
+              <path d="M6 48Q4 57 12 61" stroke="white" stroke-opacity=".66" stroke-linecap="round" stroke-width="1.7" />
+            </svg>
+            <span class="ripples">
+              {Array.from({ length: 18 }, (_, i) => <i style={'--i:' + i}></i>)}
+            </span>
+          </span>
+        </button>
+        <div class="copy">
+          <h2 class="label" id="club-heading"><span>01</span> The club <small lang="ja">{sections.about.ja}</small></h2>
+          <h3>What changes after <em>the first bite?</em></h3>
+          <p>We start with a sip of sake on its own. Then we try it with a bite of food and pass the dish around. Someone picks up a hint of pear. Someone else tastes rice. That’s when the conversation begins.</p>
+          <p>Whether you’re learning to read your first label or have a favorite brewery, there’s a place for you at the table.</p>
+          <a class="link" href="#sake">Explore the sake <span class="arrow" aria-hidden="true"></span></a>
         </div>
-      </section>
+      </div>
+    </div>
+  </section>
 
-      <section class="scene" id="sake" aria-labelledby="sake-heading">
-        <div class="panel">
-          <div class="chapter frame">
-            <article class="copy">
-              <h2 class="label" id="sake-heading"><span>02</span> Sake notes <small lang="ja">{sections.sake.ja}</small></h2>
-              <h3>Ohmine 3 Grain <em>Yamadanishiki</em></h3>
-              <p class="byline"><span lang="ja">大嶺 3粒 山田錦</span> <span>Ohmine Shuzou, Yamaguchi</span></p>
-              <details>
-                <summary>Tasting note &amp; pairing</summary>
-                <p>Ohmine describes Muscat grape and pineapple on the first sip, with a touch of matcha bitterness at the finish. Try a slice of sea bream sashimi between sips. Which flavor lingers?</p>
-              </details>
-              <button class="print-link" data-new aria-haspopup="dialog"><Bloom /> Record your tasting <span aria-hidden="true">↗</span></button>
-              <a class="link" href="#gallery">View the gallery <span class="arrow" aria-hidden="true"></span></a>
-            </article>
-            <div class="art stationery" aria-hidden="true">
-              <div class="note-sheet">
-                <div class="note-head"><span lang="ja">林</span> Hayashi Sake Club <i>№ 01</i></div>
-                <div class="note-lines">
-                  <span>First sip <small lang="ja">ひとくち目</small></span><em>Muscat &amp; pineapple</em>
-                  <span>Finish <small lang="ja">余韻</small></span><em>A hint of matcha</em>
-                </div>
-                <svg class="note-hills" viewBox="0 0 320 77" fill="none">
-                  <circle cx="228" cy="46" r="33" fill="var(--note-gold)" />
-                  {[0,1,2].map((ridge) => (
-                    <g transform={['translate(0 9)','translate(0 12)','translate(0 39)'][ridge]}>
-                      {Array.from({length: 12}, (_,i) => (
-                        <path transform={'translate(0 '+i*4+')'} stroke="currentColor" stroke-width=".85"
-                          fill={i === 0 ? 'var(--note-paper)' : 'none'}
-                          d={['M-8 32Q59 -9 187 46T340 46V94H-8Z','M-8 66C159 88 211 5 340 22V94H-8Z','M-8 13C75 -26 231 62 340 6V94H-8Z'][ridge]} />
-                      ))}
-                    </g>
+  <section class="scene" id="sake" aria-labelledby="sake-heading">
+    <div class="panel">
+      <div class="chapter frame">
+        <article class="copy">
+          <h2 class="label" id="sake-heading"><span>02</span> Sake notes <small lang="ja">{sections.sake.ja}</small></h2>
+          <h3>Ohmine 3 Grain <em>Yamadanishiki</em></h3>
+          <p class="byline"><span lang="ja">大嶺 3粒 山田錦</span> <span>Ohmine Shuzou, Yamaguchi</span></p>
+          <details>
+            <summary>Tasting note &amp; pairing</summary>
+            <p>Ohmine describes Muscat grape and pineapple on the first sip, with a touch of matcha bitterness at the finish. Try a slice of sea bream sashimi between sips. Which flavor lingers?</p>
+          </details>
+          <button class="print-link" data-new aria-haspopup="dialog"><Bloom /> Record your tasting <span aria-hidden="true">↗</span></button>
+          <div class="sake-links">
+            <a class="link" href={sakePath} data-club-link>Browse sake notes <span aria-hidden="true">→</span></a>
+            <a class="link" href="#gallery">Gallery <span class="arrow" aria-hidden="true"></span></a>
+          </div>
+        </article>
+        <div class="art stationery" aria-hidden="true">
+          <div class="note-sheet">
+            <div class="note-head"><span lang="ja">林</span> Hayashi Sake Club <i>№ 01</i></div>
+            <div class="note-lines">
+              <span>First sip <small lang="ja">ひとくち目</small></span><em>Muscat &amp; pineapple</em>
+              <span>Finish <small lang="ja">余韻</small></span><em>A hint of matcha</em>
+            </div>
+            <svg class="note-hills" viewBox="0 0 320 77" fill="none">
+              <circle cx="228" cy="46" r="33" fill="var(--note-gold)" />
+              {[0,1,2].map((ridge) => (
+                <g transform={['translate(0 9)','translate(0 12)','translate(0 39)'][ridge]}>
+                  {Array.from({length: 12}, (_,i) => (
+                    <path transform={'translate(0 '+i*4+')'} stroke="currentColor" stroke-width=".85"
+                      fill={i === 0 ? 'var(--note-paper)' : 'none'}
+                      d={['M-8 32Q59 -9 187 46T340 46V94H-8Z','M-8 66C159 88 211 5 340 22V94H-8Z','M-8 13C75 -26 231 62 340 6V94H-8Z'][ridge]} />
                   ))}
-                </svg>
-              </div>
-            </div>
+                </g>
+              ))}
+            </svg>
           </div>
         </div>
-      </section>
+      </div>
+    </div>
+  </section>
 
-      <section class="scene" id="gallery" aria-labelledby="gallery-heading">
-        <div class="panel">
-          <div class="chapter frame spread">
-            <SakeGallery />
-          </div>
-        </div>
-      </section>
+  <section class="scene" id="gallery" aria-labelledby="gallery-heading">
+    <div class="panel">
+      <div class="chapter frame spread">
+        <SakeGallery />
+      </div>
+    </div>
+  </section>
 
-      <section class="scene" id="gatherings" aria-labelledby="gatherings-heading">
-        <div class="panel">
-          <div class="chapter frame">
-            <div class="art orbits" aria-hidden="true">
-              <div></div><div></div>
-            </div>
-            <div class="copy">
-              <h2 class="label" id="gatherings-heading"><span>04</span> Gatherings <small lang="ja">{sections.gatherings.ja}</small></h2>
-              <h3>The next <em>tasting</em></h3>
-              <p>We’ll share the date, the pairings and how to join us once the next gathering is confirmed.</p>
-              <details class="ritual">
-                <summary>How a club tasting works</summary>
-                <ol>
-                  <li><em>Pour</em> Start with a small taste and share a first impression.</li>
-                  <li><em>Pair</em> Take a bite together. See what changes in the glass.</li>
-                  <li><em>Compare</em> Trade notes around the table or keep a print in your journal.</li>
-                </ol>
-              </details>
-              <a class="link" href="#contact">Contact <span class="arrow" aria-hidden="true"></span></a>
-            </div>
-          </div>
+  <section class="scene" id="gatherings" aria-labelledby="gatherings-heading">
+    <div class="panel">
+      <div class="chapter frame">
+        <div class="art orbits" aria-hidden="true">
+          <div></div><div></div>
         </div>
-      </section>
+        <div class="copy">
+          <h2 class="label" id="gatherings-heading"><span>04</span> Gatherings <small lang="ja">{sections.gatherings.ja}</small></h2>
+          <h3>The next <em>tasting</em></h3>
+          <p>We’ll share the date, the pairings and how to join us once the next gathering is confirmed.</p>
+          <details class="ritual">
+            <summary>How a club tasting works</summary>
+            <ol>
+              <li><em>Pour</em> Start with a small taste and share a first impression.</li>
+              <li><em>Pair</em> Take a bite together. See what changes in the glass.</li>
+              <li><em>Compare</em> Trade notes around the table or keep a print in your journal.</li>
+            </ol>
+          </details>
+          <a class="link" href="#contact">Contact <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <section class="scene" id="contact" aria-labelledby="contact-heading">
-        <div class="panel">
-          <div class="copy frame">
-            <h2 class="label" id="contact-heading"><span>05</span> Contact <small lang="ja">{sections.contact.ja}</small></h2>
-            <h3>A note to <em>the host</em></h3>
-            <p class="welcome" lang="ja">お酒のこと、集いのこと。<wbr />どうぞお気軽に。</p>
-            <p>Curious about a bottle or interested in joining a tasting? Our club email will be listed here soon.</p>
-          </div>
-          <footer class="frame">
-            <span>Hayashi Sake Club</span>
-            <a href="#top" class="link">Back to top <span class="arrow" aria-hidden="true"></span></a>
-          </footer>
-        </div>
-      </section>
-    </main>
-    <Menu />
-    <Notebook />
-    <script>
-      import '../scripts/scroll';
-      import '../scripts/experience';
-      import '../scripts/notebook';
-    </script>
-  </body>
-</html>
+  <section class="scene" id="contact" aria-labelledby="contact-heading">
+    <div class="panel">
+      <div class="copy frame">
+        <h2 class="label" id="contact-heading"><span>05</span> Contact <small lang="ja">{sections.contact.ja}</small></h2>
+        <h3>A note to <em>the host</em></h3>
+        <p class="welcome" lang="ja">お酒のこと、集いのこと。<wbr />どうぞお気軽に。</p>
+        <p>Curious about a bottle or interested in joining a tasting? Our club email will be listed here soon.</p>
+      </div>
+      <footer class="frame">
+        <span>Hayashi Sake Club</span>
+        <a href="#top" class="link">Back to top <span class="arrow" aria-hidden="true"></span></a>
+      </footer>
+    </div>
+  </section>
+</Club>
+<script>
+  import '../scripts/experience';
+</script>

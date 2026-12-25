@@ -1,0 +1,77 @@
+---
+import Notebook from '../components/Notebook.astro';
+import Menu from '../components/Menu.astro';
+import { sections, destination } from '../sections';
+import '../styles/site.css';
+import '../styles/scroll.css';
+import '../styles/experience.css';
+import '../styles/folio.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  sakeName?: string;
+}
+const {
+  title = 'Hayashi Sake Club',
+  description = 'Explore Japanese sake styles, tasting notes and small gatherings around a shared table.',
+  sakeName,
+} = Astro.props;
+const onSake = Boolean(sakeName);
+---
+<!doctype html>
+<html lang="en" id="top" data-theme="cedar" data-season="autumn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <script is:inline>
+      const params = new URLSearchParams(location.search);
+      const season = params.get('season');
+      if (['spring','summer','winter'].includes(season)) document.documentElement.dataset.season = season;
+      const choice = params.get('theme');
+      if (choice === 'washi' || choice === 'indigo') document.documentElement.dataset.theme = choice;
+    </script>
+  </head>
+  <body data-sake-name={sakeName}>
+    <a href="#main" class="skip">Skip to content</a>
+    <header>
+      <div class="frame masthead">
+        <a class="wordmark" href={destination('top', onSake)} data-club-link aria-label="Hayashi Sake Club home">
+          <span class="seal" lang="ja" aria-hidden="true">林</span>
+          <span>Hayashi<small>Sake Club</small></span>
+        </a>
+        <nav id="navigation" aria-label="Club sections">
+          {Object.entries(sections).map(([id, { en, ja }]) => (
+            <a href={destination(id, onSake)} class="nav-title" data-club-link data-section={id}
+              aria-current={onSake && id === 'sake' ? 'page' : undefined}>{en}<small lang="ja">{ja}</small></a>
+          ))}
+        </nav>
+        <div class="tools">
+          <button data-journal aria-haspopup="dialog">
+            <svg width="19" height="21" viewBox="0 0 19 21" fill="none" stroke="currentColor" aria-hidden="true">
+              <rect x="2" y="2" width="15" height="17" rx="2" /><path d="M6 2v17M10 2v8l2-2 2 2V2"/>
+            </svg>
+            <span class="nav-title">Journal<small lang="ja">わたしの手帖</small></span>
+            <small id="count" hidden></small>
+          </button>
+          <button class="menu" aria-haspopup="dialog" aria-controls="options" aria-label="Menu and appearance">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <div class="progress" aria-hidden="true"></div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <Menu onSake={onSake} />
+    <Notebook />
+    <script>
+      import '../scripts/club';
+      import '../scripts/notebook';
+    </script>
+  </body>
+</html>

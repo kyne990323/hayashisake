@@ -1,0 +1,149 @@
+---
+const skyLines = Array.from({length: 26}, (_, i) => i);
+const pines = Array.from({length: 35}, (_, i) => ({
+  x: 99 + i * 14, y: 318 + 26 * Math.sin(i * .35 - 2.2) + Math.sin(i * .9) * 7,
+  size: .3 + Math.abs(Math.sin(i * 37)) * .75,
+}));
+const ridge = pines.map(({ x, y }) => x + ',' + (y - 6)).join(' ');
+---
+<div class="sakazuki" aria-hidden="true">
+  <svg viewBox="0 0 660 610" fill="none">
+    <defs>
+      <linearGradient id="evening" x2="0" y2="1">
+        <stop stop-color="var(--horizon-dark)" />
+        <stop offset=".56" stop-color="var(--horizon-light)" />
+        <stop offset="1" stop-color="var(--horizon-dark)" />
+      </linearGradient>
+      <linearGradient id="halo" x2=".2" y2="1">
+        <stop stop-color="#ffedbc" />
+        <stop offset="1" stop-color="var(--setting-sun)" />
+      </linearGradient>
+      <linearGradient id="gilt">
+        <stop stop-color="#b88546" />
+        <stop offset=".24" stop-color="#ffdf99" />
+        <stop offset=".5" stop-color="#b77a39" />
+        <stop offset=".86" stop-color="#f9e0a6" />
+        <stop offset="1" stop-color="#ba853f" />
+      </linearGradient>
+      <linearGradient id="glaze">
+        <stop stop-color="var(--pot-dark)" />
+        <stop offset=".08" stop-color="var(--pot-mid)" />
+        <stop offset=".21" stop-color="var(--pot-light)" />
+        <stop offset=".43" stop-color="var(--pot-mid)" />
+        <stop offset=".78" stop-color="var(--pot-dark)" />
+        <stop offset=".95" stop-color="var(--pot-mid)" />
+        <stop offset="1" stop-color="var(--pot-dark)" />
+      </linearGradient>
+      <linearGradient id="shade" x2=".1" y2="1">
+        <stop stop-color="#050c12" stop-opacity=".55" />
+        <stop offset=".38" stop-color="#050c12" stop-opacity="0" />
+        <stop offset="1" stop-color="#050c12" stop-opacity=".78" />
+      </linearGradient>
+      <linearGradient id="porcelain" x2="1" y2=".4">
+        <stop stop-color="#917751" />
+        <stop offset=".42" stop-color="#ddc69f" />
+        <stop offset=".8" stop-color="#fff7dd" />
+        <stop offset="1" stop-color="#d3b986" />
+      </linearGradient>
+      <linearGradient id="pour" x1=".2" y1="0" x2=".25" y2="1">
+        <stop stop-color="#c29658" />
+        <stop offset=".55" stop-color="#ffedbe" />
+        <stop offset="1" stop-color="#f9e2ad" />
+      </linearGradient>
+      <radialGradient id="saucer-shadow">
+        <stop stop-color="#050f0e" stop-opacity=".87" />
+        <stop offset="1" stop-color="#04110c" stop-opacity="0" />
+      </radialGradient>
+      <clipPath id="window"><circle cx="330" cy="264" r="215" /></clipPath>
+      <clipPath id="pool"><ellipse cx="330" cy="360" rx="169" ry="39" /></clipPath>
+      <path id="bowl" d="M140 351C159 447 241 497 330 497S501 447 520 351Q334 413 140 351Z" />
+      <clipPath id="pot"><use href="#bowl" /></clipPath>
+      <path id="pine" d="M0 -75L-3 -59L-6 -54L-3 -55L-8 -46L-4 -47L-12 -37L-7 -38L-15 -25L-8 -27L-18 -16L-11 -18L-21 -4L-2 -8V4H2V-8L20 -3L10 -17L16 -14L8 -28L15 -26L6 -39L12 -37L5 -48L8 -46L3 -56L6 -55L2 -64Z" />
+      <path id="swallow" d="M-23 -6Q-11 -7 0 2Q10 -9 24 -7Q9 -5 0 7Q-9 -3 -23 -6" />
+      <g id="cloud" stroke-linecap="round">
+        <path d="M0 0H104Q117 0 117 -5T104 -10H62Q49 -10 49 -15T62 -20H184M134 -10H214M22 10H162Q175 10 175 5T162 0H145M103 -29H158" />
+        <path d="M-25 -10H30M191 10H202" />
+      </g>
+      <g id="ear" stroke="currentColor" stroke-width="1.3">
+        <path d="M0 0Q-66 -24 -111 75" />
+        {Array.from({length: 11}, (_, i) => {
+          const t = (i + 1) / 12;
+          const x = -132*t + 21*t*t;
+          const y = -48*t + 123*t*t;
+          const angle = Math.atan2(48-246*t,132-42*t) * 180/Math.PI;
+          return <g transform={`translate(${x} ${y}) rotate(${angle})`}>
+            <path d="M0 0Q-1 8 -12 13Q-13 3 0 0Z" fill="currentColor" />
+            <path d="M-4 0Q-12 -9 -22 -7Q-16 2 -4 0Z" />
+          </g>;
+        })}
+      </g>
+    </defs>
+
+    <g class="vista">
+      <circle cx="330" cy="264" r="241" stroke="currentColor" stroke-dasharray="1 6" opacity=".6" />
+      <circle cx="330" cy="264" r="228" stroke="currentColor" opacity=".55" />
+      <path d="M330 22Q331 36 343 36Q331 36 330 50Q329 36 317 36Q329 36 330 22" fill="currentColor" />
+      <g clip-path="url(#window)">
+        <rect x="110" y="45" width="440" height="440" fill="url(#evening)" />
+        <g class="tasting-sun">
+          <circle cx="365" cy="213" r="99" fill="url(#halo)" />
+          <circle cx="365" cy="213" r="107" stroke="#fee4ac" stroke-width=".7" opacity=".68" />
+        </g>
+        {skyLines.map(i => <path d="M105 0H557" transform={'translate(0 '+(141+i*5)+')'} stroke="var(--horizon-dark)" opacity={.035+i*.004} />)}
+        <path d="M98 233L151 178L193 205L214 198L243 226L302 195L346 232L408 209L451 231L519 184L561 206V399H98Z" fill="var(--mountain)" opacity=".44" />
+        <path d="M94 279L194 241L222 249L277 226L297 231L348 246L384 222L423 201L451 181L466 185L519 217L566 177V444H94Z" fill="var(--mountain)" />
+        <path d="M348 246L384 222L423 201L451 181L466 185L519 217M423 201L408 222L388 235M451 181L440 204L416 219L405 232M464 186L479 208" stroke="#ffebbd" opacity=".75" />
+        <path d="M92 188L163 218L199 225L234 244L274 252L328 282L363 296L432 330L525 299L556 265V477H92Z" fill="var(--horizon-dark)" opacity=".82" />
+        {skyLines.slice(0,15).map(i => <path d="M87 214C205 235 225 263 305 284S428 356 567 256" transform={'translate(0 '+i*5+')'} stroke="#eed498" stroke-width=".75" opacity=".46" />)}
+        <path d="M94 287Q181 245 277 302T487 272L566 211V481H94Z" fill="var(--pot-mid)" />
+        <g fill="var(--pot-dark)">
+          {pines.map(({x,y,size}) => <use href="#pine" transform={`translate(${x} ${y}) scale(${size})`} />)}
+          <polygon points={ridge + ' 575,490 99,490'} />
+          <g class="swallows">
+            <use href="#swallow" transform="translate(341 157) rotate(-10) scale(.76)" />
+            <use href="#swallow" transform="translate(379 135) rotate(-16) scale(.47)" />
+            <use href="#swallow" transform="translate(316 139) rotate(9) scale(.41)" />
+          </g>
+        </g>
+      </g>
+      <circle cx="330" cy="264" r="215" stroke="url(#gilt)" stroke-width="1.5" />
+      <g stroke="currentColor" stroke-width="1.2">
+        <use href="#cloud" transform="translate(408 158) scale(.99)" />
+        <use href="#cloud" transform="translate(217 204) scale(-.81 .81)" />
+      </g>
+    </g>
+
+    <ellipse cx="330" cy="516" rx="215" ry="40" fill="url(#saucer-shadow)" />
+    {[0,1,2,3,4].map(i => <ellipse cx="330" cy="512" rx={126+i*38} ry={18+i*9} stroke="currentColor" opacity={.52-i*.074} />)}
+    <g class="rice-stems">
+      <path d="M457 502Q583 454 575 268M411 514Q526 490 618 338M548 403Q618 363 639 252Q601 343 548 403M577 312Q604 240 573 192Q589 241 577 312" stroke="currentColor" stroke-width="1.65" />
+      <use href="#ear" transform="translate(574 271) rotate(30) scale(.91)" />
+      <use href="#ear" transform="translate(618 339) rotate(-28) scale(.77)" />
+      <use href="#ear" transform="translate(566 364) rotate(20) scale(.74)" />
+    </g>
+
+    <path d="M255 475L259 508C270 526 390 526 401 508L405 475Z" fill="url(#glaze)" stroke="url(#gilt)" stroke-width="2" />
+    <path d="M258 502C273 519 387 519 402 502" stroke="url(#gilt)" />
+    <use href="#bowl" fill="url(#glaze)" />
+    <use href="#bowl" fill="url(#shade)" stroke="url(#gilt)" stroke-width="1.7" />
+    <g clip-path="url(#pot)" stroke="url(#gilt)" stroke-width="1.12">
+      {skyLines.slice(0,15).map(i => <path d="M174 512Q223 450 319 451T521 385" transform={'translate(0 '+i*4.9+')'} opacity=".9" />)}
+      {skyLines.slice(0,12).map(i => <path d="M102 400Q194 396 248 442T415 509" transform={'translate(0 '+i*4+')'} stroke-width=".9" opacity=".8" />)}
+      <circle cx="317" cy="431" r="11" fill="url(#gilt)" stroke="none" />
+      <ellipse cx="330" cy="355" rx="191" ry="52" stroke-width="2" />
+      <ellipse cx="330" cy="359" rx="191" ry="52" stroke-width=".8" />
+    </g>
+    <ellipse cx="330" cy="351" rx="190" ry="49" fill="url(#porcelain)" stroke="url(#gilt)" stroke-width="4.5" />
+    <ellipse cx="330" cy="351" rx="185" ry="46" stroke="#fff8e1" stroke-width="2" />
+    <g clip-path="url(#pool)">
+      <ellipse cx="330" cy="361" rx="169" ry="39" fill="url(#pour)" />
+      <path d="M233 336Q371 316 464 344M363 383Q442 380 473 360" stroke="#fffae5" stroke-width="3" stroke-linecap="round" />
+      <g stroke="#ffffef" stroke-width="2">
+        <ellipse class="cup-wave" cx="324" cy="358" rx="73" ry="13" />
+        <ellipse class="cup-wave" cx="324" cy="358" rx="47" ry="8" />
+      </g>
+    </g>
+    <path d="M151 351Q171 397 334 398Q481 396 510 355" stroke="#fff6dc" stroke-width="1.9" />
+    <path d="M176 332Q178 352 191 352Q178 352 176 372Q174 352 161 352Q174 352 176 332" fill="#fff9da" />
+  </svg>
+</div>

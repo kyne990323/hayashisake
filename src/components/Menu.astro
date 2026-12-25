@@ -1,5 +1,6 @@
 ---
-import { sections } from '../sections';
+import { sections, destination } from '../sections';
+const { onSake } = Astro.props as { onSake: boolean };
 const destinations = { top: { en: 'Home', ja: 'はじめに' }, ...sections };
 const themes = { Washi: '和紙', Cedar: '杉', Indigo: '藍' };
 ---
@@ -11,7 +12,7 @@ const themes = { Washi: '和紙', Cedar: '杉', Indigo: '藍' };
   <div class="options-body">
     <div class="destinations">
       {Object.entries(destinations).map(([id, { en, ja }], i) => (
-        <a href={'#' + id}><span aria-hidden="true">0{i}</span>{en}<small lang="ja">{ja}</small></a>
+        <a href={destination(id, onSake)} data-club-link><span aria-hidden="true">0{i}</span>{en}<small lang="ja">{ja}</small></a>
       ))}
     </div>
     <div>
