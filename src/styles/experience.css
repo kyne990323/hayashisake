@@ -277,7 +277,7 @@ html:not(.scrolling) .water.lit .ripples i:nth-child(3n) { border: 2px solid var
 .scrolling .dial { translate: calc(var(--px,0)*27px) calc(var(--py,0)*22px); rotate: calc(var(--leaving)*30deg); }
 .scrolling .vapors { translate: calc(var(--px,0)*-42px) calc(var(--py,0)*-20px); }
 .scrolling .weather { translate: calc(var(--px,0)*-26px) calc(var(--py,0)*-17px); }
-.scrolling .glass-glint { translate: calc(var(--px,0) * 160px) 0; transition: translate .6s ease-out; }
+.scrolling .glass-glint { translate: calc(var(--px,0) * 88px) 0; transition: translate .6s ease-out; }
 .scrolling .season-etching [data-selection] { animation: turn .68s cubic-bezier(.2,.69,.26,1); transform-origin: center; }
 .scrolling .season-etching { rotate: calc(var(--travel)*35deg); transform-origin: center; }
 .scrolling .carafe { translate: 0 calc(var(--travel)*-7%); }

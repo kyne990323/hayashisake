@@ -31,7 +31,8 @@ const sprays = [
         <stop stop-color="#c3ad88" /><stop offset=".22" stop-color="#fff3d8" />
         <stop offset=".65" stop-color="#f1e0be" /><stop offset="1" stop-color="#ad9975" />
       </linearGradient>
-      <clipPath id="label-cut"><rect x="-59" y="-4" width="118" height="174" rx="2" /></clipPath>
+      <rect id="label-form" x="-34" y="147" width="68" height="118" rx="1.4" />
+      <clipPath id="label-cut"><use href="#label-form" /></clipPath>
       <g id="sakura">
         {ring(5).map(a => <g transform={'rotate('+a+')'}>
           <path d="M0-3Q-28-32-6-44L0-37L6-44Q28-32 0-3Z" fill="var(--gold)" fill-opacity=".16"/>
@@ -67,40 +68,48 @@ const sprays = [
     <g opacity=".64">
       {[0,1,2,3].map(i => <ellipse cy="198" rx={93+i*33} ry={6+i*6} opacity={1-i*.22} />)}
     </g>
-    <g class="carafe" stroke="url(#sake-foil)">
-      <path id="bottle-form" d="M-26-190L-28-125C-30-69-69-82-69-8V182Q-69 201-51 201H51Q69 201 69 182V-8C69-82 30-69 28-125L26-190Z" fill="url(#sake-glass)" />
-      <clipPath id="glass-cut"><use href="#bottle-form" /></clipPath>
-      <g clip-path="url(#glass-cut)" stroke="none">
-        <path class="glass-glint" fill="url(#sake-glint)" d="M-11-190H43L3 201H-51Z"/>
+    <!-- The bottle uses millimetres inside a uniform scale. Asai Glass 清酒 720 PP, 79 × 292 mm. -->
+    <g class="carafe">
+      <g transform="translate(0 -208) scale(1.4)" stroke="url(#sake-foil)" stroke-width=".8">
+        <defs>
+          <path id="bottle-form" d="M-12 13L-13 63C-14 91-39.5 98-39.5 132V283Q-39.5 292-31 292H31Q39.5 292 39.5 283V132C39.5 98 14 91 13 63L12 13Z" />
+          <clipPath id="glass-cut"><use href="#bottle-form" /></clipPath>
+        </defs>
+        <g clip-path="url(#glass-cut)">
+          <use href="#bottle-form" fill="url(#sake-glass)" stroke-width="1.45" />
+          <path class="glass-glint" fill="url(#sake-glint)" stroke="none" d="M-6 13H24L2 292H-28Z"/>
+          <path d="M-8 21L-9 63C-10 92-32 103-32 135M-32 273V282Q-32 286-26 286"
+            stroke="white" stroke-opacity=".31" stroke-linecap="round" stroke-width="2.5" />
+          <path d="M-38 281Q-38 289-29 289H29Q38 289 38 281" stroke-opacity=".6" />
+        </g>
+        <rect x="-14.15" width="28.3" height="18" rx="2" fill="url(#sake-foil)" stroke="none" />
+        <path d="M-14 3H14M-14 13H14M-14 15H14" stroke="#3d2918" stroke-opacity=".55"/>
+        <path d="M-12 27H12M-12 29H12" />
+        <g transform="translate(0 121) scale(.58)" stroke-width="1.1">
+          <circle r="19" />
+          {ring(12).map(a => <ellipse cy="-7" rx="4.5" ry="9" transform={'rotate('+a+')'} />)}
+        </g>
+        <g clip-path="url(#label-cut)" stroke="none">
+          <use href="#label-form" fill="url(#sake-paper)" />
+          <circle cx="12" cy="175" r="16" fill="var(--label-sun)" opacity=".82" />
+          <path d="M-28.5 153V253M28.5 153V253" stroke="#966d3c" stroke-width=".5" opacity=".68"/>
+          {[-24,32].map((x,i) => <g transform={`translate(${x} ${294-i*7}) rotate(${i? -14:16})`}>
+            {ring(12).map((_,j) => <ellipse rx={75-j*3.2} ry={48-j*2} fill="#19392f" stroke="#e5c78e" stroke-width=".56"/>)}
+          </g>)}
+          {seasons.map(({ id, japanese }) => {
+            const kana = Array.from(japanese);
+            const pitch = 12.8;
+            const baseline = 239 - (kana.length - 1) * pitch;
+            return (
+              <text data-selection={id} lang="ja" text-anchor="middle" font-family="var(--mincho)"
+                font-size="12" font-weight="600" fill="#142e25">
+                {kana.map((letter, i) => <tspan x="-14.5" y={baseline + i * pitch}>{letter}</tspan>)}
+              </text>
+            );
+          })}
+        </g>
+        <path d="M-34 144H34M-34 268H34"/>
       </g>
-      <path d="M-18-166V-128C-18-68-55-79-55-12M-54 163V182Q-54 189-43 189" stroke="#fff" stroke-opacity=".32" stroke-linecap="round" stroke-width="4" />
-      <path d="M-66 183Q-67 197-45 197H45Q67 197 66 183" stroke-opacity=".6" />
-      <rect x="-29" y="-208" width="58" height="32" rx="4" fill="url(#sake-foil)" />
-      <path d="M-29-184H29M-29-180H29M-29-202H29" stroke="#3d2918" stroke-opacity=".55"/>
-      <path d="M-26-156H26M-26-152H26" />
-      <g transform="translate(0 -39)">
-        <circle r="19" />
-        {ring(12).map(a => <ellipse cy="-7" rx="4.5" ry="9" transform={'rotate('+a+')'} />)}
-      </g>
-      <g clip-path="url(#label-cut)" stroke="none">
-        <rect x="-59" y="-4" width="118" height="174" fill="url(#sake-paper)" />
-        <circle cx="23" cy="43" r="28" fill="var(--label-sun)" opacity=".78" />
-        <path d="M-48 5V151M48 5V151" stroke="#966d3c" stroke-width=".8" opacity=".7"/>
-        {[-37,55].map((x,i) => <g transform={`translate(${x} ${211-i*11}) rotate(${i? -14:16})`}>
-          {ring(14).map((_,j) => <ellipse rx={118-j*5} ry={74-j*3} fill="#19392f" stroke="#e5c78e" stroke-width=".86"/>)}
-        </g>)}
-        {seasons.map(({ id, japanese }) => {
-          const kana = Array.from(japanese);
-          const spacing = 134 / kana.length;
-          return (
-            <text data-selection={id} lang="ja" text-anchor="middle" font-family="var(--mincho)"
-              font-size={Math.min(30, spacing - 1)} font-weight="600" fill="#142e25">
-              {kana.map((letter, i) => <tspan x="0" y={1 + (i + .85) * spacing}>{letter}</tspan>)}
-            </text>
-          );
-        })}
-      </g>
-      <path d="M-59-8H59M-59 174H59"/>
     </g>
   </svg>
 </div>
