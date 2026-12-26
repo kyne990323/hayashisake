@@ -10,7 +10,9 @@
 
 Open the [Sake collection](https://kyne990323.github.io/hayashisake/sake/) to explore 20 Japanese sake listings from [Kagataya](https://www.kagataya.net/shopbrand/sake/). Search English or Japanese names, breweries, rice or tasting notes, then switch between grid and list views. The quick view follows the filtered order with left and right arrow keys. Its shareable URL keeps the selected filters and bottle.
 
-The homepage and three tasting guides use the same database records as the shelf. They feature Houou Biden Kanbashi, Hyakurakumon Bizen Omachi 45 and Wataribune Shiboritate Namagin.
+[Compare bottle backgrounds](https://kyne990323.github.io/hayashisake/sake/?backdrop=ink#collection) using the swatches above the bottles. The `backdrop` parameter accepts `cedar`, `ink`, `shoji`, `mist` or `urushi`. Without a preview link, the catalog uses the club theme and hides the swatches.
+
+The homepage and three standalone tasting guides use the same database records as the shelf. They feature Houou Biden Kanbashi, Hyakurakumon Bizen Omachi 45 and Wataribune Shiboritate Namagin.
 
 ## Sake database
 

@@ -20,7 +20,7 @@
   min-width: 0;
 }
 .facet-heading h2 { font: 24px/1.2 var(--serif); display: flex; align-items: baseline; gap: 12px; }
-.facet-heading small, .catalog footer [lang=ja], .guides small, .detail-text small {
+.facet-heading small, .detail-text small {
   font: 14px/1.3 var(--mincho);
   color: var(--accent);
   letter-spacing: .08em;
@@ -248,7 +248,7 @@
   display: grid;
   place-items: center;
   font: 22px/1 var(--serif);
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
   border-radius: 50%;
 }
 .bottle-info { padding-top: clamp(17px, 1.35vw, 24px); }
@@ -316,13 +316,7 @@
 .bottle-actions button:disabled { opacity: .32; cursor: default; }
 .bottle-actions button span { font: 14px var(--sans); }
 #bottle-position { font: italic 18px var(--serif); }
-.guides { padding-block: clamp(30px, 5vw, 82px); margin-top: 60px; border-top: 1px solid var(--rule); }
-.guides h2 { font: clamp(32px, 3.3vw, 58px)/1.15 var(--display); margin-bottom: .85em; }
-.guides h2 small { display: inline-block; margin-left: 12px; font-size: 16px; }
-.guides > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
-.guides a { display: grid; grid-template-columns: 1fr auto; align-items: center; padding-block: 20px; border-top: 1px solid var(--rule); gap: 12px; font: clamp(21px, 1.6vw, 28px)/1.25 var(--serif); }
-.guides a small { grid-column: 1/-1; }
-.guides a:hover, .guides a span:last-child { color: var(--accent); }
+.catalog footer { justify-content: center; margin-top: var(--gap); }
 .catalog footer .link { gap: 12px; }
 
 @media (max-width: 1100px) {
@@ -379,10 +373,7 @@
   [data-view=list] .bottle-photo { grid-row: 1/3; }
   [data-view=list] .flavor { grid-column: 2; }
   [data-view=list] .from i { display: inline-block; height: 3px; width: 3px; margin: 0 6px 2px; }
-  .guides > div { grid-template-columns: 1fr; gap: 0; }
-  .guides h2 small { margin: 6px 0; display: block; }
   .catalog footer .link { gap: 8px; }
-  .catalog footer .link [lang=ja] { display: none; }
   #bottle-details { width: 100%; max-height: 100dvh; }
   #bottle-body { grid-template-columns: 1fr; }
   .detail-image { aspect-ratio: auto; min-height: 0; height: clamp(250px, 42svh, 420px); }

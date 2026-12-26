@@ -2,10 +2,11 @@
 import Club from '../../layouts/Club.astro';
 import BottlePhoto from '../../components/BottlePhoto.astro';
 import { readCatalog } from '../../catalog';
-import { sakePath, destination } from '../../sections';
 import '../../styles/catalog.css';
+import '../../styles/backdrops.css';
 
-const { bottles, brands, regions, notes } = readCatalog();
+const { bottles, brands, regions } = readCatalog();
+const backdrops = ['Cedar', 'Ink', 'Shoji', 'Mist', 'Urushi'];
 const measurements = (b: typeof bottles[number]) => [
   ['Source style', 'タイプ', b.sourceStyle],
   ['Rice', '原料米', b.rice],
@@ -58,7 +59,7 @@ const groups = [
         </section>
       ))}
     </div>
-    <div class="catalog-tools">
+    <div class="catalog-tools" id="collection">
       <label class="sake-search">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg>
         <input id="find-sake" type="search" aria-label="Search sake by name, place or flavor" placeholder="Sake or flavor" autocomplete="off" />
@@ -77,6 +78,15 @@ const groups = [
           </svg>
         </button>
       </div>
+    </div>
+    <div class="backdrops" role="radiogroup" aria-label="Bottle background">
+      <span aria-hidden="true">Bottle background</span>
+      {backdrops.map(label => (
+        <label>
+          <input type="radio" name="backdrop" value={label.toLowerCase()} />
+          {label}
+        </label>
+      ))}
     </div>
     <svg class="photo-defs" width="0" height="0" aria-hidden="true">
       <defs>
@@ -140,18 +150,7 @@ const groups = [
       <p>No sake matches this selection.</p>
       <button class="link" id="clear-sake">Show all sake</button>
     </div>
-    <section class="guides" aria-labelledby="guides-heading">
-      <h2 id="guides-heading">Tasting guides <small lang="ja">味わいの手引き</small></h2>
-      <div>
-        {notes.map(n => <a href={sakePath + n.slug + '/'} data-club-link>
-          <small lang="ja">{n.japanese}</small>
-          <span>{n.title} <em>{n.subtitle}</em></span>
-          <span aria-hidden="true">→</span>
-        </a>)}
-      </div>
-    </section>
     <footer>
-      <a class="link" href={destination('gallery',true)} data-club-link>Seasonal gallery <span lang="ja">四季のお酒</span></a>
       <a class="link" href="#top">Back to top <span class="arrow" aria-hidden="true"></span></a>
     </footer>
   </div>

@@ -1,0 +1,129 @@
+/* Only shared preview links expose the controls. Cedar stays as the public catalog. */
+.backdrops { display: none; }
+[data-backdrop] .backdrops {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3.4vw, 60px);
+  padding-top: 18px;
+  font: clamp(17px, 1.45vw, 23px)/1.2 var(--serif);
+}
+.backdrops > span { font: 14px var(--sans); color: var(--muted); }
+.backdrops label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.backdrops input {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  cursor: inherit;
+  border-radius: 50%;
+  border: 1px solid #b3956266;
+  margin: 0;
+  background: radial-gradient(circle at 56% 40%, #847751, #204238 48%);
+}
+.backdrops input[value=ink] { background: linear-gradient(135deg,#19191a,#605c57,#060708 72%); }
+.backdrops input[value=shoji] { background: linear-gradient(105deg,#e5ceab 32%,#ccae80 34%,#fff6df 58%); }
+.backdrops input[value=mist] { background: linear-gradient(155deg,#55778b,#e4e3d1 53%,#5b8296 54%,#143449); }
+.backdrops input[value=urushi] { background: linear-gradient(35deg,#340e0f 20%,#882b20 65%,#dfb261 66%); }
+.backdrops label:has(:checked), .backdrops label:hover { color: var(--accent); }
+.backdrops input:checked { outline: 1px solid var(--accent); outline-offset: 4px; }
+.backdrops input:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+@media (max-width: 860px) {
+  [data-backdrop] .backdrops { justify-content: space-evenly; gap: 0; }
+  .backdrops > span { display: none; }
+}
+@media (max-width: 570px) {
+  [data-backdrop] .backdrops { font-size: 15px; padding-block: 18px 0; }
+  .backdrops label { flex: 1; flex-direction: column; gap: 9px; }
+}
+
+/* Match the base of the photograph, including the taller expanded view. */
+[data-backdrop]:not([data-backdrop=cedar]) .framed {
+  --floor: calc(50% + min(40cqh, 65.6cqw));
+  color: #f2d29e;
+}
+[data-backdrop]:not([data-backdrop=cedar]) .ridgelines { display: none; }
+
+/* Ink — overhead studio light and a black stone pedestal. */
+:root[data-backdrop=ink] .bottle-photo.framed {
+  background:
+    radial-gradient(ellipse 60% 62% at 50% 44%, #8c8477 0%, #4b4844 38%, #272727 63%, transparent 88%),
+    linear-gradient(160deg, #1d1f1e, #08090a 80%);
+}
+[data-backdrop=ink] .bottle-photo.framed::before {
+  top: var(--floor);
+  width: min(clamp(49cqw, 83cqw - 49px, 60cqw), 54cqh);
+  height: min(11cqw, 10cqh);
+  border: 0;
+  background: radial-gradient(ellipse at 50% 36%, #70695d, #333231 43%, #19191a 71%);
+  box-shadow: 0 1px #b2996d, 0 2px #181819, 0 3.3cqw #0d0d0f, 0 4cqw 4cqw #000a;
+}
+[data-backdrop=ink] .framed .bottle-stage::before { background: radial-gradient(ellipse, #000e, transparent 69%); }
+
+/* Shoji — oblique light through a paper screen. */
+:root[data-backdrop=shoji] .bottle-photo.framed {
+  color: #694b30;
+  background:
+    linear-gradient(100deg,#ba95655e,#fff7e1aa 66%,#dcb88d6e) 0 100% / 100% calc(100% - var(--floor) + 7cqh) no-repeat,
+    radial-gradient(ellipse at 34% 26%, #fffbee 5%, #f3e9d3 52%, #d5bc97);
+}
+[data-backdrop=shoji] .bottle-photo.framed::before {
+  inset: 0;
+  bottom: calc(100% - var(--floor) + 7cqh);
+  width: auto;
+  translate: none;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+  background:
+    repeating-linear-gradient(101deg, transparent 0 19cqw, #895f3829 21cqw 22.8cqw, transparent 25cqw),
+    repeating-linear-gradient(15deg, transparent 0 25cqw, #865f3826 27cqw 29cqw, transparent 31cqw);
+  mask-image: linear-gradient(125deg, #000 10%, #0002 82%);
+}
+[data-backdrop=shoji] .framed .bottle-stage::before {
+  bottom: 7.5%;
+  height: 5%;
+  background: radial-gradient(ellipse, #341c0ecd, #6d533b55 35%, transparent 70%);
+}
+[data-backdrop=shoji] .framed .bottle-stage::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 43%;
+  bottom: 6%;
+  width: 66%;
+  height: 7%;
+  background: radial-gradient(ellipse at 24% 45%, #62472263, transparent 67%);
+  transform: skewY(6deg);
+}
+
+/* Mist — ink-wash mountains overlooking still water. */
+:root[data-backdrop=mist] .bottle-photo.framed {
+  background:
+    url('../art/mist.svg') center bottom / 100% 100% no-repeat,
+    linear-gradient(#26435c, #7893a3 28%, #e4e1ce 57%, #819dab 72%, #102738 97%);
+}
+[data-backdrop=mist] .bottle-photo.framed::before { display: none; }
+
+/* Urushi — lacquer red, gold leaf and waves. */
+:root[data-backdrop=urushi] .bottle-photo.framed {
+  background:
+    url('../art/waves.svg') center bottom / 100% auto no-repeat,
+    radial-gradient(ellipse 96% 79% at 73% 34%, #a44129, #661e17 50%, #260d0e 90%);
+}
+[data-backdrop=urushi] .bottle-photo.framed::before {
+  top: 29%;
+  left: 70%;
+  width: min(75cqw, 64cqh);
+  border: none;
+  background:
+    repeating-linear-gradient(92deg, #8e532730 0 1px, transparent 1px 14cqw),
+    repeating-linear-gradient(2deg, #8e53272b 0 1px, transparent 1px 14cqw),
+    linear-gradient(125deg,#ae7237,#d99e45 23%,#f1d18a 46%,#c28b44 68%,#f0d293 95%);
+}

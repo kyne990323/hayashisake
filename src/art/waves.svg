@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210">
+  <defs>
+    <path id="fan" fill="none" stroke="#ffd391" stroke-width=".72"
+      d="M2.325 9.15a18 18 0 0 1 31.35 0M6.39 10.17a14 14 0 0 1 23.22 0M9.98 12.02a10 10 0 0 1 16.04 0M13.05 14.61a6 6 0 0 1 9.9 0"/>
+    <pattern id="sea" width="36" height="18" patternUnits="userSpaceOnUse">
+      <use href="#fan" x="-18" y="-9"/>
+      <use href="#fan" x="18" y="-9"/>
+      <use href="#fan" y="18"/>
+      <use href="#fan"/>
+      <use href="#fan" x="-18" y="9"/>
+      <use href="#fan" x="18" y="9"/>
+    </pattern>
+    <linearGradient id="fade" x2=".1" y2="1">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".56" stop-color="#fff" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".12"/>
+    </linearGradient>
+    <mask id="veil"><path fill="url(#fade)" d="M0 0H360V210H0Z"/></mask>
+  </defs>
+  <path fill="url(#sea)" mask="url(#veil)" d="M0 0H360V210H0Z"/>
+</svg>
