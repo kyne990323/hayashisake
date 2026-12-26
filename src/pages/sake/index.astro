@@ -6,55 +6,63 @@ import '../../styles/catalog.css';
 
 const { bottles, brands, regions, notes } = readCatalog();
 const groups = [
-  { key: 'region', label: 'Region', ja: '産地', items: regions.map(r => ({id: r.id, name: r.en, ja: r.ja, region: r.id})) },
+  { key: 'region', label: 'Region', ja: '産地', items: regions.map(r => ({ id: r.id, name: r.en, ja: r.ja, region: r.id, photo: null })) },
   { key: 'brand', label: 'Brand', ja: '銘柄', items: brands },
 ];
 ---
 <Club title="Sake Collection | Hayashi Sake Club" onSake
-  description="Explore the Hayashi Sake Club tasting selection by region, brand and flavor. Read tasting notes and find a pairing for each sake.">
+  description="Browse the club’s sake by region or brand. Explore tasting notes and pairings.">
   <div class="catalog frame">
     <div class="catalog-intro">
-      <p class="eyebrow" lang="ja">お酒の品揃え</p>
       <h1>Sake <em>collection</em></h1>
-      <p class="catalog-deck">Preview the sake at our club tastings. Browse by region, brand or flavor.</p>
+      <p class="catalog-deck">A preview of the sake we share at club tastings.</p>
     </div>
-
-    <div class="catalog-bar" id="selection">
-      <div class="filters">
-        {groups.map(({key, label, ja, items}) => (
-          <div class="facet" role="group" aria-label={label}>
-            <span class="facet-title">{label} <small lang="ja">{ja}</small></span>
-            <div class="choices">
-              <button data-facet={key} data-value="" aria-pressed="true">All</button>
-              {items.map(item => (
-                <button data-facet={key} data-value={item.id} data-area={item.region} aria-pressed="false">{item.name}</button>
-              ))}
+    <div id="selection" class="filters">
+      {groups.map(({key, label, ja, items}) => (
+        <section class="facet" aria-labelledby={key + '-heading'}>
+          <div class="facet-heading">
+            <h2 id={key + '-heading'}>{label} <small lang="ja">{ja}</small></h2>
+            <div class="rail-controls">
+              <button data-shift="-1" aria-controls={key + '-choices'} aria-label={'Previous ' + label.toLowerCase() + 's'} disabled>←</button>
+              <button data-shift="1" aria-controls={key + '-choices'} aria-label={'Next ' + label.toLowerCase() + 's'}>→</button>
             </div>
-            <select data-select={key} aria-label={label}>
-              <option value="">All {label.toLowerCase()}s</option>
-              {items.map(item => <option value={item.id} data-area={item.region}>{item.name} · {item.ja}</option>)}
-            </select>
           </div>
-        ))}
-      </div>
-      <div class="catalog-tools">
-        <label class="sake-search">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg>
-          <input id="find-sake" type="search" aria-label="Search sake by name, place or flavor" placeholder="Sake or flavor" autocomplete="off" />
-        </label>
-        <div class="view-tools">
-          <span id="results" role="status">{bottles.length} sakes</span>
-          <button data-layout="grid" aria-label="Grid view" aria-pressed="true">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-              <path d="M2 2H8V8H2ZM12 2H18V8H12ZM2 12H8V18H2ZM12 12H18V18H12Z" />
-            </svg>
-          </button>
-          <button data-layout="list" aria-label="List view" aria-pressed="false">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M2 4H5M8 4H19M2 10H5M8 10H19M2 16H5M8 16H19"/>
-            </svg>
-          </button>
-        </div>
+          <div class="choices" id={key + '-choices'} role="group" aria-label={label} tabindex="-1">
+            {items.map(item => (
+              <button data-facet={key} data-value={item.id} data-area={item.region} aria-pressed="false"
+                aria-label={key === 'region' ? item.ja + ' · ' + item.name : item.name + ' · ' + item.ja}>
+                {item.photo ? (
+                  <>
+                    <span class="brand-art" data-photo={item.photo}>
+                      <img src={sakePath + item.photo} alt="" draggable="false" />
+                    </span>
+                    <span class="brand-name">{item.name}</span>
+                  </>
+                ) : <span lang="ja">{item.ja}</span>}
+              </button>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+    <div class="catalog-tools">
+      <label class="sake-search">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg>
+        <input id="find-sake" type="search" aria-label="Search sake by name, place or flavor" placeholder="Sake or flavor" autocomplete="off" />
+      </label>
+      <button id="reset-filters" hidden>Clear</button>
+      <div class="view-tools">
+        <span id="results" role="status">{bottles.length} sakes</span>
+        <button data-layout="grid" aria-label="Grid view" aria-pressed="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M2 2H8V8H2ZM12 2H18V8H12ZM2 12H8V18H2ZM12 12H18V18H12Z" />
+          </svg>
+        </button>
+        <button data-layout="list" aria-label="List view" aria-pressed="false">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M2 4H5M8 4H19M2 10H5M8 10H19M2 16H5M8 16H19"/>
+          </svg>
+        </button>
       </div>
     </div>
     <div class="sake-shelf" data-view="grid">

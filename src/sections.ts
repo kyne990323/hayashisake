@@ -1,9 +1,9 @@
 // Keep the header, menu and chapter titles in sync.
 export const sections = {
-  about: { en: 'About', ja: 'クラブについて' },
-  sake: { en: 'Sake', ja: 'お酒の紹介' },
-  gallery: { en: 'Gallery', ja: '四季のお酒' },
-  gatherings: { en: 'Gatherings', ja: '集いのご案内' },
+  about: { en: 'About', ja: 'クラブ紹介' },
+  sake: { en: 'Sake', ja: '日本酒' },
+  gallery: { en: 'Gallery', ja: '四季' },
+  gatherings: { en: 'Gatherings', ja: '集い' },
   contact: { en: 'Contact', ja: 'お問い合わせ' },
 } as const;
 

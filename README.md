@@ -27,7 +27,7 @@ npm run build
 
 The command can edit `name`, `name_ja`, `style`, `tasting_note`, `description`, `pairing` and `pairing_ja`. For adding bottles or changing relationships, open `data/sake.sqlite` with a SQLite editor and enable foreign keys.
 
-- Each row in `sakes` has a permanent ID used in bottle links and guide URLs. Set `brand_id` to an existing brand. The `brands` and `regions` tables provide the filter labels.
+- Each row in `sakes` has a permanent ID used in bottle links and guide URLs. Set `brand_id` to an existing brand. The `brands` and `regions` tables provide the filter labels. Put a brand image in `public/sake/` and set `brands.label_photo` to its filename. Without a label the selector uses the brand’s first listed bottle.
 - To list a sake, supply its style, description, tasting note, pairing, English and Japanese names, photo filename and a unique positive `catalog_position`. Put the approved photo in `public/sake/`. Set the position to `NULL` to remove it from the shelf without deleting its record.
 - A row in `tasting_guides` links a longer guide to a sake via `sake_id`. The first guide by position also supplies the homepage note.
 
@@ -45,13 +45,15 @@ The club preview uses small WebP copies of product photographs from the brewerie
 | [Mitsutake Shuzojo](https://www.kinpa.jp/media.php) | [Tezukuri Junmai](https://www.kinpa.jp/products/sake/tezukurijummaishu.php) |
 | [Asabiraki](https://www.asabiraki-net.jp/download/) | [Red Label](https://www.asabiraki-net.jp/item/188/), [White Label](https://www.asabiraki-net.jp/item/200/) |
 
+The brand row uses the [Mansaku no Hana label](https://hinomaru-sake.com/photo001), the [Suwaizumi mark](https://suwaizumi.info/common/img/logo_header01.svg) and the [Mitsutake mark](https://www.kinpa.jp/media.php). Denyu and Asabiraki show the lettering on the Junmai Ginjo and White Label bottle photographs above. All marks belong to their respective owners.
+
 ## Homepage
 
 - Drag across the sky or select Spring, Summer, Autumn or Winter. The gallery follows the same season. Swipe or use the gallery arrows to browse Haruzake (はるざけ), Natsuzake (なつざけ), Hiyaoroshi (ひやおろし) and Shiboritate (しぼりたて). [Try the winter sake](https://kyne990323.github.io/hayashisake/?season=winter#gallery).
 - Tap the water in About to create ripples. Open Gatherings for a three-step introduction.
 - Use the header menu to turn off parallax, drifting scenery and overlapping sections. The device’s reduced motion setting takes priority.
 
-The seasonal gallery uses vertical hiragana labels. The landscape, seasonal bottles and tasting slip use inline SVG and CSS. The site stores the motion preference locally.
+The season controls show 春, 夏, 秋 and 冬 with English names. The seasonal bottles retain the sake styles in vertical hiragana. The landscape, seasonal bottles and tasting slip use inline SVG and CSS. The site stores the motion preference locally.
 
 Style descriptions draw on the Japan Sake and Shochu Makers Association’s [label guide](https://japansake.or.jp/sake/en/basic/how-to-read-sake-bottle-labels/), [glossary](https://japansake.or.jp/sake/en/basic/glossary/) and [seasonal sake guide](https://japansake.or.jp/sake/en/topic/quick-guides/hiyaoroshi-enjoy-the-aroma-and-taste-of-autumn/).
 

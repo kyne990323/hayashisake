@@ -1,7 +1,7 @@
 ---
 import Hills from './Hills.astro';
 import { seasons } from '../seasons';
-const ticks = Array.from({length: 120}, (_, i) => i);
+const ticks = Array.from({length: 60}, (_, i) => i * 2);
 const clouds = [
   [-24, 328, 1.05], [134, 276, .53], [571, 203, 1.12], [685, 270, .6]
 ];
@@ -25,9 +25,8 @@ const clouds = [
       </defs>
       <g class="dial">
         <circle cx="440" cy="305" r="242" opacity=".38" stroke-width=".75"/>
-        <circle cx="440" cy="305" r="207" opacity=".65" stroke-width=".8" stroke-dasharray="1 5"/>
         <circle cx="440" cy="305" r="166" opacity=".55" stroke-width=".8"/>
-        {ticks.map(i => <path d={'M440 63v' + (i%10===0?18:i%5===0?10:4)} opacity={i%5===0?'.92':'.55'} transform={'rotate(' + 3*i + ' 440 305)'} />)}
+        {ticks.map(i => <path d={'M440 63v' + (i%10===0?14:4)} opacity={i%5===0?'.92':'.55'} transform={'rotate(' + 3*i + ' 440 305)'} />)}
         <use href="#gleam" transform="translate(440 63) scale(1.4)"/>
         <use href="#gleam" transform="translate(269 134)"/>
         <use href="#gleam" transform="translate(611 134)"/>
@@ -50,13 +49,13 @@ const clouds = [
   </div>
   <Hills />
   <div class="weather">
-    {Array.from({length:32}, (_, i) => (
+    {Array.from({length:18}, (_, i) => (
       <i style={`--x:${(i*37+32)%99}%;--y:${(i*53+7)%82}%;--delay:-${(i*7.9)%17}s;--time:${14+i%8}s;--size:${i%4+2}px;--tilt:${(i*83)%360}deg`}></i>
     ))}
   </div>
 </div>
 <div class="seasons" role="group" aria-label="Change the season">
   {seasons.map(s=><button type="button" data-season-choice={s.id} aria-pressed={String(s.id==='autumn')}>
-    <span lang="ja">{s.kanji}<small aria-hidden="true">{s.reading}</small></span>{s.name}
+    <span lang="ja">{s.kanji}</span>{s.name}
   </button>)}
 </div>

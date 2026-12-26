@@ -11,7 +11,7 @@
   --sans: "Helvetica Neue", Arial, sans-serif;
   --mincho: "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif;
   --edge: clamp(24px, 6vw, 110px);
-  --bar: clamp(76px, 7vw, 106px);
+  --bar: clamp(76px, 6.2vw, 94px);
   --screen: calc(100svh - var(--bar) - 1px);
   --rule: color-mix(in srgb, var(--ink) 19%, transparent);
 }
@@ -156,8 +156,6 @@ h1 em { display: block; font-weight: 400; }
 }
 .intro .link, .copy .link { margin-top: clamp(18px, 2.1vw, 34px); }
 .link:hover { color: var(--accent); }
-.sake-links { display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 3vw, 44px); }
-.sake-links .link { gap: 12px; }
 .arrow { position: relative; height: 15px; width: 1px; margin-inline: 4px; background: currentColor; color: var(--accent); }
 .arrow::after {
   content: "";

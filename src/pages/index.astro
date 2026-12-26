@@ -13,11 +13,9 @@ const featured = readCatalog().notes[0];
       <div class="frame intro">
         <div class="eyebrow" lang="ja">日本酒のクラブ</div>
         <h1 id="title">Hayashi <em>Sake Club</em></h1>
-        <p class="welcome" lang="ja">おいしいお酒を、ごいっしょに。</p>
-        <p>We explore Japanese sake over a shared meal,<br class="wide" /> one bottle at a time.</p>
+        <p>Japanese sake, shared over a meal.</p>
         <div class="intro-actions">
-          <a class="link" href="#about">Discover the club <span class="arrow" aria-hidden="true"></span></a>
-          <a class="quiet" href={sakePath} data-club-link>Explore the collection <span aria-hidden="true">→</span></a>
+          <a class="link" href={sakePath} data-club-link>Explore the sake <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <Horizon />
@@ -45,11 +43,10 @@ const featured = readCatalog().notes[0];
           </span>
         </button>
         <div class="copy">
-          <h2 class="label" id="club-heading"><span>01</span> The club <small lang="ja">{sections.about.ja}</small></h2>
-          <h3>What changes after <em>the first bite?</em></h3>
-          <p>We start with a sip of sake on its own. Then we try it with a bite of food and pass the dish around. Someone picks up a hint of pear. Someone else tastes rice. That’s when the conversation begins.</p>
-          <p>Whether you’re learning to read your first label or have a favorite brewery, there’s a place for you at the table.</p>
-          <a class="link" href="#sake">Explore the sake <span class="arrow" aria-hidden="true"></span></a>
+          <h2 class="label" id="club-heading">The club <small lang="ja">{sections.about.ja}</small></h2>
+          <h3>At the <em>table</em></h3>
+          <p>We taste each sake on its own, then with a bite of food. Someone notices pear. Someone else tastes rice. That’s where the conversation starts.</p>
+          <p>First time trying sake? You’re welcome here.</p>
         </div>
       </div>
     </div>
@@ -59,17 +56,11 @@ const featured = readCatalog().notes[0];
     <div class="panel">
       <div class="chapter frame">
         <article class="copy">
-          <h2 class="label" id="sake-heading"><span>02</span> Sake notes <small lang="ja">{sections.sake.ja}</small></h2>
+          <h2 class="label" id="sake-heading">Sake notes <small lang="ja">{sections.sake.ja}</small></h2>
           <h3>{featured.title} <em>{featured.subtitle}</em></h3>
           <p class="byline"><span lang="ja">{featured.japanese}</span> <span>{featured.brewery}, {featured.region}</span></p>
-          <details>
-            <summary>Tasting note &amp; pairing</summary>
-            <p>{featured.summary} {featured.pairing}</p>
-          </details>
-          <div class="sake-links">
-            <a class="link" href={sakePath} data-club-link>Sake collection <span aria-hidden="true">→</span></a>
-            <a class="link" href="#gallery">Gallery <span class="arrow" aria-hidden="true"></span></a>
-          </div>
+          <p>{featured.summary}</p>
+          <a class="link" href={sakePath + featured.slug + '/'} data-club-link>Tasting guide <span aria-hidden="true">→</span></a>
         </article>
         <div class="art stationery" aria-hidden="true">
           <div class="note-sheet">
@@ -111,15 +102,15 @@ const featured = readCatalog().notes[0];
           <div></div><div></div>
         </div>
         <div class="copy">
-          <h2 class="label" id="gatherings-heading"><span>04</span> Gatherings <small lang="ja">{sections.gatherings.ja}</small></h2>
-          <h3>The next <em>tasting</em></h3>
-          <p>We’ll share the date, the pairings and how to join us once the next gathering is confirmed.</p>
+          <h2 class="label" id="gatherings-heading">Gatherings <small lang="ja">{sections.gatherings.ja}</small></h2>
+          <h3>Next <em>tasting</em></h3>
+          <p>We’ll post the next date and how to join here.</p>
           <details class="ritual">
-            <summary>How a club tasting works</summary>
+            <summary>What to expect</summary>
             <ol>
-              <li><em>Pour</em> Start with a small taste and share a first impression.</li>
-              <li><em>Pair</em> Take a bite together. See what changes in the glass.</li>
-              <li><em>Compare</em> Trade impressions around the table. Which flavors linger?</li>
+              <li><em>Pour</em> Taste the sake on its own.</li>
+              <li><em>Pair</em> Try it with a bite of food.</li>
+              <li><em>Compare</em> Share what changed.</li>
             </ol>
           </details>
           <a class="link" href="#contact">Contact <span class="arrow" aria-hidden="true"></span></a>
@@ -131,10 +122,10 @@ const featured = readCatalog().notes[0];
   <section class="scene" id="contact" aria-labelledby="contact-heading">
     <div class="panel">
       <div class="copy frame">
-        <h2 class="label" id="contact-heading"><span>05</span> Contact <small lang="ja">{sections.contact.ja}</small></h2>
-        <h3>A note to <em>the host</em></h3>
+        <h2 class="label" id="contact-heading">Contact <small lang="ja">{sections.contact.ja}</small></h2>
+        <h3>Get in <em>touch</em></h3>
         <p class="welcome" lang="ja">お酒のこと、集いのこと。<wbr />どうぞお気軽に。</p>
-        <p>Curious about a bottle or interested in joining a tasting? Our club email will be listed here soon.</p>
+        <p>Questions about a bottle or a gathering? We’ll share the club email here soon.</p>
       </div>
       <footer class="frame">
         <span>Hayashi Sake Club</span>

@@ -115,10 +115,10 @@ const sprays = [
   </svg>
 </div>
 <div class="copy">
-  <h2 class="label" id="gallery-heading"><span>03</span> Gallery <small lang="ja">{sections.gallery.ja}</small></h2>
+  <h2 class="label" id="gallery-heading">Gallery <small lang="ja">{sections.gallery.ja}</small></h2>
   <div class="styles-list" aria-live="polite" aria-atomic="true">
-    {seasons.map((s,i) => <div data-selection={s.id}>
-      <div class="season-index"><span lang="ja">{s.kanji}</span> {s.name} &nbsp; / &nbsp; 0{i+1} of 0{seasons.length}</div>
+    {seasons.map(s => <div data-selection={s.id}>
+      <div class="season-index"><span lang="ja">{s.kanji}</span> {s.name}</div>
       <h3>{s.style}</h3>
       <div class="style-name" lang="ja">{s.japanese}</div>
       <p>{s.note}</p>
@@ -127,7 +127,6 @@ const sprays = [
   <div class="paging">
     <button class="circle" type="button" aria-label="Previous sake style" data-direction="-1">←</button>
     <button class="circle" type="button" aria-label="Next sake style" data-direction="1">→</button>
-    <button class="quiet" type="button" id="share-style">Copy style link</button>
+    <button class="quiet" type="button" id="share-style">Copy link</button>
   </div>
-  <a class="link" href="#gatherings">Upcoming gatherings <span class="arrow" aria-hidden="true"></span></a>
 </div>

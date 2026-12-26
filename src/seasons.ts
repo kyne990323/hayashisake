@@ -1,23 +1,23 @@
 // Shared by the seasonal gallery, bottle lettering and landscape controls.
 export const seasons = [
   {
-    id: 'spring', name: 'Spring', kanji: '春', reading: 'はる',
+    id: 'spring', name: 'Spring', kanji: '春',
     style: 'Haruzake', japanese: 'はるざけ',
-    note: 'Haruzake is the name for spring releases. For a gathering under the blossoms, we look for a delicate fragrance and a soft first sip.',
+    note: 'For spring, we look for a delicate fragrance and a soft first sip.',
   },
   {
-    id: 'summer', name: 'Summer', kanji: '夏', reading: 'なつ',
+    id: 'summer', name: 'Summer', kanji: '夏',
     style: 'Natsuzake', japanese: 'なつざけ',
-    note: 'Natsuzake is a summer release, often light and refreshing. Try it chilled and notice how its aroma opens up as the glass warms in your hand.',
+    note: 'A light summer release. Try it chilled, then notice how the aroma changes as the glass warms.',
   },
   {
-    id: 'autumn', name: 'Autumn', kanji: '秋', reading: 'あき',
+    id: 'autumn', name: 'Autumn', kanji: '秋',
     style: 'Hiyaoroshi', japanese: 'ひやおろし',
-    note: 'Brewers traditionally pasteurize this sake once in spring and let it rest through summer. By its autumn release, the flavors have had time to soften and come together.',
+    note: 'Pasteurized in spring and rested through summer, hiyaoroshi has a softer, rounder taste by autumn.',
   },
   {
-    id: 'winter', name: 'Winter', kanji: '冬', reading: 'ふゆ',
+    id: 'winter', name: 'Winter', kanji: '冬',
     style: 'Shiboritate', japanese: 'しぼりたて',
-    note: 'Shiboritate reaches the table soon after pressing. A winter favorite, it offers a glimpse of the new brewing season while the sake is still young and bright.',
+    note: 'Fresh from the press, this bright winter sake marks the start of a new brewing season.',
   },
 ] as const;

@@ -21,6 +21,7 @@ function fixture(t) {
 test('every listed sake has a valid photo, brand and region', () => {
   const { bottles, regions, brands } = readCatalog();
   assert.ok(bottles.length);
+  assert.ok(brands.every(b => b.photo));
   assert.deepEqual(new Set(bottles.map(b => b.brand)), new Set(brands.map(b => b.id)));
   assert.deepEqual(new Set(bottles.map(b => b.area.id)), new Set(regions.map(r => r.id)));
 });

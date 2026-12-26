@@ -6,13 +6,13 @@ const themes = { Washi: '和紙', Cedar: '杉', Indigo: '藍' };
 ---
 <dialog id="options" aria-labelledby="options-title" class="folio">
   <div class="dialog-bar">
-    <h2 class="signature" id="options-title">Club menu <small lang="ja">メニュー</small></h2>
+    <h2 class="signature" id="options-title">Menu <small lang="ja">メニュー</small></h2>
     <button class="circle close" aria-label="Close menu" data-close>×</button>
   </div>
   <div class="options-body">
     <div class="destinations">
-      {Object.entries(destinations).map(([id, { en, ja }], i) => (
-        <a href={destination(id, onSake)} data-club-link><span aria-hidden="true">0{i}</span>{en}<small lang="ja">{ja}</small></a>
+      {Object.entries(destinations).map(([id, { en, ja }]) => (
+        <a href={destination(id, onSake)} data-club-link>{en}<small lang="ja">{ja}</small></a>
       ))}
     </div>
     <div>
@@ -26,8 +26,8 @@ const themes = { Washi: '和紙', Cedar: '杉', Indigo: '藍' };
         <span class="signature">Motion <small lang="ja">動き</small></span><span class="switch"></span>
       </button>
       <p id="motion-hint">
-        <span data-motion-on>Animate the landscape and transitions.<span lang="ja">風景や場面の切り替えに動きをつけます。</span></span>
-        <span data-motion-reduced hidden>Your device’s reduced motion setting is on.<span lang="ja">端末の設定で動きが抑えられています。</span></span>
+        <span data-motion-on>Landscape and page transitions</span>
+        <span data-motion-reduced hidden>Reduced motion is on.</span>
       </p>
     </div>
   </div>

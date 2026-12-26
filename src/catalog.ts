@@ -5,7 +5,7 @@ import { join } from 'node:path';
 type Region = { id: string; en: string; ja: string };
 type Brand = {
   id: string; name: string; ja: string; brewery: string;
-  region: string; prefecture: string; place: string;
+  region: string; prefecture: string; place: string; photo: string;
 };
 type Bottle = {
   id: string; brand: string; name: string; ja: string; edition: string;
@@ -31,7 +31,8 @@ export function readCatalog(file = 'data/sake.sqlite') {
     `).all() as Region[];
     const brands = db.prepare(`
       SELECT b.id, b.name, b.name_ja AS ja, b.brewery, b.prefecture,
-             b.prefecture_ja AS place, b.region_id AS region
+             b.prefecture_ja AS place, b.region_id AS region,
+             coalesce(b.label_photo, s.photo) AS photo
       FROM brands b JOIN sakes s ON s.brand_id = b.id
       WHERE s.catalog_position IS NOT NULL
       GROUP BY b.id ORDER BY min(s.catalog_position)
@@ -41,11 +42,13 @@ export function readCatalog(file = 'data/sake.sqlite') {
              tasting_note AS taste, description AS detail, pairing, pairing_ja AS dish, photo
       FROM sakes WHERE catalog_position IS NOT NULL ORDER BY catalog_position
     `).all() as Bottle[];
-    const bottles = rows.map(b => {
+    for (const b of [...brands, ...rows]) {
       if (!/^[a-z0-9_-]+\.(webp|png|jpe?g|avif)$/i.test(b.photo) ||
           !existsSync(join(process.cwd(), 'public/sake', b.photo))) {
         throw new Error(`Missing or invalid photo for ${b.id} in public/sake: ${b.photo}`);
       }
+    }
+    const bottles = rows.map(b => {
       const maker = brands.find(brand => brand.id === b.brand)!;
       const area = regions.find(region => region.id === maker.region)!;
       return { ...b, maker, area, title: [maker.name, b.edition].filter(Boolean).join(' ') };

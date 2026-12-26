@@ -10,17 +10,91 @@ const search = get<HTMLInputElement>('#find-sake');
 const dialog = get<HTMLDialogElement>('#bottle-details');
 const body = get('#bottle-body');
 const steps = all<HTMLButtonElement>('[data-step]');
-const region = get<HTMLSelectElement>('[data-select="region"]');
-const brand = get<HTMLSelectElement>('[data-select="brand"]');
-const facets = all('[data-facet]');
+const facets = all<HTMLButtonElement>('[data-facet]');
 const layouts = all('[data-layout]');
+const reset = get<HTMLButtonElement>('#reset-filters');
+let region = '';
+let brand = '';
 let current: HTMLElement | undefined;
 let visible = cards;
+
+// Each track scrolls on its own. The native snap points also work with touch and trackpads.
+const rails = all('.facet').map(group => {
+  const rail = group.querySelector<HTMLElement>('.choices')!;
+  const items = Array.from(rail.querySelectorAll('button'));
+  const [previous, next] = group.querySelectorAll<HTMLButtonElement>('[data-shift]');
+  if (items.length <= 3) group.querySelector<HTMLElement>('.rail-controls')!.hidden = true;
+  function edges() {
+    previous.disabled = rail.scrollLeft <= 1;
+    next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
+  }
+  function move(index: number, instant = false) {
+    if (!items.length) return;
+    const target = items[Math.max(0, Math.min(index, items.length - 1))];
+    rail.scrollTo({
+      left: target.offsetLeft - items[0].offsetLeft,
+      behavior: !instant && document.documentElement.classList.contains('scrolling') ? 'smooth' : 'instant',
+    });
+  }
+  for (const button of [previous, next]) {
+    button.onclick = () => {
+      if (items.length <= 3) return;
+      const stride = items[1].offsetLeft - items[0].offsetLeft;
+      move(Math.round(rail.scrollLeft / stride) + Number(button.dataset.shift));
+    };
+  }
+  function reveal() {
+    const selected = items.findIndex(item => item.getAttribute('aria-pressed') === 'true');
+    move(selected - 1, true);
+    edges();
+  }
+  rail.addEventListener('scroll', edges, { passive: true });
+  new ResizeObserver(edges).observe(rail);
+  rail.addEventListener('keydown', event => {
+    const index = items.indexOf(event.target as HTMLButtonElement);
+    if (index < 0) return;
+    const keys: Record<string, number> = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: items.length - 1 };
+    if (!(event.key in keys)) return;
+    event.preventDefault();
+    const target = Math.max(0, Math.min(keys[event.key], items.length - 1));
+    items[target].focus({ preventScroll: true });
+    move(target - 1);
+  });
+
+  // Allow grabbing a row with a mouse without triggering a filter on release.
+  let startX: number | undefined;
+  let origin = 0;
+  let dragged = false;
+  rail.addEventListener('pointerdown', event => {
+    dragged = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    startX = event.clientX;
+    origin = rail.scrollLeft;
+  });
+  rail.addEventListener('pointermove', event => {
+    if (startX === undefined || event.pointerType !== 'mouse' || event.buttons !== 1) return;
+    const distance = startX - event.clientX;
+    if (!dragged && Math.abs(distance) > 6) {
+      dragged = true;
+      rail.setPointerCapture(event.pointerId);
+      rail.classList.add('dragging');
+    }
+    if (dragged) rail.scrollLeft = origin + distance;
+  });
+  const release = () => { startX = undefined; rail.classList.remove('dragging'); };
+  rail.addEventListener('lostpointercapture', release);
+  rail.addEventListener('pointerup', release);
+  rail.addEventListener('pointerleave', release);
+  rail.addEventListener('click', event => {
+    if (dragged && event.detail) event.stopPropagation();
+  }, true);
+  return { reveal };
+});
 
 function syncAddress() {
   const url = new URL(location.href);
   const state = {
-    region: region.value, brand: brand.value,
+    region, brand,
     view: shelf.dataset.view === 'list' ? 'list' : '',
     bottle: current?.dataset.bottle,
   };
@@ -32,20 +106,15 @@ function syncAddress() {
 }
 
 function render() {
-  const area = region.value;
   const words = fold(search.value).split(' ');
-  for (const item of Array.from(brand.options)) {
-    item.disabled = !!(area && item.value && item.dataset.area !== area);
-  }
-  if (brand.selectedOptions[0]?.disabled) brand.value = '';
+  reset.hidden = !(region || brand || search.value);
   for (const button of facets) {
-    const isBrand = button.dataset.facet === 'brand';
-    button.hidden = !!(isBrand && area && button.dataset.value && button.dataset.area !== area);
-    button.setAttribute('aria-pressed', String(button.dataset.value === (isBrand ? brand.value : area)));
+    const selected = button.dataset.facet === 'brand' ? brand : region;
+    button.setAttribute('aria-pressed', String(button.dataset.value === selected));
   }
   for (const btn of layouts) btn.setAttribute('aria-pressed', String(btn.dataset.layout === shelf.dataset.view));
   visible = cards.filter((card, i) => {
-    card.hidden = !!((area && card.dataset.area !== area) || (brand.value && card.dataset.brand !== brand.value)
+    card.hidden = !!((region && card.dataset.area !== region) || (brand && card.dataset.brand !== brand)
       || !words.every(word => keywords[i].includes(word)));
     return !card.hidden;
   });
@@ -54,25 +123,27 @@ function render() {
   syncAddress();
 }
 
-function choose(key: string, value: string) {
-  if (key === 'region') {
-    region.value = value;
-    brand.value = '';
-  } else brand.value = value;
+facets.forEach(button => button.onclick = () => {
+  const value = button.dataset.value!;
+  if (button.dataset.facet === 'region') {
+    region = region === value ? '' : value;
+    brand = '';
+  } else {
+    brand = brand === value ? '' : value;
+    if (region !== button.dataset.area) region = '';
+  }
   render();
-}
-facets.forEach(btn => btn.onclick = () => choose(btn.dataset.facet!, btn.dataset.value!));
-region.onchange = () => choose('region', region.value);
-brand.onchange = () => choose('brand', brand.value);
+});
 search.oninput = render;
 layouts.forEach(btn => btn.onclick = () => {
   shelf.dataset.view = btn.dataset.layout;
   render();
 });
-get('#clear-sake').onclick = () => {
-  search.value = '';
-  choose('region', '');
-  search.focus({ preventScroll: true });
+reset.onclick = get('#clear-sake').onclick = event => {
+  search.value = region = brand = '';
+  render();
+  rails.forEach(rail => rail.reveal());
+  if (event.detail === 0) search.focus({ preventScroll: true });
 };
 
 // Use the same filtered order in the quick view and on the shelf.
@@ -106,13 +177,12 @@ dialog.addEventListener('close', () => {
 
 function restore() {
   const params = new URLSearchParams(location.search);
-  region.value = params.get('region') || '';
-  brand.value = params.get('brand') || '';
-  if (!region.value) region.value = '';
-  if (!brand.value) brand.value = '';
+  region = cards.find(c => c.dataset.area === params.get('region'))?.dataset.area ?? '';
+  brand = cards.find(c => c.dataset.brand === params.get('brand') && (!region || c.dataset.area === region))?.dataset.brand ?? '';
   shelf.dataset.view = params.get('view') === 'list' ? 'list' : 'grid';
   current = undefined;
   render();
+  rails.forEach(rail => rail.reveal());
   const requested = visible.find(c => c.dataset.bottle === params.get('bottle'));
   if (requested) show(requested);
   else if (dialog.open) dialog.close();
