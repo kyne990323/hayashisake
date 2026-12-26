@@ -79,16 +79,37 @@
   border-color: #92734536;
   isolation: isolate;
 }
-.brand-name { font: clamp(18px,1.65vw,26px)/1.1 var(--serif); text-wrap: balance; }
+.brand-name {
+  min-width: 0;
+  font: clamp(18px,1.65vw,26px)/1.1 var(--serif);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
 .brand-art {
-  height: 100%;
-  aspect-ratio: 533 / 800;
+  position: relative;
+  height: 76%;
+  aspect-ratio: 1;
   flex: none;
   overflow: hidden;
   pointer-events: none;
+  mix-blend-mode: multiply;
 }
 .brand-art img { width: 100%; height: 100%; object-fit: contain; }
-.brand-name { min-width: 0; overflow-wrap: anywhere; }
+/* Frame the original lettering inside the archived label and padded logo artwork. */
+.brand-art[data-mark="hyakurakumon"] { aspect-ratio: .4; }
+.brand-art[data-mark="hyakurakumon"] img {
+  position: absolute;
+  height: 194%;
+  width: auto;
+  left: 50%;
+  top: -76%;
+  translate: -50% 0;
+}
+.brand-art[data-mark="azumatsuru"] img { transform: scale(1.65); }
+.brand-art[data-mark="kikuhime"] { aspect-ratio: 1.28; }
+.brand-art[data-mark="kikuhime"] img { filter: invert(1) grayscale(1) contrast(1.9); }
+.brand-art:is([data-mark="suminoe"], [data-mark="hyakurakumon"]) img { filter: contrast(1.14); }
+.brand-art[data-mark="chiebijin"] { aspect-ratio: 1.34; }
 #brand-choices button[aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 5px var(--paper); }
 .choices button[aria-pressed=true]::after {
   content: '';
@@ -133,7 +154,6 @@
 #reset-filters { font-size: 14px; min-height: 40px; white-space: nowrap; }
 #reset-filters:hover { text-decoration: underline; }
 
-/* Keep the complete source photograph visible, including attribution and packaging. */
 .sake-shelf {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -142,36 +162,93 @@
 }
 .bottle-card { min-width: 0; position: relative; }
 .bottle-card:focus-within { outline: 1px solid var(--accent); outline-offset: 6px; }
+.photo-defs { position: absolute; pointer-events: none; }
 .bottle-photo {
   position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 533 / 800;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   isolation: isolate;
-  background: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  background: var(--paper);
+  color: var(--accent);
+  container-type: size;
 }
-.bottle-photo img {
+.bottle-photo.framed {
+  background:
+    radial-gradient(ellipse 57% 63% at 50% 44%, color-mix(in srgb,var(--etch) 16%,transparent), transparent),
+    linear-gradient(168deg, color-mix(in srgb, var(--ink) 7%, var(--paper)), var(--paper) 86%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+[data-theme=cedar] .bottle-photo.framed {
+  background:
+    radial-gradient(ellipse 61% 59% at 50% 42%, #b7985d33, transparent),
+    linear-gradient(157deg,#1e4339, #14352d 60%, #0b241e);
+}
+.bottle-photo.framed::before {
+  content: '';
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  top: 37%;
+  left: 50%;
+  width: min(55cqw, 43cqh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+  background: linear-gradient(160deg, color-mix(in srgb,var(--disk) 20%,transparent),transparent 87%);
 }
-.bottle-photo .expand {
-  background: #fffbefec;
-  color: #17352d;
+.ridgelines {
+  position: absolute;
+  bottom: 2%;
+  left: 0;
+  width: 100%;
+  height: min(50cqw, 44cqh);
+  opacity: .34;
+  color: var(--etch);
+  mask-image: linear-gradient(black 5%, transparent 94%);
+}
+.photo-origin {
+  position: absolute;
+  left: 7%;
+  top: 7%;
+  writing-mode: vertical-rl;
+  font: clamp(11px,5.2cqw,19px)/1.1 var(--mincho);
+  letter-spacing: .25em;
+}
+.bottle-stage {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  height: min(100%, 164cqw);
+  translate: 0 -50%;
+}
+.framed .bottle-stage::before {
+  content: '';
+  position: absolute;
+  width: 57%;
+  height: 7%;
+  bottom: 6%;
+  left: 21.5%;
+  background: radial-gradient(ellipse, #0007, transparent 70%);
+}
+.bottle-stage img { width: 100%; height: 100%; object-fit: contain; }
+.framed .bottle-stage img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: var(--height);
+  width: auto;
+  max-width: none;
+  translate: var(--offset);
 }
 .expand {
   position: absolute;
-  left: 12px;
-  top: 12px;
-  width: 33px;
-  height: 33px;
+  right: 6%;
+  bottom: 5%;
+  width: 31px;
+  height: 31px;
   display: grid;
   place-items: center;
   font: 22px/1 var(--serif);
-  border: 1px solid #5a483757;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
   border-radius: 50%;
 }
 .bottle-info { padding-top: clamp(17px, 1.35vw, 24px); }
@@ -184,7 +261,7 @@
 .bottle-info [lang=ja], .detail-text > [lang=ja] { font: 15px/1.5 var(--mincho); color: var(--accent); letter-spacing: .09em; }
 .flavor, .detail-description { margin-top: 12px; font-size: clamp(15px, 1.06vw, 18px); line-height: 1.65; color: var(--muted); text-wrap: pretty; }
 .bottle-card:is(:hover,:focus-within) h2 { color: var(--accent); }
-.bottle-card:is(:hover,:focus-within) .expand { color: #fff5d7; background: #17352d; }
+.bottle-card:is(:hover,:focus-within) .expand { color: var(--paper); background: var(--accent); }
 .scrolling .expand, .scrolling .bottle-info h2 { transition: color .25s, background-color .25s; }
 #no-results { padding-block: 40px; text-align: center; }
 #no-results p { font: 28px/1.3 var(--serif); }
@@ -208,7 +285,7 @@
 #bottle-details { width: min(950px, 94vw); }
 #bottle-body { display: grid; grid-template-columns: 40% 1fr; }
 .detail-image { aspect-ratio: auto; min-height: 410px; }
-.detail-image img { align-self: center; }
+.original-photo { margin-inline-start: 14px; }
 .detail-text { min-width: 0; overflow-wrap: anywhere; }
 .specs { border-block: 1px solid var(--rule); }
 .specs summary { cursor: pointer; padding-block: 14px; font-size: 15px; }
@@ -289,7 +366,9 @@
   #results { font-size: 16px; margin-right: 6px; }
   #reset-filters { font-size: 13px; }
   .sake-shelf { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 14px; }
-  .expand { left: 6px; top: 6px; width: 24px; height: 24px; font-size: 18px; }
+  .expand { width: 24px; height: 24px; font-size: 18px; }
+  .original-photo { margin-inline-start: 0; display: block; }
+  .brand-name { padding-inline: 4px; }
   .bottle-info { padding-top: 14px; }
   .bottle-info h2 { font-size: clamp(20px,4.6vw,25px); line-height: 1.1; }
   .bottle-info [lang=ja] { font-size: 13px; text-wrap: pretty; }

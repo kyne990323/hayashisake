@@ -1,11 +1,11 @@
 ---
 import Club from '../../layouts/Club.astro';
+import BottlePhoto from '../../components/BottlePhoto.astro';
 import { readCatalog } from '../../catalog';
 import { sakePath, destination } from '../../sections';
 import '../../styles/catalog.css';
 
 const { bottles, brands, regions, notes } = readCatalog();
-const photoUrl = (photo: string) => photo.startsWith('https:') ? photo : sakePath + photo;
 const measurements = (b: typeof bottles[number]) => [
   ['Source style', 'タイプ', b.sourceStyle],
   ['Rice', '原料米', b.rice],
@@ -46,8 +46,8 @@ const groups = [
                 aria-label={key === 'region' ? item.ja + ' · ' + item.name : item.name + ' · ' + item.ja}>
                 {item.photo ? (
                   <>
-                    <span class="brand-art">
-                      <img src={photoUrl(item.photo)} alt="" loading="lazy" draggable="false" />
+                    <span class="brand-art" data-mark={item.id}>
+                      <img src={item.photo} alt={item.ja} loading="lazy" draggable="false" />
                     </span>
                     <span class="brand-name">{item.name}</span>
                   </>
@@ -78,16 +78,24 @@ const groups = [
         </button>
       </div>
     </div>
+    <svg class="photo-defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <g id="cedar-ridges" fill="none" stroke="currentColor" stroke-width=".7">
+          {Array.from({length: 14}, (_, i) => (
+            <path d={`M-5 ${34 + 4*i} Q50 ${16 + 4*i} 128 ${69 + 2*i} T345 ${98 + 3*i}`} />
+          ))}
+          {Array.from({length: 11}, (_, i) => (
+            <path d={`M-8 ${117 + 3*i} C122 ${132 + 4*i} 204 ${7 + 4*i} 330 ${14 + 4*i}`} />
+          ))}
+        </g>
+      </defs>
+    </svg>
     <div class="sake-shelf" data-view="grid">
       {bottles.map((b, i) => (
         <article class="bottle-card" data-bottle={b.id} data-area={b.area.id} data-brand={b.brand}
           data-keywords={[b.area.en, b.area.ja, b.maker.brewery, b.maker.breweryJa, b.maker.place,
             b.type, b.rice, b.code, b.sourceLabel, b.pairing, b.dish, b.detail].join(' ')}>
-          <div class="bottle-photo">
-            <img src={photoUrl(b.photo)} alt={b.title + ' ' + b.name} width="533" height="800"
-              loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
-            <span class="expand" aria-hidden="true">+</span>
-          </div>
+          <BottlePhoto bottle={b} eager={i < 4} />
           <div class="bottle-info">
             <div class="from">{b.maker.prefecture} <i></i> {b.type} <i></i> {b.volume} ml</div>
             <h2><button aria-haspopup="dialog" aria-controls="bottle-details">
@@ -97,9 +105,7 @@ const groups = [
           </div>
           <p class="flavor">{b.taste}</p>
           <template>
-            <div class="detail-image bottle-photo" data-brand={b.brand}>
-              <img src={photoUrl(b.photo)} alt={b.title + ' ' + b.name + ' · Kagataya'} width="533" height="800"/>
-            </div>
+            <BottlePhoto bottle={b} detail />
             <div class="detail-text">
               <div class="from">{b.area.en} <i></i> {b.maker.prefecture} <i></i> {b.volume} ml</div>
               <h2 id="bottle-title">{b.title} <em>{b.name}</em></h2>
@@ -121,6 +127,9 @@ const groups = [
               </details>
               <a class="source-credit" href={b.source} target="_blank" rel="noopener noreferrer">
                 Photo &amp; tasting reference · {b.sourceName} <span aria-hidden="true">↗</span>
+              </a>
+              <a class="source-credit original-photo" href={b.sourceImage} target="_blank" rel="noopener noreferrer">
+                Original photo <span aria-hidden="true">↗</span>
               </a>
             </div>
           </template>

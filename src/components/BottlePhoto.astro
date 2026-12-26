@@ -1,0 +1,45 @@
+---
+import outlines from '../bottle-outlines.json';
+import type { readCatalog } from '../catalog';
+import { sakePath } from '../sections';
+
+interface Props {
+  bottle: ReturnType<typeof readCatalog>['bottles'][number];
+  detail?: boolean;
+  eager?: boolean;
+}
+
+const { bottle, detail = false, eager = false } = Astro.props;
+const { id, photo, title, name, maker } = bottle;
+const src = photo.startsWith('https:') ? photo : sakePath + photo;
+const shape = outlines[id as keyof typeof outlines];
+// Only use a traced outline on the original 533 × 800 photograph that it matches.
+const framed = shape && src.endsWith('/' + shape.image);
+const clip = 'outline-' + id + (detail ? '-detail' : '');
+const style = framed ? {
+  '--height': (80 * 800 / (shape.bottom - shape.top)).toFixed(4) + '%',
+  '--offset': (-100 * shape.center / 533).toFixed(4) + '% ' +
+    (-50 * (shape.top + shape.bottom) / 800).toFixed(4) + '%',
+  'clip-path': 'url(#' + clip + ')',
+} : undefined;
+---
+<div class:list={['bottle-photo', {'detail-image': detail, 'framed': framed}]} data-brand={bottle.brand}>
+  {framed && <>
+    <svg width="0" height="0" class="photo-defs" aria-hidden="true">
+      <defs>
+        <clipPath id={clip} clipPathUnits="objectBoundingBox">
+          <path transform="scale(0.00187617261 0.00125)" d={shape.path} />
+        </clipPath>
+      </defs>
+    </svg>
+    <svg class="ridgelines" viewBox="0 0 320 150" preserveAspectRatio="none" aria-hidden="true">
+      <use href="#cedar-ridges" />
+    </svg>
+    <span lang="ja" class="photo-origin">{maker.place}</span>
+  </>}
+  <div class="bottle-stage">
+    <img {src} alt={title + ' ' + name + ' · Kagataya'} width="533" height="800"
+      loading={detail || eager ? 'eager' : 'lazy'} decoding="async" style={style} />
+  </div>
+  {!detail && <span class="expand" aria-hidden="true">+</span>}
+</div>

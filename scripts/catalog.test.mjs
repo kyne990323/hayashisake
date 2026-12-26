@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -24,6 +24,35 @@ test('every listed sake has a valid photo, brand and region', () => {
   assert.ok(brands.every(b => b.photo));
   assert.deepEqual(new Set(bottles.map(b => b.brand)), new Set(brands.map(b => b.id)));
   assert.deepEqual(new Set(bottles.map(b => b.area.id)), new Set(regions.map(r => r.id)));
+});
+
+test('each selectable brand has a distinct sourced logo, separate from product art', t => {
+  const { file } = fixture(t);
+  const { brands, bottles } = readCatalog(file);
+  const marks = new Set(brands.map(b => b.photo));
+  assert.equal(marks.size, brands.length);
+  assert.ok(brands.every(b => b.logoSource.startsWith('https://')));
+  assert.ok(bottles.every(b => !marks.has(b.photo)));
+  const db = new DatabaseSync(file);
+  try {
+    db.prepare('UPDATE brands SET label_photo=? WHERE id=?').run(bottles[0].photo, brands[0].id);
+    assert.throws(() => readCatalog(file), /brand mark/);
+  } finally {
+    db.close();
+  }
+});
+
+test('reviewed bottle outlines stay paired with their Kagataya originals', () => {
+  const { bottles } = readCatalog();
+  const outlines = JSON.parse(readFileSync('src/bottle-outlines.json', 'utf8'));
+  for (const bottle of bottles) {
+    const shape = outlines[bottle.id];
+    assert.ok(shape, 'Trace the listed bottle ' + bottle.id);
+    assert.equal(new URL(bottle.sourceImage).pathname.split('/').pop(), shape.image);
+    assert.match(shape.path, /^M[\d .MLQC]+Z$/);
+    assert.ok(shape.top > 0 && shape.top < shape.bottom && shape.bottom <= 800);
+    assert.ok(shape.center > 0 && shape.center < 533);
+  }
 });
 
 test('the editor changes just the requested sake and preserves Japanese text', t => {

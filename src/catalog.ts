@@ -5,7 +5,7 @@ import { join } from 'node:path';
 type Region = { id: string; en: string; ja: string };
 type Brand = {
   id: string; name: string; ja: string; brewery: string;
-  region: string; prefecture: string; place: string; photo: string; breweryJa: string;
+  region: string; prefecture: string; place: string; photo: string; breweryJa: string; logoSource: string;
 };
 type Bottle = {
   id: string; brand: string; name: string; ja: string; edition: string;
@@ -53,7 +53,7 @@ export function readCatalog(file = 'data/sake.sqlite') {
     const brands = db.prepare(`
       SELECT b.id, b.name, b.name_ja AS ja, b.brewery, b.brewery_ja AS breweryJa, b.prefecture,
              b.prefecture_ja AS place, b.region_id AS region,
-             coalesce(b.label_photo, s.photo) AS photo
+             b.label_photo AS photo, b.label_source AS logoSource
       FROM brands b JOIN sakes s ON s.brand_id = b.id
       WHERE s.catalog_position IS NOT NULL
       GROUP BY b.id ORDER BY min(s.catalog_position)
@@ -69,7 +69,13 @@ export function readCatalog(file = 'data/sake.sqlite') {
       LEFT JOIN specifications v ON v.sake_id=s.id
       WHERE s.catalog_position IS NOT NULL ORDER BY s.catalog_position
     `).all() as Bottle[];
-    for (const b of [...brands, ...rows]) {
+    for (const brand of brands) {
+      if (!brand.photo?.startsWith('https://') || !brand.logoSource?.startsWith('https://') ||
+          rows.some(b => b.photo === brand.photo)) {
+        throw new Error('Missing or invalid brand mark for ' + brand.id);
+      }
+    }
+    for (const b of rows) {
       if (/^https:\/\/makeshop-multi-images\.akamaized\.net\/kagataya\/itemimages\/\d{12}(?:_[a-zA-Z0-9]+)?\.(?:jpg|png)$/.test(b.photo)) continue;
       if (!/^[a-z0-9_-]+\.(webp|png|jpe?g|avif)$/i.test(b.photo) ||
           !existsSync(join(process.cwd(), 'public/sake', b.photo))) {

@@ -27,13 +27,17 @@ npm run build
 
 The command can edit `name`, `name_ja`, `style`, `tasting_note`, `description`, `pairing` and `pairing_ja`. For adding bottles or changing relationships, open `data/sake.sqlite` with a SQLite editor and enable foreign keys.
 
-- Each `sakes` row is one label, edition and format. Keep the ID stable for shared links. Set `catalog_position` to a positive number to list the bottle. Use `NULL` to hide it. The brand and region determine the filter labels. The brand filter uses the first displayed photograph unless a specific label is supplied.
+- Each `sakes` row is one label, edition and format. Keep the ID stable for shared links. Set `catalog_position` to a positive number to list the bottle. Use `NULL` to hide it. The brand and region determine the filter labels. Each brand needs its own logo URL in `brands.label_photo` and a reference page in `brands.label_source`.
 - `sources` holds the exact Kagataya product number, original Japanese listing title, canonical URL, full photograph URL and verification metadata. `specifications` records technical values in the source language with ranges, blends and disclosure status preserved. Missing measurements are null. The `products` view joins the records for review.
 - A row in `tasting_guides` links a longer guide to a sake via `sake_id`. The first guide by position supplies the homepage note. Include pairings only when supported by the source.
 
 ## Catalog photography and verification
 
-The preview loads Kagataya's original photographs from its image host. Each detail view links to the matching listing. The source photo can show more than one size. The catalog describes the 720 ml entry. Watermarks and image proportions are preserved. Images remain dependent on the source host. English notes summarize the specific listing and do not imply firsthand club tastings or stock.
+The catalog loads Kagataya's original photographs from its image host. Each detail view links to both the listing and the full, unmodified source photograph. English notes summarize the listing and do not imply firsthand club tastings or stock.
+
+`src/bottle-outlines.json` holds the hand-traced outlines in the original 533 × 800 image coordinates. Each outline is tied to its photo filename. When the source shows several sizes, the visible outline follows the 720 ml bottle. The browser clips the surroundings and positions the photograph over a theme-colored landscape. The glass, labels and packaging remain photographic. When a photo changes, compare the new file against the source and check the outline again.
+
+Brand marks come from [Sakenomy](https://www.sakenomy.jp/), [Inui Saketen](https://inuisaketen.online/), [Kikuhime](https://www.kikuhime.co.jp/), [Kagamiyama](https://www.kagamiyama.jp/), [Omakase](https://omakase-global.com/) and the [National Research Institute of Brewing's Nara label collection](https://www.nrib.go.jp/sake/collection/osaka/nara.html). Hyakurakumon uses its calligraphy from an archived label. External image availability depends on the host sites.
 
 Run `python scripts/research/verify_kagataya.py` with Python 3.12 and lxml to check current listings and photo bytes against the database. The verifier stores a successful comparison in `.cache/kagataya/verified/`. Use `--offline` to repeat it from that cache. Recheck any changed text or photograph before accepting new values. The verifier never changes the database.
 
