@@ -5,17 +5,30 @@ import { sakePath, destination } from '../../sections';
 import '../../styles/catalog.css';
 
 const { bottles, brands, regions, notes } = readCatalog();
+const photoUrl = (photo: string) => photo.startsWith('https:') ? photo : sakePath + photo;
+const measurements = (b: typeof bottles[number]) => [
+  ['Source style', 'タイプ', b.sourceStyle],
+  ['Rice', '原料米', b.rice],
+  ['Polishing ratio', '精米歩合', b.polish],
+  ['Yeast', '酵母', b.yeast],
+  ['Sake meter', '日本酒度', b.smv],
+  ['Acidity', '酸度', b.acidity],
+  ['Amino acid', 'アミノ酸度', b.amino],
+  ['Treatment', '生・火入れ', b.treatment],
+  ['Storage', '保存方法', b.storage],
+  ['Taste', '味わい', b.chart],
+].filter(row => row[2]);
 const groups = [
   { key: 'region', label: 'Region', ja: '産地', items: regions.map(r => ({ id: r.id, name: r.en, ja: r.ja, region: r.id, photo: null })) },
   { key: 'brand', label: 'Brand', ja: '銘柄', items: brands },
 ];
 ---
 <Club title="Sake Collection | Hayashi Sake Club" onSake
-  description="Browse the club’s sake by region or brand. Explore tasting notes and pairings.">
+  description="Browse Japanese sake by region or brand, with tasting notes and brewing details from Kagataya.">
   <div class="catalog frame">
     <div class="catalog-intro">
       <h1>Sake <em>collection</em></h1>
-      <p class="catalog-deck">A preview of the sake we share at club tastings.</p>
+      <p class="catalog-deck">Explore Japanese sake by region and brand. Photography and tasting references from Kagataya.</p>
     </div>
     <div id="selection" class="filters">
       {groups.map(({key, label, ja, items}) => (
@@ -33,8 +46,8 @@ const groups = [
                 aria-label={key === 'region' ? item.ja + ' · ' + item.name : item.name + ' · ' + item.ja}>
                 {item.photo ? (
                   <>
-                    <span class="brand-art" data-photo={item.photo}>
-                      <img src={sakePath + item.photo} alt="" draggable="false" />
+                    <span class="brand-art">
+                      <img src={photoUrl(item.photo)} alt="" loading="lazy" draggable="false" />
                     </span>
                     <span class="brand-name">{item.name}</span>
                   </>
@@ -68,36 +81,47 @@ const groups = [
     <div class="sake-shelf" data-view="grid">
       {bottles.map((b, i) => (
         <article class="bottle-card" data-bottle={b.id} data-area={b.area.id} data-brand={b.brand}
-          data-keywords={[b.area.en, b.area.ja, b.maker.brewery, b.maker.place, b.type, b.pairing, b.dish].join(' ')}>
+          data-keywords={[b.area.en, b.area.ja, b.maker.brewery, b.maker.breweryJa, b.maker.place,
+            b.type, b.rice, b.code, b.sourceLabel, b.pairing, b.dish, b.detail].join(' ')}>
           <div class="bottle-photo">
-            <img src={sakePath + b.photo} alt="" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
-            <span lang="ja">{b.maker.place}</span>
+            <img src={photoUrl(b.photo)} alt={b.title + ' ' + b.name} width="533" height="800"
+              loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
             <span class="expand" aria-hidden="true">+</span>
           </div>
           <div class="bottle-info">
-            <div class="from">{b.maker.prefecture} <i></i> {b.name === b.type ? b.area.en : b.type}</div>
+            <div class="from">{b.maker.prefecture} <i></i> {b.type} <i></i> {b.volume} ml</div>
             <h2><button aria-haspopup="dialog" aria-controls="bottle-details">
               {b.title} <em>{b.name}</em>
             </button></h2>
-            <div lang="ja">{b.maker.ja}　{b.ja}</div>
+            <div lang="ja">{b.maker.ja}{b.ja.startsWith('【') ? '' : ' '}{b.ja}</div>
           </div>
           <p class="flavor">{b.taste}</p>
           <template>
             <div class="detail-image bottle-photo" data-brand={b.brand}>
-              <img src={sakePath + b.photo} alt={b.title + ' ' + b.name + ' sake bottle'}/>
-              <span lang="ja">{b.maker.place}</span>
+              <img src={photoUrl(b.photo)} alt={b.title + ' ' + b.name + ' · Kagataya'} width="533" height="800"/>
             </div>
             <div class="detail-text">
-              <div class="from">{b.area.en} <i></i> {b.maker.prefecture}</div>
+              <div class="from">{b.area.en} <i></i> {b.maker.prefecture} <i></i> {b.volume} ml</div>
               <h2 id="bottle-title">{b.title} <em>{b.name}</em></h2>
-              <div lang="ja">{b.maker.ja}　{b.ja}</div>
+              <div lang="ja" class="original-label">{b.sourceLabel}</div>
               <p class="detail-taste">{b.taste}</p>
               <p class="detail-description">{b.detail}</p>
               <dl>
-                <div><dt>Brewery <small lang="ja">酒蔵</small></dt><dd>{b.maker.brewery}</dd></div>
+                <div><dt>Brewery <small lang="ja">酒蔵</small></dt><dd>{b.maker.brewery}<small lang="ja">{b.maker.breweryJa}</small></dd></div>
                 <div><dt>Style <small lang="ja">種類</small></dt><dd>{b.type}</dd></div>
-                <div><dt>Pair with <small lang="ja">一皿</small></dt><dd>{b.pairing}<small lang="ja">{b.dish}</small></dd></div>
+                <div><dt>Alcohol <small lang="ja">度数</small></dt><dd class="strength">{b.abv}</dd></div>
+                {b.pairing && <div><dt>Pair with <small lang="ja">一皿</small></dt><dd>{b.pairing}<small lang="ja">{b.dish}</small></dd></div>}
               </dl>
+              <details class="specs">
+                <summary>Brewing details <small lang="ja">詳細</small></summary>
+                <dl>
+                  {measurements(b).map(([en, ja, value]) =>
+                    <div><dt>{en} <small lang="ja">{ja}</small></dt><dd>{value === '非公開' ? 'Undisclosed' : value}</dd></div>)}
+                </dl>
+              </details>
+              <a class="source-credit" href={b.source} target="_blank" rel="noopener noreferrer">
+                Photo &amp; tasting reference · {b.sourceName} <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </template>
         </article>

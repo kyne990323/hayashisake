@@ -8,9 +8,9 @@
 
 ## Interactive preview
 
-Open the [Sake collection](https://kyne990323.github.io/hayashisake/sake/) to browse the preview by region or brand. Search Japanese names, flavors and dishes, compare in list view, or open a bottle for the full note. The quick view follows the filtered order and supports the left and right arrow keys. The URL keeps the selected filters and bottle. Search text stays on the page.
+Open the [Sake collection](https://kyne990323.github.io/hayashisake/sake/) to explore 20 Japanese sake listings from [Kagataya](https://www.kagataya.net/shopbrand/sake/). Search English or Japanese names, breweries, rice or tasting notes, then switch between grid and list views. The quick view follows the filtered order with left and right arrow keys. Its shareable URL keeps the selected filters and bottle.
 
-The three illustrated guides draw on the breweries’ descriptions of [Ohmine 3 Grain](https://store.ohmine.jp/products/137165036), [Hakkaisan Tokubetsu Honjozo](https://www.hakkaisan.com/our-products/hakkaisan-tokubetsu-honjozo/) and [Nanbu Bijin Tokubetsu Junmai](https://www.nanbubijin.co.jp/sake/type/tokubetsu_junmaishu/). The tasting questions and meal suggestions are editorial examples.
+The homepage and three tasting guides use the same database records as the shelf. They feature Houou Biden Kanbashi, Hyakurakumon Bizen Omachi 45 and Wataribune Shiboritate Namagin.
 
 ## Sake database
 
@@ -19,33 +19,25 @@ The three illustrated guides draw on the breweries’ descriptions of [Ohmine 3 
 Use Node.js 24 from the project root. Run `npm run catalog` for the list of IDs. To inspect one sake and change its tasting note, use the following commands with your own text.
 
 ```sh
-npm run catalog -- show yamada-45
-npm run catalog -- set yamada-45 tasting_note "Ripe apple with a dry opening and a gently sweet finish."
+npm run catalog -- show houou-biden-7006
+npm run catalog -- set houou-biden-7006 tasting_note "Muscat and green apple give way to a delicate finish."
 npm test
 npm run build
 ```
 
 The command can edit `name`, `name_ja`, `style`, `tasting_note`, `description`, `pairing` and `pairing_ja`. For adding bottles or changing relationships, open `data/sake.sqlite` with a SQLite editor and enable foreign keys.
 
-- Each row in `sakes` has a permanent ID used in bottle links and guide URLs. Set `brand_id` to an existing brand. The `brands` and `regions` tables provide the filter labels. Put a brand image in `public/sake/` and set `brands.label_photo` to its filename. Without a label the selector uses the brand’s first listed bottle.
-- To list a sake, supply its style, description, tasting note, pairing, English and Japanese names, photo filename and a unique positive `catalog_position`. Put the approved photo in `public/sake/`. Set the position to `NULL` to remove it from the shelf without deleting its record.
-- A row in `tasting_guides` links a longer guide to a sake via `sake_id`. The first guide by position also supplies the homepage note.
+- Each `sakes` row is one label, edition and format. Keep the ID stable for shared links. Set `catalog_position` to a positive number to list the bottle. Use `NULL` to hide it. The brand and region determine the filter labels. The brand filter uses the first displayed photograph unless a specific label is supplied.
+- `sources` holds the exact Kagataya product number, original Japanese listing title, canonical URL, full photograph URL and verification metadata. `specifications` records technical values in the source language with ranges, blends and disclosure status preserved. Missing measurements are null. The `products` view joins the records for review.
+- A row in `tasting_guides` links a longer guide to a sake via `sake_id`. The first guide by position supplies the homepage note. Include pairings only when supported by the source.
 
-Refresh the dev page after editing. Restart the dev server for new guide URLs. Close the database editor, then commit the database and any new photos together. Pushing to `main` rebuilds the public site.
+## Catalog photography and verification
 
-## Catalog photography and references
+The preview loads Kagataya's original photographs from its image host. Each detail view links to the matching listing. The source photo can show more than one size. The catalog describes the 720 ml entry. Watermarks and image proportions are preserved. Images remain dependent on the source host. English notes summarize the specific listing and do not imply firsthand club tastings or stock.
 
-The club preview uses small WebP copies of product photographs from the breweries’ promotional libraries. Credit and rights remain with the respective breweries. Original downloads are excluded from the repository. Check the usage terms at the source before using photos elsewhere. The pairings are serving ideas, and the selection is illustrative.
+Run `python scripts/research/verify_kagataya.py` with Python 3.12 and lxml to check current listings and photo bytes against the database. The verifier stores a successful comparison in `.cache/kagataya/verified/`. Use `--offline` to repeat it from that cache. Recheck any changed text or photograph before accepting new values. The verifier never changes the database.
 
-| Brand and photograph source | Reference pages for the tasting descriptions |
-| --- | --- |
-| [Mansaku no Hana · Hinomaru Jozo](https://hinomaru-sake.com/photo001) | [Yamada Nishiki 45](https://hinomaru-sake.com/item/junmaidaiginjo-mansaku-yamada45), [Umakara](https://hinomaru-sake.com/item/tokubetsujunmai-umakaramansaku), [Junmai Ginjo](https://hinomaru-sake.com/item/junmaiginjo-mansaku) |
-| [Denyu · Takanoi Shuzo](https://hatsuume.co.jp/download/) | [Junmai Ginjo](https://hatsuume.co.jp/products/denyu-junmai-ginjo/), [Tokubetsu Junmai](https://hatsuume.co.jp/products/denyu-tokubetsu-junmai/), [Awa no Shizuku](https://hatsuume.co.jp/products/denyu_awanoshizuku/) |
-| [Suwaizumi · Suwa Shuzo](https://suwaizumi.info/ja/document/) | [Usagi](https://suwaizumi.info/ja/document/img/pdf_jyunmaishu_720.pdf), [Momonga](https://suwaizumi.info/ja/document/img/pdf_momonga_yamada.pdf), [Ootori Gold](https://suwaizumi.info/ja/document/img/pdf_ootori_gold.pdf) |
-| [Mitsutake Shuzojo](https://www.kinpa.jp/media.php) | [Tezukuri Junmai](https://www.kinpa.jp/products/sake/tezukurijummaishu.php) |
-| [Asabiraki](https://www.asabiraki-net.jp/download/) | [Red Label](https://www.asabiraki-net.jp/item/188/), [White Label](https://www.asabiraki-net.jp/item/200/) |
-
-The brand row uses the [Mansaku no Hana label](https://hinomaru-sake.com/photo001), the [Suwaizumi mark](https://suwaizumi.info/common/img/logo_header01.svg) and the [Mitsutake mark](https://www.kinpa.jp/media.php). Denyu and Asabiraki show the lettering on the Junmai Ginjo and White Label bottle photographs above. All marks belong to their respective owners.
+Restart the dev server for new guide URLs. Close the database editor and run the tests and build before committing. Pushing to `main` rebuilds the public site.
 
 ## Homepage
 
@@ -66,12 +58,12 @@ The homepage brings together five sections. Original photos, event dates and the
 | Section | Content |
 | --- | --- |
 | About | The host, the club and what to expect at a tasting |
-| Sake | English and Japanese bottle names, breweries, tasting notes and food pairings |
+| Sake | English and Japanese bottle names, brewing details, tasting notes and sources |
 | Gallery | Seasonal sake styles, with space for future photographs of bottles and gatherings |
 | Gatherings | Upcoming dates, themes and recaps of past events |
 | Contact | A direct email link for questions about a sake or a gathering |
 
-The design takes cues from fine-dining restaurant websites, with generous spacing, understated typography and photographs from the breweries.
+The design takes cues from fine-dining restaurant websites, with generous spacing, understated typography and original bottle photography.
 
 ## Local preview
 
@@ -84,7 +76,7 @@ npm ci
 npm run dev
 ```
 
-Open the development URL ending in `/hayashisake/`. Edit the page in `src/pages/index.astro`, the seasonal sake styles in `src/seasons.ts` and the theme variables in `src/styles/site.css`. The landscape, sake gallery and menu live in `src/components/`. Interaction logic lives in `src/scripts/` and styles in `src/styles/`. The sample sake note draws on [Ohmine’s description and pairing suggestions](https://store.ohmine.jp/products/137165036).
+Open the development URL ending in `/hayashisake/`. Edit the page in `src/pages/index.astro`, the seasonal sake styles in `src/seasons.ts` and the theme variables in `src/styles/site.css`. The landscape, sake gallery and menu live in `src/components/`. Interaction logic lives in `src/scripts/` and styles in `src/styles/`.
 
 ## Publishing
 

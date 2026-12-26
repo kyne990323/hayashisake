@@ -17,7 +17,7 @@ const name = note.title + ' ' + note.subtitle;
 const pathFor = (slug: string) => sakePath + slug + '/';
 const steps = [
   ['First sip', 'ひとくち目', note.first],
-  [note.dish, note.dishJa, note.pairing],
+  ['Palate', '味わい', note.palate],
   ['Finish', '余韻', note.finish],
 ];
 ---
@@ -73,7 +73,7 @@ const steps = [
               <p>{text}</p>
             </section>
           ))}
-          <a class="link" href={sakePath} data-club-link>Browse the collection <span aria-hidden="true">→</span></a>
+          <a class="link" href={sakePath + '?bottle=' + note.slug} data-club-link>View bottle and source <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <footer class="frame sake-footer">

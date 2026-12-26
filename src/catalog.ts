@@ -5,18 +5,39 @@ import { join } from 'node:path';
 type Region = { id: string; en: string; ja: string };
 type Brand = {
   id: string; name: string; ja: string; brewery: string;
-  region: string; prefecture: string; place: string; photo: string;
+  region: string; prefecture: string; place: string; photo: string; breweryJa: string;
 };
 type Bottle = {
   id: string; brand: string; name: string; ja: string; edition: string;
   type: string; taste: string; detail: string; pairing: string; dish: string; photo: string;
+  source: string; sourceName: string; sourceLabel: string; sourceImage: string; code: string;
+  volume: number; alcohol: string; rice: string | null; polishing: string | null;
+  smv: string | null; acidity: string | null; amino: string | null; yeast: string | null;
+  treatment: string; storage: string; chart: string; sourceStyle: string;
 };
 type Guide = {
   slug: string; short: string; kanji: string; title: string; subtitle: string; japanese: string;
   brewery: string; region: string; prefecture: string; rice: string; dish: string; dishJa: string;
-  summary: string; first: string; pairing: string; finish: string; palette: string;
+  summary: string; first: string; palate: string; finish: string; palette: string;
   firstShort: string; finishShort: string;
 };
+
+// Kagataya's ranges have an exclusive upper limit. Preserve that limit in the English copy.
+function strength(value: string) {
+  const range = value.match(/^(\d+(?:\.\d+)?)以上(\d+(?:\.\d+)?)未満$/);
+  if (range) return range[1] + '% to under ' + range[2] + '%';
+  if (/^\d+(?:\.\d+)?(?:\(原酒\))?$/.test(value)) return value.replace('(原酒)', '') + '%';
+  return value;
+}
+
+function polish(value: string | null) {
+  if (!value) return null;
+  if (value === '非公開') return 'Undisclosed';
+  const blend = value.match(/^精米歩合(\d+)と精米歩合(\d+)のブレンド$/);
+  if (blend) return blend[1] + '% and ' + blend[2] + '% blend';
+  if (/^\d+(?:\/\d+)*$/.test(value)) return value.split('/').map(v => v + '%').join(' / ');
+  return value;
+}
 
 // Server-side only. Each dev refresh or static build reads the current database.
 export function readCatalog(file = 'data/sake.sqlite') {
@@ -30,7 +51,7 @@ export function readCatalog(file = 'data/sake.sqlite') {
       ORDER BY position
     `).all() as Region[];
     const brands = db.prepare(`
-      SELECT b.id, b.name, b.name_ja AS ja, b.brewery, b.prefecture,
+      SELECT b.id, b.name, b.name_ja AS ja, b.brewery, b.brewery_ja AS breweryJa, b.prefecture,
              b.prefecture_ja AS place, b.region_id AS region,
              coalesce(b.label_photo, s.photo) AS photo
       FROM brands b JOIN sakes s ON s.brand_id = b.id
@@ -38,20 +59,33 @@ export function readCatalog(file = 'data/sake.sqlite') {
       GROUP BY b.id ORDER BY min(s.catalog_position)
     `).all() as Brand[];
     const rows = db.prepare(`
-      SELECT id, brand_id AS brand, name, name_ja AS ja, edition, style AS type,
-             tasting_note AS taste, description AS detail, pairing, pairing_ja AS dish, photo
-      FROM sakes WHERE catalog_position IS NOT NULL ORDER BY catalog_position
+      SELECT s.id, s.brand_id AS brand, s.name, s.name_ja AS ja, s.edition, s.style AS type,
+             s.tasting_note AS taste, s.description AS detail, s.pairing, s.pairing_ja AS dish, s.photo,
+             x.url AS source, x.label AS sourceLabel, x.provider AS sourceName, x.image_url AS sourceImage,
+             x.product_code AS code, v.volume_ml AS volume, v.type_ja AS sourceStyle, v.alcohol, v.rice, v.polishing, v.yeast,
+             v.smv, v.acidity, v.amino_acid AS amino, v.pasteurization AS treatment,
+             v.storage, v.taste_chart AS chart
+      FROM sakes s LEFT JOIN sources x ON x.sake_id=s.id
+      LEFT JOIN specifications v ON v.sake_id=s.id
+      WHERE s.catalog_position IS NOT NULL ORDER BY s.catalog_position
     `).all() as Bottle[];
     for (const b of [...brands, ...rows]) {
+      if (/^https:\/\/makeshop-multi-images\.akamaized\.net\/kagataya\/itemimages\/\d{12}(?:_[a-zA-Z0-9]+)?\.(?:jpg|png)$/.test(b.photo)) continue;
       if (!/^[a-z0-9_-]+\.(webp|png|jpe?g|avif)$/i.test(b.photo) ||
           !existsSync(join(process.cwd(), 'public/sake', b.photo))) {
         throw new Error(`Missing or invalid photo for ${b.id} in public/sake: ${b.photo}`);
       }
     }
     const bottles = rows.map(b => {
+      if (!b.source || b.source !== 'https://www.kagataya.net/shopdetail/' + b.code + '/' ||
+          !b.sourceLabel?.endsWith(b.volume + 'ml') || !b.alcohol ||
+          (b.photo.startsWith('https:') && (b.photo !== b.sourceImage || !b.photo.includes('/' + b.code)))) {
+        throw new Error('Check the source, specifications and photo for ' + b.id);
+      }
       const maker = brands.find(brand => brand.id === b.brand)!;
       const area = regions.find(region => region.id === maker.region)!;
-      return { ...b, maker, area, title: [maker.name, b.edition].filter(Boolean).join(' ') };
+      return { ...b, maker, area, abv: strength(b.alcohol), polish: polish(b.polishing),
+        title: [maker.name, b.edition].filter(Boolean).join(' ') };
     });
 
     const notes = db.prepare(`
@@ -60,7 +94,7 @@ export function readCatalog(file = 'data/sake.sqlite') {
              b.name_ja || ' ' || s.name_ja AS japanese, b.brewery,
              b.prefecture AS region, b.prefecture_ja AS prefecture, g.rice,
              s.pairing AS dish, s.pairing_ja AS dishJa, s.tasting_note AS summary,
-             g.first_sip AS first, g.pairing_note AS pairing, g.finish, g.palette,
+             g.first_sip AS first, g.palate, g.finish, g.palette,
              g.first_sip_short AS firstShort, g.finish_short AS finishShort
       FROM tasting_guides g JOIN sakes s ON s.id = g.sake_id
       JOIN brands b ON b.id = s.brand_id ORDER BY g.position

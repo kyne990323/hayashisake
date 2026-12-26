@@ -81,29 +81,14 @@
 }
 .brand-name { font: clamp(18px,1.65vw,26px)/1.1 var(--serif); text-wrap: balance; }
 .brand-art {
-  position: relative;
-  height: 73%;
-  aspect-ratio: var(--w,4) / var(--h,5);
+  height: 100%;
+  aspect-ratio: 533 / 800;
+  flex: none;
   overflow: hidden;
-  mix-blend-mode: multiply;
   pointer-events: none;
 }
 .brand-art img { width: 100%; height: 100%; object-fit: contain; }
-/* Frame the original brush lettering on the brewery artwork and two bottle photos. */
-.brand-art[data-photo="mansaku-mark.webp"] { --x: 87; --y: 28; --w: 318; --h: 445; --full: 502; }
-.brand-art[data-photo="denyu-ginjo.webp"] {
-  --x: 285; --y: 390; --w: 71; --h: 150; --full: 600;
-  filter: contrast(1.7) brightness(1.14) saturate(.8);
-  mask-image: linear-gradient(to left, transparent, black 9% 95%, transparent);
-}
-.brand-art[data-photo="white-label.webp"] { --x: 398; --y: 442; --w: 101; --h: 137; --full: 716; filter: brightness(1.25); }
-.brand-art:where([data-photo="mansaku-mark.webp"],[data-photo="denyu-ginjo.webp"],[data-photo="white-label.webp"]) img {
-  position: absolute;
-  width: auto;
-  height: calc(100% * var(--full) / var(--h));
-  top: calc(-100% * var(--y) / var(--h));
-  left: calc(-100% * var(--x) / var(--w));
-}
+.brand-name { min-width: 0; overflow-wrap: anywhere; }
 #brand-choices button[aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 5px var(--paper); }
 .choices button[aria-pressed=true]::after {
   content: '';
@@ -148,7 +133,7 @@
 #reset-filters { font-size: 14px; min-height: 40px; white-space: nowrap; }
 #reset-filters:hover { text-decoration: underline; }
 
-/* The light backgrounds preserve the labels and the original glass colors. */
+/* Keep the complete source photograph visible, including attribution and packaging. */
 .sake-shelf {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -161,56 +146,26 @@
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 1 / 1.09;
+  aspect-ratio: 533 / 800;
   overflow: hidden;
   isolation: isolate;
-  background: radial-gradient(ellipse 85% 84% at 50% 39%, #fffcf3, #eee8db 63%, #dbd2c2);
-  color: #514533;
-}
-[data-theme=washi] .bottle-photo { box-shadow: inset 0 0 0 1px #76624626; }
-.bottle-photo::before {
-  content: '';
-  position: absolute;
-  inset: 86% 12% 5%;
-  background: radial-gradient(ellipse, #50361555, transparent 68%);
+  background: color-mix(in srgb, var(--ink) 6%, var(--paper));
 }
 .bottle-photo img {
   position: absolute;
-  height: 80%;
-  width: auto;
-  max-width: none;
-  mix-blend-mode: multiply;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  transform-origin: center 92%;
 }
-[data-brand=denyu] .bottle-photo img, .bottle-photo[data-brand=denyu] img {
-  height: 106%;
-  bottom: 5%;
-  mask-image: linear-gradient(to bottom, transparent 9%, black 19% 95%, transparent),
-              linear-gradient(to right, transparent 20%, black 40% 60%, transparent 80%);
-  mask-composite: intersect;
-}
-[data-brand=suwa] .bottle-photo img, .bottle-photo[data-brand=suwa] img {
-  height: 93%;
-  mask-image: linear-gradient(to right, transparent 12%, black 33% 67%, transparent 88%),
-              linear-gradient(to bottom, transparent 1%, black 7% 93%, transparent 99%),
-              radial-gradient(ellipse 14% 43% at 50% 21%, black 55%, transparent),
-              linear-gradient(to bottom, transparent 15%, black 42%);
-  mask-composite: intersect, intersect, add;
-}
-[data-brand=mitsu] .bottle-photo img, .bottle-photo[data-brand=mitsu] img { height: 84%; }
-.bottle-photo [lang=ja] {
-  position: absolute;
-  top: 20px;
-  left: 17px;
-  writing-mode: vertical-rl;
-  font: 15px/1.2 var(--mincho);
-  letter-spacing: .23em;
+.bottle-photo .expand {
+  background: #fffbefec;
+  color: #17352d;
 }
 .expand {
   position: absolute;
-  right: 14px;
-  bottom: 14px;
+  left: 12px;
+  top: 12px;
   width: 33px;
   height: 33px;
   display: grid;
@@ -220,7 +175,7 @@
   border-radius: 50%;
 }
 .bottle-info { padding-top: clamp(17px, 1.35vw, 24px); }
-.from { display: flex; align-items: center; gap: 10px; color: var(--accent); font: 500 clamp(10px, .79vw, 12px)/1.5 var(--sans); text-transform: uppercase; letter-spacing: .13em; }
+.from { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--accent); font: 500 clamp(10px, .79vw, 12px)/1.5 var(--sans); text-transform: uppercase; letter-spacing: .1em; }
 .from i { width: 3px; height: 3px; rotate: 45deg; background: currentColor; }
 .bottle-info h2, .detail-text h2 { font: 400 clamp(25px, 2vw, 34px)/1.06 var(--display); margin-block: .4em; letter-spacing: -.025em; }
 .bottle-info h2 button { text-align: left; letter-spacing: inherit; }
@@ -230,11 +185,7 @@
 .flavor, .detail-description { margin-top: 12px; font-size: clamp(15px, 1.06vw, 18px); line-height: 1.65; color: var(--muted); text-wrap: pretty; }
 .bottle-card:is(:hover,:focus-within) h2 { color: var(--accent); }
 .bottle-card:is(:hover,:focus-within) .expand { color: #fff5d7; background: #17352d; }
-.scrolling .bottle-photo img { transition: transform .6s cubic-bezier(.2,.78,.3,1); }
 .scrolling .expand, .scrolling .bottle-info h2 { transition: color .25s, background-color .25s; }
-@media (hover:hover) {
-  .scrolling .bottle-card:hover img { transform: scale(1.062); }
-}
 #no-results { padding-block: 40px; text-align: center; }
 #no-results p { font: 28px/1.3 var(--serif); }
 #no-results button { margin-top: 18px; }
@@ -257,9 +208,20 @@
 #bottle-details { width: min(950px, 94vw); }
 #bottle-body { display: grid; grid-template-columns: 40% 1fr; }
 .detail-image { aspect-ratio: auto; min-height: 410px; }
-.detail-image img { max-height: 460px; }
-.detail-image[data-brand=denyu] img { max-height: 610px; bottom: auto; translate: 0 -7%; }
-.detail-image[data-brand=suwa] img { max-height: 535px; }
+.detail-image img { align-self: center; }
+.detail-text { min-width: 0; overflow-wrap: anywhere; }
+.specs { border-block: 1px solid var(--rule); }
+.specs summary { cursor: pointer; padding-block: 14px; font-size: 15px; }
+#bottle-body .specs dl { margin-top: 0; }
+#bottle-body .specs dd { font-size: 16px; line-height: 1.5; }
+.source-credit {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--accent);
+  font: 14px/1.45 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .detail-text { padding: clamp(26px,3vw,54px); align-self: center; }
 .detail-text h2 { font-size: clamp(34px,3vw,48px); }
 .detail-text h2 em { color: var(--accent); }
@@ -327,15 +289,13 @@
   #results { font-size: 16px; margin-right: 6px; }
   #reset-filters { font-size: 13px; }
   .sake-shelf { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 14px; }
-  .bottle-photo { aspect-ratio: .83; }
-  .bottle-photo [lang=ja] { left: 9px; top: 12px; font-size: 12px; }
-  .expand { right: 7px; bottom: 7px; width: 25px; height: 25px; font-size: 19px; }
+  .expand { left: 6px; top: 6px; width: 24px; height: 24px; font-size: 18px; }
   .bottle-info { padding-top: 14px; }
   .bottle-info h2 { font-size: clamp(20px,4.6vw,25px); line-height: 1.1; }
   .bottle-info [lang=ja] { font-size: 13px; text-wrap: pretty; }
   .flavor { margin-top: 8px; line-height: 1.48; font-size: 14px; }
-  .bottle-info .from { display: block; font-size: 10px; }
-  .bottle-info .from i { display: block; margin: 0; width: 0; height: 0; }
+  .bottle-info .from { display: block; font-size: 10px; text-wrap: balance; }
+  .bottle-info .from i { display: inline-block; width: 3px; height: 3px; margin: 0 4px 2px; }
   [data-view=list] .bottle-card { grid-template-columns: 29% 1fr; gap: 4px 18px; padding-block: 20px; }
   [data-view=list] .bottle-photo { grid-row: 1/3; }
   [data-view=list] .flavor { grid-column: 2; }
@@ -346,7 +306,7 @@
   .catalog footer .link [lang=ja] { display: none; }
   #bottle-details { width: 100%; max-height: 100dvh; }
   #bottle-body { grid-template-columns: 1fr; }
-  .detail-image { aspect-ratio: auto; min-height: 0; height: clamp(200px, 32svh, 330px); }
+  .detail-image { aspect-ratio: auto; min-height: 0; height: clamp(250px, 42svh, 420px); }
   .detail-text { padding: 24px var(--pad); }
   .detail-text h2 { font-size: 31px; }
   .detail-text dd { font-size: 17px; }

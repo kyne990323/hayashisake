@@ -34,9 +34,40 @@ test('the editor changes just the requested sake and preserves Japanese text', t
   run('set', bottle.id, 'tasting_note', tasting);
   assert.equal(JSON.parse(run('show', bottle.id)).tasting_note, tasting);
   bottle.taste = tasting;
+  for (const guide of catalog.notes.filter(g => g.slug === bottle.id)) guide.summary = tasting;
   assert.deepEqual(readCatalog(file), catalog);
   assert.throws(() => run('set', bottle.id, 'id', 'new-id'));
   assert.throws(() => run('set', 'unknown sake', 'tasting_note', tasting));
+});
+
+test('Kagataya entries preserve the source distinctions and missing measurements', () => {
+  const { bottles, notes } = readCatalog();
+  const byCode = code => bottles.find(b => Number(b.code) === code);
+  assert.equal(new Set(bottles.map(b => b.source)).size, bottles.length);
+  assert.ok(notes.every(n => bottles.some(b => b.id === n.slug)));
+  assert.equal(byCode(7006).abv, '16% to under 17%');
+  assert.equal(byCode(1081).polish, '50% / 55%');
+  assert.equal(byCode(1678).polish, '35% and 50% blend');
+  assert.equal(byCode(6833).polish, 'Undisclosed');
+  assert.equal(byCode(7625).polish, null);
+  assert.equal(byCode(6458).smv, '+8前後');
+  assert.equal(byCode(7251).type, 'Junmai');
+});
+
+test('a swapped bottle photo or missing product record stops the build', t => {
+  const { file } = fixture(t);
+  const db = new DatabaseSync(file);
+  const [a,b] = readCatalog(file).bottles;
+  try {
+    const update = db.prepare('UPDATE sakes SET photo=? WHERE id=?');
+    update.run(b.photo, a.id);
+    assert.throws(() => readCatalog(file), /Check the source/);
+    update.run(a.photo, a.id);
+    db.prepare('DELETE FROM sources WHERE sake_id=?').run(a.id);
+    assert.throws(() => readCatalog(file), /Check the source/);
+  } finally {
+    db.close();
+  }
 });
 
 test('the featured guide follows the sake record and filters follow shelf membership', t => {

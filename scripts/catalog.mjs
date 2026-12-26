@@ -22,7 +22,9 @@ function run(db) {
     `).get(id);
     if (!row) throw new Error('Unknown sake ID.');
     const guide = db.prepare('SELECT * FROM tasting_guides WHERE sake_id = ?').get(id);
-    console.log(JSON.stringify({ ...row, guide }, null, 2));
+    const source = db.prepare('SELECT * FROM sources WHERE sake_id = ?').get(id);
+    const specs = db.prepare('SELECT * FROM specifications WHERE sake_id = ?').get(id);
+    console.log(JSON.stringify({ ...row, guide, source, specs }, null, 2));
     return;
   }
   if (command === 'set' && fields.includes(field) && value?.trim() && !extra.length) {
