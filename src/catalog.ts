@@ -15,11 +15,9 @@ type Bottle = {
   smv: string | null; acidity: string | null; amino: string | null; yeast: string | null;
   treatment: string; storage: string; chart: string; sourceStyle: string;
 };
-type Guide = {
-  slug: string; short: string; kanji: string; title: string; subtitle: string; japanese: string;
-  brewery: string; region: string; prefecture: string; rice: string; dish: string; dishJa: string;
-  summary: string; first: string; palate: string; finish: string; palette: string;
-  firstShort: string; finishShort: string;
+type Feature = {
+  slug: string; title: string; subtitle: string; japanese: string; brewery: string; region: string;
+  summary: string; firstShort: string; finishShort: string;
 };
 
 // Kagataya's ranges have an exclusive upper limit. Preserve that limit in the English copy.
@@ -95,17 +93,14 @@ export function readCatalog(file = 'data/sake.sqlite') {
     });
 
     const notes = db.prepare(`
-      SELECT s.id AS slug, b.name AS short, b.name_ja AS kanji,
-             trim(b.name || ' ' || s.edition) AS title, s.name AS subtitle,
-             b.name_ja || ' ' || s.name_ja AS japanese, b.brewery,
-             b.prefecture AS region, b.prefecture_ja AS prefecture, g.rice,
-             s.pairing AS dish, s.pairing_ja AS dishJa, s.tasting_note AS summary,
-             g.first_sip AS first, g.palate, g.finish, g.palette,
-             g.first_sip_short AS firstShort, g.finish_short AS finishShort
+      SELECT s.id AS slug, trim(b.name || ' ' || s.edition) AS title, s.name AS subtitle,
+             b.name_ja || ' ' || s.name_ja AS japanese, b.brewery, b.prefecture AS region,
+             s.tasting_note AS summary, g.first_sip_short AS firstShort, g.finish_short AS finishShort
       FROM tasting_guides g JOIN sakes s ON s.id = g.sake_id
-      JOIN brands b ON b.id = s.brand_id ORDER BY g.position
-    `).all() as Guide[];
-    if (!notes.length) throw new Error('The homepage requires a featured tasting guide.');
+      JOIN brands b ON b.id = s.brand_id
+      WHERE s.catalog_position IS NOT NULL ORDER BY g.position
+    `).all() as Feature[];
+    if (!notes.length) throw new Error('The homepage needs a featured bottle from the catalog.');
     const areas = regions.filter(r => brands.some(b => b.region === r.id));
     return { regions: areas, brands, bottles, notes };
   } finally {

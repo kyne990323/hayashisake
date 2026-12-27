@@ -52,9 +52,33 @@ html { scrollbar-gutter: stable; }
   white-space: nowrap;
 }
 .destinations a:hover { color: var(--accent); }
-.themes { display: flex; margin: 20px 0; justify-content: space-between; gap: 12px; }
-.themes button { display: grid; justify-items: center; gap: 4px; padding: 12px 2px; font: 19px/1.1 var(--serif); }
-.themes .sample { margin-bottom: 10px; }
+.themes { display: grid; grid-template-columns: 1fr 1fr; margin: 20px 0; gap: 12px; }
+.themes button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 14px 6px 10px;
+  font: 19px/1.1 var(--serif);
+  border: 1px solid var(--rule);
+}
+.themes [aria-pressed=true] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.themes .sample {
+  width: 66px;
+  height: 35px;
+  margin-bottom: 5px;
+  border: 1px solid #af905d55;
+  border-radius: 36px 36px 0 0;
+  background:
+    radial-gradient(ellipse 76% 62% at 77% 130%, var(--hill) 94%, var(--sun) 95% 97%, transparent 99%),
+    radial-gradient(ellipse 81% 65% at 16% 129%, var(--sky) 94%, var(--sun) 95% 97%, transparent 99%),
+    radial-gradient(circle at 56% 64%, var(--sun) 0 8px, transparent 9px), var(--sky);
+}
+[data-choice=dark] { --sky: #14352d; --sun: #ffd398; --hill: #275044; }
+[data-choice=bright] { --sky: #fff6db; --sun: #d16f40; --hill: #b9c8b4; }
+[data-theme=bright] .folio::backdrop { background: #18352e80; }
 .motion-pref { display: flex; align-items: center; justify-content: space-between; width: 100%; border-top: 1px solid var(--rule); padding: 17px 0 8px; }
 .motion-pref:disabled { cursor: default; }
 .switch { width: 42px; border: 1px solid var(--muted); border-radius: 20px; padding: 4px; }

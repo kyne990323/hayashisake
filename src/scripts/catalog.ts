@@ -12,7 +12,6 @@ const body = get('#bottle-body');
 const steps = all<HTMLButtonElement>('[data-step]');
 const facets = all<HTMLButtonElement>('[data-facet]');
 const layouts = all('[data-layout]');
-const backdrops = all<HTMLInputElement>('.backdrops input');
 const reset = get<HTMLButtonElement>('#reset-filters');
 let region = '';
 let brand = '';
@@ -97,7 +96,6 @@ function syncAddress() {
   const state = {
     region, brand,
     view: shelf.dataset.view === 'list' ? 'list' : '',
-    backdrop: document.documentElement.dataset.backdrop,
     bottle: current?.dataset.bottle,
   };
   for (const [key, value] of Object.entries(state)) {
@@ -137,10 +135,6 @@ facets.forEach(button => button.onclick = () => {
   render();
 });
 search.oninput = render;
-backdrops.forEach(input => input.onchange = () => {
-  document.documentElement.dataset.backdrop = input.value;
-  syncAddress();
-});
 layouts.forEach(btn => btn.onclick = () => {
   shelf.dataset.view = btn.dataset.layout;
   render();
@@ -183,11 +177,6 @@ dialog.addEventListener('close', () => {
 
 function restore() {
   const params = new URLSearchParams(location.search);
-  const backdrop = backdrops.find(input => input.value === params.get('backdrop'));
-  if (backdrop) {
-    backdrop.checked = true;
-    document.documentElement.dataset.backdrop = backdrop.value;
-  } else delete document.documentElement.dataset.backdrop;
   region = cards.find(c => c.dataset.area === params.get('region'))?.dataset.area ?? '';
   brand = cards.find(c => c.dataset.brand === params.get('brand') && (!region || c.dataset.area === region))?.dataset.brand ?? '';
   shelf.dataset.view = params.get('view') === 'list' ? 'list' : 'grid';

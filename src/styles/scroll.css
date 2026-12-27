@@ -11,11 +11,13 @@ main { isolation: isolate; overflow: clip; overflow-anchor: none; }
   --hairline: color-mix(in srgb, var(--etch) 66%, transparent);
 }
 #about, #gatherings { --surface: color-mix(in srgb, var(--paper) 95%, var(--ink)); }
-#contact { --surface: color-mix(in srgb, var(--paper) 87%, black); }
-[data-theme="cedar"] #contact { --surface: #0b211c; }
+[data-theme=dark] #contact { --surface: #0b211c; }
+[data-theme=bright] #contact { --surface: color-mix(in srgb, var(--paper) 91%, var(--mountain)); }
+[data-theme=bright] #about { --surface: color-mix(in srgb, var(--paper) 93%, var(--mountain)); }
+[data-theme=bright] #gatherings { --surface: color-mix(in srgb, var(--paper) 93%, var(--gold)); }
 
-/* The tasting slip keeps its dark paper and warm ink across seasons. */
-#sake {
+/* A dark or ivory tasting slip on the cover of the club notebook. */
+[data-theme=dark] #sake {
   --surface: #071a16;
   --ink: #f9e9cc;
   --muted: #e5d3b8;
@@ -26,8 +28,21 @@ main { isolation: isolate; overflow: clip; overflow-anchor: none; }
   --note-gold: #edc06e;
   color: var(--ink);
 }
-[data-theme="washi"] #sake { --surface: #201b18; --note-cover: #48332a; --note-paper: #2b221e; }
-[data-theme="indigo"] #sake { --surface: #0b1523; --note-cover: #203751; --note-paper: #122237; }
+[data-theme=bright] #sake {
+  --surface: color-mix(in srgb, var(--paper) 96%, #c59345);
+  --note-cover: #295447;
+  --note-paper: #fffdf4;
+  --note-gold: #865125;
+}
+[data-theme=bright] .stationery::before {
+  background: linear-gradient(145deg, var(--note-cover), var(--ink));
+  outline-color: #d9b77c;
+  box-shadow: 1px 15px 30px #48362726;
+}
+[data-theme=bright] .note-sheet { box-shadow: 0 1px 4px #42251033, 2px 14px 25px #62411f24; }
+[data-theme=bright] .note-head span { color: #a64025; }
+[data-theme=bright] .note-lines em { color: var(--ink); border-color: #ac895c66; }
+[data-theme=bright] .note-hills { color: #617d6d; --note-gold: #d27a4e; }
 #sake .panel { background-image: radial-gradient(ellipse 39% 67% at 72% 48%, #e0ad5813, transparent); }
 #sake ::selection { background: var(--accent); color: var(--surface); }
 .panel {
@@ -94,7 +109,7 @@ nav a[aria-current]::after {
   border-radius: 50%;
 }
 
-/* A tasting note on dark paper. */
+/* Folded stationery */
 .stationery {
   width: min(73%, 46svh, 420px);
   aspect-ratio: .89;
@@ -166,14 +181,14 @@ nav a[aria-current]::after {
 }
 .note-hills { position: absolute; width: 100%; bottom: -1px; left: 0; color: #ba985e; }
 @supports (background-clip: text) {
-  .note-lines em {
+  [data-theme=dark] .note-lines em {
     background: linear-gradient(105deg, #f5ce84 8%, #ffdf98 36%, #eab65e 70%, #f6d597);
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 }
 @media (forced-colors: active) {
-  .note-lines em { -webkit-text-fill-color: currentColor; }
+  [data-theme=dark] .note-lines em { -webkit-text-fill-color: currentColor; }
 }
 .scrolling .stationery {
   translate: 0 calc(var(--travel) * -14%);

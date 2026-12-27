@@ -99,7 +99,7 @@ test('a swapped bottle photo or missing product record stops the build', t => {
   }
 });
 
-test('the featured guide follows the sake record and filters follow shelf membership', t => {
+test('the featured bottle follows the sake record and filters follow shelf membership', t => {
   const { file, run } = fixture(t);
   const { notes, bottles } = readCatalog(file);
   run('set', notes[0].slug, 'tasting_note', 'A change to the featured sake.');
@@ -108,6 +108,10 @@ test('the featured guide follows the sake record and filters follow shelf member
   try {
     db.prepare('UPDATE sakes SET catalog_position = NULL WHERE brand_id = ?').run(bottles[0].brand);
     assert.ok(!readCatalog(file).brands.some(b => b.id === bottles[0].brand));
+    db.prepare('UPDATE sakes SET catalog_position = NULL WHERE id = ?').run(notes[0].slug);
+    const revised = readCatalog(file);
+    assert.ok(revised.bottles.some(b => b.id === revised.notes[0].slug));
+    assert.notEqual(revised.notes[0].slug, notes[0].slug);
     db.prepare("UPDATE sakes SET photo = '../invalid.webp' WHERE catalog_position IS NOT NULL").run();
     assert.throws(() => readCatalog(file), /invalid photo/);
   } finally {

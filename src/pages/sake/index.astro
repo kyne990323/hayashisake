@@ -3,10 +3,8 @@ import Club from '../../layouts/Club.astro';
 import BottlePhoto from '../../components/BottlePhoto.astro';
 import { readCatalog } from '../../catalog';
 import '../../styles/catalog.css';
-import '../../styles/backdrops.css';
 
 const { bottles, brands, regions } = readCatalog();
-const backdrops = ['Cedar', 'Ink', 'Shoji', 'Mist', 'Urushi'];
 const measurements = (b: typeof bottles[number]) => [
   ['Source style', 'タイプ', b.sourceStyle],
   ['Rice', '原料米', b.rice],
@@ -79,27 +77,6 @@ const groups = [
         </button>
       </div>
     </div>
-    <div class="backdrops" role="radiogroup" aria-label="Bottle background">
-      <span aria-hidden="true">Bottle background</span>
-      {backdrops.map(label => (
-        <label>
-          <input type="radio" name="backdrop" value={label.toLowerCase()} />
-          {label}
-        </label>
-      ))}
-    </div>
-    <svg class="photo-defs" width="0" height="0" aria-hidden="true">
-      <defs>
-        <g id="cedar-ridges" fill="none" stroke="currentColor" stroke-width=".7">
-          {Array.from({length: 14}, (_, i) => (
-            <path d={`M-5 ${34 + 4*i} Q50 ${16 + 4*i} 128 ${69 + 2*i} T345 ${98 + 3*i}`} />
-          ))}
-          {Array.from({length: 11}, (_, i) => (
-            <path d={`M-8 ${117 + 3*i} C122 ${132 + 4*i} 204 ${7 + 4*i} 330 ${14 + 4*i}`} />
-          ))}
-        </g>
-      </defs>
-    </svg>
     <div class="sake-shelf" data-view="grid">
       {bottles.map((b, i) => (
         <article class="bottle-card" data-bottle={b.id} data-area={b.area.id} data-brand={b.brand}

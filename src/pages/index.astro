@@ -56,11 +56,11 @@ const featured = readCatalog().notes[0];
     <div class="panel">
       <div class="chapter frame">
         <article class="copy">
-          <h2 class="label" id="sake-heading">Sake notes <small lang="ja">{sections.sake.ja}</small></h2>
+          <h2 class="label" id="sake-heading">Featured sake <small lang="ja">{sections.sake.ja}</small></h2>
           <h3>{featured.title} <em>{featured.subtitle}</em></h3>
           <p class="byline"><span lang="ja">{featured.japanese}</span> <span>{featured.brewery}, {featured.region}</span></p>
           <p>{featured.summary}</p>
-          <a class="link" href={sakePath + featured.slug + '/'} data-club-link>Tasting guide <span aria-hidden="true">→</span></a>
+          <a class="link" href={sakePath + '?bottle=' + featured.slug} data-club-link>View bottle <span aria-hidden="true">→</span></a>
         </article>
         <div class="art stationery" aria-hidden="true">
           <div class="note-sheet">

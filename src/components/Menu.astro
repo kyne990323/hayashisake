@@ -2,7 +2,7 @@
 import { sections, destination } from '../sections';
 const { onSake } = Astro.props as { onSake: boolean };
 const destinations = { top: { en: 'Home', ja: 'はじめに' }, ...sections };
-const themes = { Washi: '和紙', Cedar: '杉', Indigo: '藍' };
+const themes = { Dark: 'ダーク', Bright: 'ライト' };
 ---
 <dialog id="options" aria-labelledby="options-title" class="folio">
   <div class="dialog-bar">
@@ -18,8 +18,8 @@ const themes = { Washi: '和紙', Cedar: '杉', Indigo: '藍' };
     <div>
       <h3 class="signature" id="appearance">Appearance <small lang="ja">表示設定</small></h3>
       <div class="themes" role="group" aria-labelledby="appearance">
-        {Object.entries(themes).map(([name, ja]) => <button type="button" data-choice={name.toLowerCase()} aria-pressed={String(name==='Cedar')}>
-          <span class="sample"></span>{name}<small lang="ja">{ja}</small>
+        {Object.entries(themes).map(([name, ja]) => <button type="button" data-choice={name.toLowerCase()} aria-pressed={String(name==='Dark')}>
+          <span class="sample" aria-hidden="true"></span>{name}<small lang="ja">{ja}</small>
         </button>)}
       </div>
       <button class="motion-pref" role="switch" aria-checked="true" aria-describedby="motion-hint">

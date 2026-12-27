@@ -8,11 +8,60 @@
 [data-season="spring"] { --light: #fee9d5; --gold: #f8b9af; --dusk: #cf6e70; }
 [data-season="summer"] { --light: #fff2ac; --gold: #e2d36a; --dusk: #5f9974; }
 [data-season="winter"] { --light: #fafbfe; --gold: #bedbee; --dusk: #648ca8; }
-[data-theme="cedar"] { --accent: color-mix(in srgb, var(--gold) 63%, #fff5d7); }
-[data-theme="cedar"][data-season="spring"] { --paper: #212c29; }
-[data-theme="cedar"][data-season="summer"] { --paper: #073530; }
-[data-theme="cedar"][data-season="winter"] { --paper: #112a31; }
-[data-theme="indigo"] { --glaze: #d5e2ef; }
+[data-theme="dark"] { --accent: color-mix(in srgb, var(--gold) 63%, #fff5d7); }
+[data-theme="dark"][data-season="spring"] { --paper: #212c29; }
+[data-theme="dark"][data-season="summer"] { --paper: #073530; }
+[data-theme="dark"][data-season="winter"] { --paper: #112a31; }
+/* Daylight stays warm, with the tint of each season in the sky and lettering. */
+[data-theme=bright] {
+  --light: #ffd993;
+  --gold: #f09752;
+  --dusk: #c84b2d;
+  --mountain: #557c6c;
+}
+[data-theme=bright][data-season=spring] {
+  --paper: #fdf8f2;
+  --accent: #95415a;
+  --disk: #c46b74;
+  --light: #ffddc9;
+  --gold: #f2a799;
+  --dusk: #c85d6b;
+  --mountain: #778478;
+}
+[data-theme=bright][data-season=summer] {
+  --paper: #f6f9ee;
+  --accent: #31694d;
+  --disk: #568460;
+  --light: #fff3a1;
+  --gold: #e9c558;
+  --dusk: #df8b38;
+  --mountain: #337a61;
+}
+[data-theme=bright][data-season=winter] {
+  --paper: #f7f9f7;
+  --accent: #345e77;
+  --disk: #517894;
+  --light: #fdf4e4;
+  --gold: #adcfe0;
+  --dusk: #5a849f;
+  --mountain: #426882;
+}
+[data-theme=bright] .landscape { color: color-mix(in srgb, var(--accent) 68%, #bf985c); }
+[data-theme=bright] .hero .far {
+  color: color-mix(in srgb, var(--etch) 53%, transparent);
+  background-color: color-mix(in srgb, var(--paper) 83%, var(--gold));
+}
+[data-theme=bright] .hero .near {
+  color: color-mix(in srgb, var(--mountain) 52%, transparent);
+  background-color: color-mix(in srgb, var(--paper) 83%, var(--mountain));
+}
+[data-theme=bright] .hero .shore {
+  color: color-mix(in srgb, var(--paper) 74%, transparent);
+  background-color: var(--mountain);
+}
+[data-theme=bright] .weather { color: var(--mountain); }
+[data-theme=bright] .weather i { background-color: var(--dusk); opacity: .4; }
+[data-theme=bright] .ripples i.wave { border-color: var(--accent); }
 .tools, .intro-actions, .quiet, .paging, .circle {
   display: flex;
   align-items: center;
@@ -73,9 +122,9 @@
 }
 .orb { --sky-ink: #283529; }
 .dial { transform-origin: 440px 305px; }
-[data-theme="cedar"] .hero .far { background-color: color-mix(in srgb, var(--paper) 87%, var(--gold)); }
-[data-theme="cedar"] .hero .near { background-color: color-mix(in srgb, var(--paper) 94%, var(--gold)); }
-[data-theme="cedar"] .hero .shore { background-color: color-mix(in srgb, var(--paper) 89%, black); }
+[data-theme="dark"] .hero .far { background-color: color-mix(in srgb, var(--paper) 87%, var(--gold)); }
+[data-theme="dark"] .hero .near { background-color: color-mix(in srgb, var(--paper) 94%, var(--gold)); }
+[data-theme="dark"] .hero .shore { background-color: color-mix(in srgb, var(--paper) 89%, black); }
 .hero .hills { mask-image: linear-gradient(to right, transparent 5%, #000 30%); }
 .hero .hills .ridge { border: 1px solid; }
 .hero .hills::after {
@@ -114,6 +163,18 @@
   translate: -50% 0;
   gap: clamp(20px,2.3vw,50px);
   opacity: clamp(0,1 - var(--leaving)*7,1);
+}
+/* Keep the thin landscape lines clear of the season labels. */
+[data-theme=bright] .seasons {
+  isolation: isolate;
+}
+[data-theme=bright] .seasons::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -45% -24% -50%;
+  background: radial-gradient(ellipse closest-side, var(--paper) 14%, color-mix(in srgb, var(--paper) 89%, transparent) 63%, transparent 100%);
+  pointer-events: none;
 }
 .seasons:focus-within { opacity: 1; }
 .seasons button {
@@ -175,7 +236,6 @@ html:not(.scrolling) .water.lit .ripples i:nth-child(3n) { border: 2px solid var
 .style-name { color: var(--accent); font: 19px/1.35 var(--mincho); letter-spacing: .26em; margin-top: 12px; }
 .styles-list p { text-wrap: pretty; }
 .styles-list h3 { font-size: clamp(42px, 4.85vw, 83px); }
-[data-theme="indigo"] .styles-list h3 { font-size: clamp(37px, 4vw, 68px); }
 .paging { margin-top: 24px; }
 .paging .quiet { margin-left: 10px; text-decoration: underline; text-underline-offset: 5px; }
 .ritual ol { list-style: none; padding: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }

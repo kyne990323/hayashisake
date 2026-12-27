@@ -18,7 +18,7 @@ const {
 } = Astro.props;
 ---
 <!doctype html>
-<html lang="en" id="top" data-theme="cedar" data-season="autumn">
+<html lang="en" id="top" data-theme="dark" data-season="autumn">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,11 +26,24 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <script is:inline>
-      const params = new URLSearchParams(location.search);
-      const season = params.get('season');
-      if (['spring','summer','winter'].includes(season)) document.documentElement.dataset.season = season;
-      const choice = params.get('theme');
-      if (choice === 'washi' || choice === 'indigo') document.documentElement.dataset.theme = choice;
+      // Resolve shared links and saved preferences before the first paint.
+      function restoreAppearance() {
+        const params = new URLSearchParams(location.search);
+        const season = params.get('season');
+        const root = document.documentElement;
+        root.dataset.season = ['spring','summer','winter'].includes(season) ? season : 'autumn';
+        let choice = params.get('theme');
+        if (!choice && params.has('backdrop')) choice = params.get('backdrop') === 'shoji' ? 'bright' : 'dark';
+        if (choice === 'washi' || choice === 'indigo') choice = 'bright';
+        if (choice === 'cedar') choice = 'dark';
+        if (choice !== 'bright' && choice !== 'dark') {
+          try { choice = localStorage.getItem('hayashi.theme'); } catch { /* The URL still works. */ }
+        }
+        root.dataset.theme = choice === 'bright' ? 'bright' : 'dark';
+      }
+      restoreAppearance();
+      window.addEventListener('popstate', restoreAppearance);
+      window.addEventListener('pageshow', event => { if (event.persisted) restoreAppearance(); });
     </script>
   </head>
   <body>
@@ -48,6 +61,15 @@ const {
           ))}
         </nav>
         <div class="tools">
+          <button class="theme-toggle" type="button" aria-label="Switch to Bright theme" title="Switch to Bright theme">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <g class="sun-icon">
+                <circle cx="12" cy="12" r="5"/>
+                <path d="M12 1v2.4M12 20.6V23M1 12h2.4M20.6 12H23M4.2 4.2l1.7 1.7m12.2 12.2 1.7 1.7M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/>
+              </g>
+              <path class="moon-icon" d="M20.8 14.3A9.2 9.2 0 0 1 9.7 3.2a9.2 9.2 0 1 0 11.1 11.1Z" />
+            </svg>
+          </button>
           <button class="menu" aria-haspopup="dialog" aria-controls="options" aria-label="Menu and appearance">
             <span></span><span></span>
           </button>

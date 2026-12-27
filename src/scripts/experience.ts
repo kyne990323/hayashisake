@@ -46,7 +46,7 @@ const share = get<HTMLButtonElement>('#share-style');
 share.onclick = () => {
   const url = new URL(location.pathname, location.origin);
   url.searchParams.set('season', root.dataset.season!);
-  if (root.dataset.theme !== 'cedar') url.searchParams.set('theme', root.dataset.theme!);
+  url.searchParams.set('theme', root.dataset.theme!);
   url.hash = 'gallery';
   copyText(share, url.href);
 };

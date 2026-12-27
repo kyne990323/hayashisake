@@ -7,10 +7,11 @@ const options = get<HTMLDialogElement>('#options');
 const view = new IntersectionObserver(entries => {
   entries.forEach(entry => entry.target.classList.toggle('onscreen', entry.isIntersecting));
 });
-document.querySelectorAll('.hero, .sake-cover').forEach(panel => view.observe(panel));
+document.querySelectorAll('.hero').forEach(panel => view.observe(panel));
 const seasonButtons = document.querySelectorAll<HTMLButtonElement>('[data-season-choice]');
 const themeButtons = document.querySelectorAll<HTMLButtonElement>('[data-choice]');
 
+const toggle = get<HTMLButtonElement>('.theme-toggle');
 const links = document.querySelectorAll<HTMLAnchorElement>('a[data-club-link]');
 function updateLinks() {
   const search = new URLSearchParams(location.search);
@@ -18,7 +19,7 @@ function updateLinks() {
     if (link.getAttribute('href')?.startsWith('#')) continue;
     const url = new URL(link.href);
     for (const key of ['season','theme']) {
-      if (search.has(key)) url.searchParams.set(key, root.dataset[key]!);
+      if (search.has(key) || key === 'theme') url.searchParams.set(key, root.dataset[key]!);
       else url.searchParams.delete(key);
     }
     link.href = url.href;
@@ -29,6 +30,13 @@ export function select(key: 'season' | 'theme', value: string, updateUrl = true)
   const sky = document.querySelector('.landscape');
   const changing = root.dataset[key] !== value;
   root.dataset[key] = value;
+  if (key === 'theme') {
+    toggle.title = value === 'dark' ? 'Switch to Bright theme' : 'Switch to Dark theme';
+    toggle.setAttribute('aria-label', toggle.title);
+    if (updateUrl) {
+      try { localStorage.setItem('hayashi.theme', value); } catch { /* Keep the choice in the URL. */ }
+    }
+  }
   if (changing && key === 'season' && updateUrl && root.classList.contains('scrolling') && sky?.closest('.onscreen')) {
     // Keep scroll transforms on the orb independent of this brief transition.
     sky.querySelector('.flock')!.animate([
@@ -40,6 +48,7 @@ export function select(key: 'season' | 'theme', value: string, updateUrl = true)
   buttons.forEach(btn => btn.setAttribute('aria-pressed', String(value === (btn.dataset.seasonChoice || btn.dataset.choice))));
   if (updateUrl) {
     const url = new URL(location.href);
+    if (key === 'theme') url.searchParams.delete('backdrop');
     url.searchParams.set(key, value);
     history.replaceState(history.state, '', url);
     updateLinks();
@@ -48,13 +57,14 @@ export function select(key: 'season' | 'theme', value: string, updateUrl = true)
 
 function restore() {
   const params = new URLSearchParams(location.search);
-  const theme = params.get('theme');
-  select('theme', theme === 'washi' || theme === 'indigo' ? theme : 'cedar', false);
+  select('theme', root.dataset.theme!, false);
   select('season', seasons.find(s => s.id === params.get('season'))?.id ?? 'autumn', false);
   updateLinks();
 }
 restore();
 window.addEventListener('popstate', restore);
+window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+toggle.onclick = () => select('theme', root.dataset.theme === 'dark' ? 'bright' : 'dark');
 themeButtons.forEach(button => button.onclick = () => select('theme', button.dataset.choice!));
 seasonButtons.forEach(button => button.onclick = () => select('season', button.dataset.seasonChoice!));
 
