@@ -88,11 +88,6 @@ html { scrollbar-gutter: stable; }
 .folio p { color: var(--muted); font-size: 15px; line-height: 1.6; }
 #motion-hint { font-size: 13px; }
 
-#copy-fallback { width: min(490px, 94vw); padding: 36px; }
-#copy-fallback h2 { font: 32px/1.1 var(--display); }
-#copy-fallback .close { float: right; }
-#copy-fallback textarea { width: 100%; padding: 10px; margin-top: 16px; font: 16px/1.4 var(--sans); }
-
 @media (max-width: 690px) {
   .folio { max-height: 100dvh; width: 100%; --pad: 21px; }
   #options { width: 100%; --pad: clamp(16px, 5vw, 30px); }

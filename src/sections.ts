@@ -2,7 +2,6 @@
 export const sections = {
   about: { en: 'About', ja: 'クラブ紹介' },
   sake: { en: 'Sake', ja: '日本酒' },
-  gallery: { en: 'Gallery', ja: '四季' },
   gatherings: { en: 'Gatherings', ja: '集い' },
   contact: { en: 'Contact', ja: 'お問い合わせ' },
 } as const;

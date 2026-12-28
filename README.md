@@ -50,7 +50,7 @@ Close the database editor and run the tests and build before committing. Pushing
 
 ## Homepage
 
-- Drag across the sky or select Spring, Summer, Autumn or Winter. The gallery follows the same season. Swipe or use the gallery arrows to browse Haruzake (はるざけ), Natsuzake (なつざけ), Hiyaoroshi (ひやおろし) and Shiboritate (しぼりたて). [Try the winter sake](https://kyne990323.github.io/hayashisake/?season=winter#gallery).
+- Drag across the sky or select Spring, Summer, Autumn or Winter. The Four Seasons section follows the same selection. Swipe or use the arrows to browse Haruzake (はるざけ), Natsuzake (なつざけ), Hiyaoroshi (ひやおろし) and Shiboritate (しぼりたて). [Try the winter sake](https://kyne990323.github.io/hayashisake/?season=winter#gallery).
 - Tap the water in About to create ripples. Open Gatherings for a three-step introduction.
 - Use the header menu to turn off parallax, drifting scenery and overlapping sections. The device’s reduced motion setting takes priority.
 
@@ -68,7 +68,7 @@ The homepage brings together five sections. Original photos, event dates and the
 | --- | --- |
 | About | The host, the club and what to expect at a tasting |
 | Sake | English and Japanese bottle names, brewing details, tasting notes and sources |
-| Gallery | Seasonal sake styles, with space for future photographs of bottles and gatherings |
+| Four Seasons | Seasonal sake styles and bottle artwork on the homepage |
 | Gatherings | Upcoming dates, themes and recaps of past events |
 | Contact | A direct email link for questions about a sake or a gathering |
 
@@ -85,7 +85,7 @@ npm ci
 npm run dev
 ```
 
-Open the development URL ending in `/hayashisake/`. Edit the page in `src/pages/index.astro`, the seasonal sake styles in `src/seasons.ts` and the theme variables in `src/styles/site.css`. The landscape, sake gallery and menu live in `src/components/`. Interaction logic lives in `src/scripts/` and styles in `src/styles/`.
+Open the development URL ending in `/hayashisake/`. Edit the page in `src/pages/index.astro`, the seasonal sake styles in `src/seasons.ts` and the theme variables in `src/styles/site.css`. The landscape, Four Seasons section and menu live in `src/components/`. Interaction logic lives in `src/scripts/` and styles in `src/styles/`.
 
 ## Publishing
 

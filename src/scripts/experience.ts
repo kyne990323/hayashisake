@@ -1,5 +1,5 @@
 import { seasons } from '../seasons';
-import { copyText, get } from './shared';
+import { get } from './shared';
 import { select } from './club';
 
 const root = document.documentElement;
@@ -41,15 +41,6 @@ function swipe(target: HTMLElement) {
 }
 swipe(gallery);
 swipe(sky);
-
-const share = get<HTMLButtonElement>('#share-style');
-share.onclick = () => {
-  const url = new URL(location.pathname, location.origin);
-  url.searchParams.set('season', root.dataset.season!);
-  url.searchParams.set('theme', root.dataset.theme!);
-  url.hash = 'gallery';
-  copyText(share, url.href);
-};
 
 const water = get<HTMLButtonElement>('.water');
 water.onclick = () => {
