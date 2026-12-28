@@ -224,6 +224,8 @@ nav a[aria-current]::after {
 .orbits div + div::after { background: var(--surface); border: 1px solid var(--etch); }
 #contact .panel { grid-template-rows: 1fr auto; }
 #contact .copy { padding: 80px min(3vw, 48px); }
+#contact .copy a[href^="mailto:"] { color: var(--accent); white-space: nowrap; }
+#contact .copy a[href^="mailto:"]:hover { text-decoration: underline; }
 #contact .panel::before {
   content: "林";
   z-index: -1;

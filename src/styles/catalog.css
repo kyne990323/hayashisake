@@ -326,6 +326,7 @@
 .specs summary { cursor: pointer; padding-block: 14px; font-size: 15px; }
 #bottle-body .specs dl { margin-top: 0; }
 #bottle-body .specs dd { font-size: 16px; line-height: 1.5; }
+.ask-sake { display: flex; width: fit-content; margin-top: 8px; }
 .source-credit {
   display: inline-block;
   margin-top: 18px;

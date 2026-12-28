@@ -1,0 +1,86 @@
+---
+import Club from '../../layouts/Club.astro';
+import { clubEmail, wechatId, otherContacts } from '../../contact';
+import { contactPath, sections } from '../../sections';
+import '../../styles/contact.css';
+
+const address = new URL(contactPath, Astro.site).href;
+---
+<Club title="Contact | Hayashi Sake Club" page="contact"
+  description="Write to Hayashi Sake Club about a sake, an upcoming tasting or the club.">
+  <div class="correspondence frame">
+    <div class="contact-intro">
+      <h1>Contact <span lang="ja">{sections.contact.ja}</span></h1>
+      <p>Curious about a bottle or the next tasting? Send me a note.</p>
+      <dl>
+        <div>
+          <dt class="label">Email <small lang="ja">メール</small></dt>
+          <dd><a href={'mailto:' + clubEmail}>{clubEmail} <span aria-hidden="true">↗</span></a></dd>
+        </div>
+        <div>
+          <dt class="label">WeChat <small lang="zh-Hans">微信</small></dt>
+          <dd>{wechatId || <span class="contact-pending">Coming soon</span>}</dd>
+        </div>
+        {otherContacts.map(item => (
+          <div>
+            <dt class="label">{item.label}</dt>
+            <dd>{item.href ? <a href={item.href}>{item.value} <span aria-hidden="true">↗</span></a> : item.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <svg class="contact-hills" aria-hidden="true" viewBox="0 0 480 145" fill="none">
+        <circle cx="324" cy="57" r="42" fill="var(--disk)" />
+        {[
+          'M-40 96 Q122 -32 267 88 T544 73',
+          'M-40 120 Q120 143 256 69 T538 35',
+          'M-40 70 C130 23 260 213 519 64'
+        ].map(d => (
+          <g>
+            <path d={d + ' V190 H-40 Z'} fill="var(--paper)" />
+            {Array.from({length: 20}, (_,i) => (
+              <path d={d} transform={'translate(0 ' + i * 4.6 + ')'} stroke="currentColor" stroke-width=".85" />
+            ))}
+          </g>
+        ))}
+      </svg>
+    </div>
+    <section class="letter" aria-labelledby="letter-heading">
+      <div class="letter-heading">
+        <h2 id="letter-heading">Write to me <span lang="ja">お便り</span></h2>
+        <span class="letter-seal" aria-hidden="true" lang="ja">林</span>
+      </div>
+      <form id="inquiry" method="post" action={'https://formsubmit.co/' + clubEmail}>
+        <input type="hidden" name="_url" value={address} />
+        <input type="hidden" name="_subject" value="Hayashi Sake Club inquiry" />
+        <input type="text" name="_honey" autocomplete="off" tabindex="-1" hidden />
+        <div class="letter-pair">
+          <label>Name <small lang="ja">お名前</small>
+            <input type="text" name="name" required maxlength="100" autocomplete="name" />
+          </label>
+          <label>Email <small lang="ja">メールアドレス</small>
+            <input type="email" name="email" required maxlength="254" autocomplete="email" />
+          </label>
+        </div>
+        <label>Subject <small lang="ja">件名</small> <span class="optional">Optional</span>
+          <input type="text" name="subject" id="inquiry-subject" maxlength="150" />
+        </label>
+        <label>Message <small lang="ja">メッセージ</small>
+          <textarea name="message" rows="4" required maxlength="3000"></textarea>
+        </label>
+        <div class="letter-send">
+          <p id="delivery-note"><a href="https://formsubmit.co/documentation" target="_blank" rel="noreferrer">FormSubmit</a> forwards your message by email and keeps a copy for 30 days.</p>
+          <button type="submit" aria-describedby="delivery-note"><span>Send message</span> <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <p class="letter-status" id="inquiry-status" tabindex="-1" hidden>
+          <span></span> <a href={'mailto:' + clubEmail}>{clubEmail}</a>
+        </p>
+      </div>
+      <button type="button" class="link" id="another-inquiry" hidden>Write another message <span aria-hidden="true">→</span></button>
+    </section>
+  </div>
+</Club>
+<script>
+  import '../../scripts/contact';
+</script>

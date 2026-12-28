@@ -1,0 +1,170 @@
+/* The club's contact details and a sheet of correspondence paper. */
+.correspondence {
+  max-width: 1300px;
+  min-height: var(--screen);
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: clamp(46px, 7vw, 125px);
+  align-content: center;
+  padding-block: clamp(36px, 6.25vh, 88px);
+}
+.contact-intro { display: flex; flex-direction: column; padding-top: 10px; }
+.contact-intro h1, .letter h2 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.8vw, 32px);
+  font: 400 clamp(54px, 5.9vw, 88px)/1.08 var(--display);
+  letter-spacing: -.035em;
+}
+.contact-intro h1 span, .letter h2 span {
+  font: clamp(16px, 1.45vw, 22px)/1.4 var(--mincho);
+  color: var(--accent);
+  letter-spacing: .11em;
+  border-left: 1px solid var(--rule);
+  padding-left: 1.15em;
+  white-space: nowrap;
+}
+.contact-intro p {
+  margin-top: clamp(20px, 1.8vw, 34px);
+  max-width: 33ch;
+  font: 400 clamp(23px, 1.98vw, 31px)/1.37 var(--serif);
+  text-wrap: pretty;
+  color: var(--muted);
+}
+.contact-intro dl { margin: clamp(36px, 3.4vw, 56px) 0; }
+.contact-intro dl div { padding-block: 21px; border-top: 1px solid var(--rule); }
+.contact-intro .label { margin-bottom: 10px; }
+.contact-intro .label small { font-size: 15px; }
+.contact-intro dd { margin: 0; font: clamp(24px, 2.08vw, 32px)/1.24 var(--serif); overflow-wrap: anywhere; }
+.contact-intro dd a { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.contact-intro dd a:hover, .contact-intro dd a span { color: var(--accent); }
+.contact-intro dd a span { font: 20px/1 var(--sans); }
+.contact-pending { color: var(--muted); font: 18px/1.4 var(--serif); }
+.contact-hills {
+  display: block;
+  width: 100%;
+  margin-top: auto;
+  color: color-mix(in srgb, var(--etch) 82%, transparent);
+  mask-image: linear-gradient(to bottom, black 75%, transparent);
+}
+
+.letter {
+  --sheet: #fffdf7;
+  background: var(--sheet);
+  padding: clamp(34px, 3.4vw, 55px) clamp(32px, 4vw, 66px);
+  border: 1px solid var(--rule);
+  outline: 1px solid color-mix(in srgb, var(--etch) 40%, transparent);
+  outline-offset: -10px;
+  box-shadow: 0 12px 40px #38241109;
+}
+[data-theme=dark] .letter { --sheet: #0d241f; box-shadow: 0 12px 40px #08171229; }
+.letter-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: clamp(32px, 3vw, 46px); }
+.letter h2 { font-size: clamp(36px, 3.2vw, 48px); gap: 17px; }
+.letter h2 span { font-size: 16px; }
+.letter-seal {
+  width: 44px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  border: 1px solid #ac4126;
+  box-shadow: inset 0 0 0 2px var(--sheet);
+  background: #ac4126;
+  color: #fff2de;
+  font: 30px/1 'Aoyagi Kouzan', var(--mincho);
+  rotate: 4deg;
+}
+.letter form { display: grid; gap: 27px; }
+.letter-pair { display: grid; grid-template-columns: .82fr 1.18fr; gap: 28px; }
+.letter label { display: block; min-width: 0; font: 500 15px/1.4 var(--sans); }
+.letter label small { margin-left: 6px; font: 14px/1.4 var(--mincho); color: var(--accent); letter-spacing: .06em; }
+.letter label .optional { float: right; color: var(--muted); font: 13px/1.62 var(--sans); }
+.letter input, .letter textarea {
+  width: 100%;
+  min-width: 0;
+  display: block;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 31%, transparent);
+  background: transparent;
+  color: var(--ink);
+  font: 17px/1.5 var(--sans);
+}
+.letter textarea { resize: vertical; min-height: 108px; }
+.letter :is(input, textarea):focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 1px 0 var(--accent);
+}
+.letter-send { display: flex; align-items: center; gap: 28px; justify-content: space-between; margin-top: 4px; }
+.letter-send p { max-width: 34ch; font: 13px/1.6 var(--sans); color: var(--muted); }
+.letter-send p a, .letter-status a { text-decoration: underline; text-underline-offset: 3px; }
+.letter-send p a:hover, .letter-status a { color: var(--accent); }
+.letter-send button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 22px;
+  min-height: 51px;
+  font: 500 14px/1 var(--sans);
+  letter-spacing: .025em;
+  background: var(--ink);
+  color: var(--sheet);
+}
+.letter-send button span + span { font-size: 22px; }
+.letter-send button:hover { background: var(--accent); }
+.letter-send button:disabled { opacity: .7; cursor: wait; }
+.letter-status { font-size: 16px; margin-top: 24px; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+.letter-status:focus { outline: none; }
+.letter form[hidden] + div .letter-status { color: var(--ink); font: 26px/1.4 var(--serif); max-width: 27ch; margin-bottom: 26px; }
+@media (max-width: 1100px) {
+  .correspondence { gap: 4.5vw; }
+  .contact-intro h1 { font-size: 5.6vw; gap: 15px; }
+  .contact-intro h1 span { padding-left: 12px; font-size: 15px; }
+  .letter { padding-inline: 32px; }
+  .letter-send { gap: 18px; }
+  .letter-send button { padding: 0 16px; gap: 14px; }
+  .letter-pair { gap: 16px; }
+}
+@media (max-width: 860px) {
+  .correspondence { grid-template-columns: minmax(0, 1fr); max-width: 630px; gap: 28px; padding-block: 32px 48px; }
+  .contact-intro { padding: 0; }
+  .contact-intro h1 { font-size: clamp(42px, 8.4vw, 56px); }
+  .contact-intro p { font: 16px/1.6 var(--sans); max-width: 50ch; margin-top: 12px; }
+  .contact-hills { display: none; }
+  .contact-intro dl { margin: 24px 0 0; }
+  .contact-intro dl div { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-block: 15px; }
+  .contact-intro dl div:last-child { border-bottom: 1px solid var(--rule); }
+  .contact-intro .label { flex: none; margin: 0; }
+  .contact-intro dd { font-size: 20px; }
+  .contact-intro dd a span { font-size: 16px; }
+  .letter { padding: 32px; }
+  .letter-heading { margin-bottom: 28px; }
+  .letter form { gap: 22px; }
+}
+@media (max-width: 560px) {
+  .contact-intro .label { font-size: 11px; gap: 4px; flex-direction: column; align-items: start; }
+  .contact-intro .label small { border: none; padding-left: 0; font-size: 13px; }
+  .letter { padding: 28px 23px; outline-offset: -7px; }
+  .letter-pair { grid-template-columns: minmax(0, 1fr); }
+  .letter h2 { font-size: 30px; gap: 12px; }
+  .letter h2 span { font-size: 14px; padding-left: 12px; }
+  .letter-seal { width: 34px; height: 38px; font-size: 24px; }
+  .letter-send { flex-direction: column; align-items: stretch; }
+  .letter-send p { max-width: none; }
+  .letter form, .letter-pair { gap: 20px; }
+  .letter input { padding: 8px 0; }
+}
+@media (max-width: 380px) {
+  .contact-intro h1 { font-size: 36px; gap: 10px; }
+  .contact-intro h1 span { font-size: 13px; }
+  .contact-intro dd { font-size: 17px; }
+  .contact-intro dd a span { display: none; }
+  .letter { padding-inline: 20px; }
+  .letter h2 { font-size: 26px; gap: 9px; }
+  .letter h2 span { font-size: 13px; padding-left: 8px; }
+}

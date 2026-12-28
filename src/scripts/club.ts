@@ -12,12 +12,14 @@ const seasonButtons = document.querySelectorAll<HTMLButtonElement>('[data-season
 const themeButtons = document.querySelectorAll<HTMLButtonElement>('[data-choice]');
 
 const toggle = get<HTMLButtonElement>('.theme-toggle');
-const links = document.querySelectorAll<HTMLAnchorElement>('a[data-club-link]');
+// Bottle detail links live in templates until a tasting note opens.
+const scopes = [document, ...Array.from(document.querySelectorAll('template'), t => t.content)];
+const links = scopes.flatMap(scope => Array.from(scope.querySelectorAll<HTMLAnchorElement>('a[data-club-link]')));
 function updateLinks() {
   const search = new URLSearchParams(location.search);
   for (const link of links) {
     if (link.getAttribute('href')?.startsWith('#')) continue;
-    const url = new URL(link.href);
+    const url = new URL(link.getAttribute('href')!, location.href);
     for (const key of ['season','theme']) {
       if (search.has(key) || key === 'theme') url.searchParams.set(key, root.dataset[key]!);
       else url.searchParams.delete(key);

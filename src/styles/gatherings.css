@@ -245,7 +245,8 @@
 .g-album .g-controls { justify-content: center; gap: 22px; padding-bottom: 18px; }
 .g-album .g-controls > span { margin: 0; }
 .g-list ol { list-style: none; margin: 26px 0 0; padding: 0; border-bottom: 1px solid var(--rule); }
-.g-list a {
+.ask-tasting { margin-top: 14px; }
+.g-list li a {
   display: grid;
   grid-template-columns: auto minmax(0,1fr) auto;
   gap: 14px;
@@ -254,8 +255,8 @@
   font: 21px/1.2 var(--serif);
   border-top: 1px solid var(--rule);
 }
-.g-list a > span:first-child, .g-list a > span:last-child { color: var(--accent); font: 14px var(--sans); }
-.g-list a:hover { color: var(--accent); }
+.g-list li a > span:first-child, .g-list li a > span:last-child { color: var(--accent); font: 14px var(--sans); }
+.g-list li a:hover { color: var(--accent); }
 .g-list small { display: block; margin-top: 5px; font: 14px/1.4 var(--sans); color: var(--muted); }
 @media (max-width: 980px) {
   .g-feature { grid-template-columns: 43% minmax(0,1fr); gap: 4vw; }
@@ -286,7 +287,7 @@
   .g-album .g-controls { padding-bottom: 14px; }
   .g-album figcaption { padding: 14px 8px 8px; }
   .g-list { padding: 24px var(--pad); border-top: 1px solid var(--rule); }
-  .g-list a { font-size: 19px; }
+  .g-list li a { font-size: 19px; }
   .g-viewer { max-height: 100dvh; width: 100%; }
   .g-archive-title { align-items: baseline; flex-wrap: wrap; gap: 8px; }
   .g-archive-title h2 { font-size: 33px; }

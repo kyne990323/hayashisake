@@ -64,11 +64,17 @@ The [Gatherings page](https://kyne990323.github.io/hayashisake/gatherings/) show
 
 Put approved images in `public/gatherings/`. For a poster, set `poster: { file: 'nara.webp', caption: 'Sake of Nara tasting poster' }`. Use the same fields for each item in a collection’s `photos` array. The first photo is its cover. Omit `file` to keep a placeholder. The build checks image filenames and catalog IDs.
 
+## Contact
+
+The [Contact page](https://kyne990323.github.io/hayashisake/contact/) includes a direct email link and a form. Publish only public details in [src/contact.ts](src/contact.ts). Set `wechatId` to replace the WeChat placeholder. Each entry in `otherContacts` has a label, a value and an optional link. Sake and tasting inquiries prefill an editable subject.
+
+The form posts to [FormSubmit](https://formsubmit.co/). Confirm the first activation email in the club inbox before relying on forwarding. Repeat activation if the destination changes. The visitor's email becomes the reply address. [FormSubmit stores submissions for 30 days](https://formsubmit.co/documentation). The site does not keep its own copy. Do not commit inbox credentials, verification links or messages.
+
 ## Website plan
 
 Dark is the default theme. Each section covers the previous one as you scroll. The navigation tracks the current section. With reduced motion enabled, the site uses a normal scrolling layout without pinning or parallax.
 
-The homepage brings together five sections. Original photos, event dates and the host email are still to come.
+The homepage brings together five sections. Original event photos and dates are still to come.
 
 | Section | Content |
 | --- | --- |
@@ -76,7 +82,7 @@ The homepage brings together five sections. Original photos, event dates and the
 | Sake | English and Japanese bottle names, brewing details, tasting notes and sources |
 | Four Seasons | Seasonal sake styles and bottle artwork on the homepage |
 | Gatherings | Upcoming tasting posters, event details and past tasting albums |
-| Contact | A direct email link for questions about a sake or a gathering |
+| Contact | Direct email, an inquiry form and a space for WeChat |
 
 The design takes cues from fine-dining restaurant websites, with generous spacing, understated typography and original bottle photography.
 

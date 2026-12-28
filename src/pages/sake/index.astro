@@ -1,6 +1,7 @@
 ---
 import Club from '../../layouts/Club.astro';
 import BottlePhoto from '../../components/BottlePhoto.astro';
+import { contactPath } from '../../sections';
 import { readCatalog } from '../../catalog';
 import '../../styles/catalog.css';
 
@@ -112,6 +113,9 @@ const groups = [
                     <div><dt>{en} <small lang="ja">{ja}</small></dt><dd>{value === '非公開' ? 'Undisclosed' : value}</dd></div>)}
                 </dl>
               </details>
+              <a class="link ask-sake" href={contactPath + '?about=' + encodeURIComponent(b.title + ' ' + b.name)} data-club-link>
+                Ask about this sake <span aria-hidden="true">→</span>
+              </a>
               <a class="source-credit" href={b.source} target="_blank" rel="noopener noreferrer">
                 Photo &amp; tasting reference · {b.sourceName} <span aria-hidden="true">↗</span>
               </a>

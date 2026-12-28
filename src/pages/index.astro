@@ -2,7 +2,8 @@
 import Horizon from '../components/Horizon.astro';
 import SakeGallery from '../components/SakeGallery.astro';
 import Club from '../layouts/Club.astro';
-import { sections, sakePath, gatheringsPath } from '../sections';
+import { sections, sakePath, gatheringsPath, contactPath } from '../sections';
+import { clubEmail } from '../contact';
 import { readCatalog } from '../catalog';
 
 const featured = readCatalog().notes[0];
@@ -125,7 +126,8 @@ const featured = readCatalog().notes[0];
         <h2 class="label" id="contact-heading">Contact <small lang="ja">{sections.contact.ja}</small></h2>
         <h3>Get in <em>touch</em></h3>
         <p class="welcome" lang="ja">お酒のこと、集いのこと。<wbr />どうぞお気軽に。</p>
-        <p>Questions about a bottle or a gathering? We’ll share the club email here soon.</p>
+        <p>Questions about a bottle or a gathering? Email me at <a href={'mailto:' + clubEmail}>{clubEmail}</a>.</p>
+        <a class="link" href={contactPath} data-club-link>Send a message <span aria-hidden="true">→</span></a>
       </div>
       <footer class="frame">
         <span>Hayashi Sake Club</span>

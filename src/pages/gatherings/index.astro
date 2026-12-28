@@ -2,7 +2,7 @@
 import Club from '../../layouts/Club.astro';
 import Artwork from '../../components/GatheringArtwork.astro';
 import { readGatherings } from '../../gatherings';
-import { sakePath, sections } from '../../sections';
+import { contactPath, sakePath, sections } from '../../sections';
 import '../../styles/gatherings.css';
 
 const { upcoming, collections } = readGatherings();
@@ -120,6 +120,9 @@ const bottleCount = (n: number) => n === 1 ? '1 sake' : n + ' sakes';
                 </li>
               ))}
             </ol>
+            <a class="link ask-tasting" href={contactPath + '?about=' + encodeURIComponent('Tasting – ' + event.title)} data-club-link>
+              Ask about this tasting <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </dialog>

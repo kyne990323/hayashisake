@@ -9,10 +9,12 @@ export const sections = {
 const homePath = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 export const sakePath = homePath + 'sake/';
 export const gatheringsPath = homePath + 'gatherings/';
-export type Page = 'home' | 'sake' | 'gatherings';
+export const contactPath = homePath + 'contact/';
+export type Page = 'home' | 'sake' | 'gatherings' | 'contact';
 
 export function destination(id: string, page: Page) {
   if (id === 'sake') return sakePath;
   if (id === 'gatherings') return gatheringsPath;
+  if (id === 'contact') return contactPath;
   return (page === 'home' ? '' : homePath) + '#' + id;
 }
