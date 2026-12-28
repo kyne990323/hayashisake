@@ -13,8 +13,9 @@ const steps = all<HTMLButtonElement>('[data-step]');
 const facets = all<HTMLButtonElement>('[data-facet]');
 const layouts = all('[data-layout]');
 const reset = get<HTMLButtonElement>('#reset-filters');
-let region = '';
+let prefecture = '';
 let brand = '';
+let legacyRegion = '';
 let current: HTMLElement | undefined;
 let visible = cards;
 
@@ -23,8 +24,9 @@ const rails = all('.facet').map(group => {
   const rail = group.querySelector<HTMLElement>('.choices')!;
   const items = Array.from(rail.querySelectorAll('button'));
   const [previous, next] = group.querySelectorAll<HTMLButtonElement>('[data-shift]');
-  if (items.length <= 3) group.querySelector<HTMLElement>('.rail-controls')!.hidden = true;
+  const controls = group.querySelector<HTMLElement>('.rail-controls')!;
   function edges() {
+    controls.hidden = rail.scrollWidth <= rail.clientWidth + 1;
     previous.disabled = rail.scrollLeft <= 1;
     next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
   }
@@ -38,7 +40,7 @@ const rails = all('.facet').map(group => {
   }
   for (const button of [previous, next]) {
     button.onclick = () => {
-      if (items.length <= 3) return;
+      if (items.length < 2) return;
       const stride = items[1].offsetLeft - items[0].offsetLeft;
       move(Math.round(rail.scrollLeft / stride) + Number(button.dataset.shift));
     };
@@ -94,7 +96,8 @@ const rails = all('.facet').map(group => {
 function syncAddress() {
   const url = new URL(location.href);
   const state = {
-    region, brand,
+    prefecture, brand,
+    region: legacyRegion,
     view: shelf.dataset.view === 'list' ? 'list' : '',
     bottle: current?.dataset.bottle,
   };
@@ -107,14 +110,14 @@ function syncAddress() {
 
 function render() {
   const words = fold(search.value).split(' ');
-  reset.hidden = !(region || brand || search.value);
+  reset.hidden = !(prefecture || brand || search.value);
   for (const button of facets) {
-    const selected = button.dataset.facet === 'brand' ? brand : region;
+    const selected = button.dataset.facet === 'brand' ? brand : prefecture;
     button.setAttribute('aria-pressed', String(button.dataset.value === selected));
   }
   for (const btn of layouts) btn.setAttribute('aria-pressed', String(btn.dataset.layout === shelf.dataset.view));
   visible = cards.filter((card, i) => {
-    card.hidden = !!((region && card.dataset.area !== region) || (brand && card.dataset.brand !== brand)
+    card.hidden = !!((prefecture && card.dataset.prefecture !== prefecture) || (brand && card.dataset.brand !== brand)
       || !words.every(word => keywords[i].includes(word)));
     return !card.hidden;
   });
@@ -125,22 +128,23 @@ function render() {
 
 facets.forEach(button => button.onclick = () => {
   const value = button.dataset.value!;
-  if (button.dataset.facet === 'region') {
-    region = region === value ? '' : value;
+  if (legacyRegion) search.value = legacyRegion = '';
+  if (button.dataset.facet === 'prefecture') {
+    prefecture = prefecture === value ? '' : value;
     brand = '';
   } else {
     brand = brand === value ? '' : value;
-    if (region !== button.dataset.area) region = '';
+    if (prefecture !== button.dataset.prefecture) prefecture = '';
   }
   render();
 });
-search.oninput = render;
+search.oninput = () => { legacyRegion = ''; render(); };
 layouts.forEach(btn => btn.onclick = () => {
   shelf.dataset.view = btn.dataset.layout;
   render();
 });
 reset.onclick = get('#clear-sake').onclick = event => {
-  search.value = region = brand = '';
+  search.value = legacyRegion = prefecture = brand = '';
   render();
   rails.forEach(rail => rail.reveal());
   if (event.detail === 0) search.focus({ preventScroll: true });
@@ -177,8 +181,14 @@ dialog.addEventListener('close', () => {
 
 function restore() {
   const params = new URLSearchParams(location.search);
-  region = cards.find(c => c.dataset.area === params.get('region'))?.dataset.area ?? '';
-  brand = cards.find(c => c.dataset.brand === params.get('brand') && (!region || c.dataset.area === region))?.dataset.brand ?? '';
+  // Older links used the broader Japanese region. Keep them usable via the search field.
+  const area = params.get('region');
+  const selected = params.get('prefecture') ?? area;
+  prefecture = cards.find(c => c.dataset.prefecture === selected)?.dataset.prefecture ?? '';
+  if (legacyRegion) search.value = '';
+  legacyRegion = cards.find(c => !prefecture && c.dataset.area === area)?.dataset.area ?? '';
+  if (legacyRegion) search.value = legacyRegion;
+  brand = cards.find(c => c.dataset.brand === params.get('brand') && (!prefecture || c.dataset.prefecture === prefecture))?.dataset.brand ?? '';
   shelf.dataset.view = params.get('view') === 'list' ? 'list' : 'grid';
   current = undefined;
   render();

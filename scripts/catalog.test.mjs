@@ -26,6 +26,28 @@ test('every listed sake has a valid photo, brand and region', () => {
   assert.deepEqual(new Set(bottles.map(b => b.area.id)), new Set(regions.map(r => r.id)));
 });
 
+test('prefecture choices use the official name order and follow the listed bottles', t => {
+  const { file } = fixture(t);
+  const db = new DatabaseSync(file);
+  try {
+    const names = db.prepare('SELECT id, name, name_ja AS ja FROM prefectures ORDER BY position').all();
+    assert.equal(names.length, 47);
+    assert.deepEqual(names.slice(14, 16).map(p => [p.name, p.ja]), [['Niigata','新潟'], ['Toyama','富山']]);
+    const { bottles, prefectures } = readCatalog(file);
+    const ids = new Set(bottles.map(b => b.maker.prefectureId));
+    assert.deepEqual(prefectures.map(p => p.id), names.map(p => p.id).filter(id => ids.has(id)));
+    const update = db.prepare('UPDATE brands SET prefecture=?, prefecture_ja=? WHERE id=?');
+    update.run('Toyama', '富山県', bottles[0].brand);
+    const revised = readCatalog(file);
+    assert.ok(revised.prefectures.some(p => p.id === 'toyama'));
+    assert.equal(revised.bottles[0].maker.prefectureId, 'toyama');
+    update.run('Toyama', '新潟県', bottles[0].brand);
+    assert.throws(() => readCatalog(file), /prefecture names/);
+  } finally {
+    db.close();
+  }
+});
+
 test('each selectable brand has a distinct sourced logo, separate from product art', t => {
   const { file } = fixture(t);
   const { brands, bottles } = readCatalog(file);

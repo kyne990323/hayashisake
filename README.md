@@ -7,7 +7,7 @@ Use the sun or moon in the [club header](https://kyne990323.github.io/hayashisak
 
 ## Interactive preview
 
-Open the [Sake collection](https://kyne990323.github.io/hayashisake/sake/) to explore 20 Japanese sake listings from [Kagataya](https://www.kagataya.net/shopbrand/sake/). Search English or Japanese names, breweries, rice or tasting notes, then switch between grid and list views. The quick view follows the filtered order with left and right arrow keys. Its shareable URL keeps the selected filters and bottle.
+Open the [Sake collection](https://kyne990323.github.io/hayashisake/sake/) to explore 20 Japanese sake listings from [Kagataya](https://www.kagataya.net/shopbrand/sake/). Choose a prefecture or brand using the two scrollable rows. Search English or Japanese names, breweries, rice or tasting notes, then switch between grid and list views. The quick view follows the filtered order with left and right arrow keys. Its shareable URL keeps the selected filters and bottle.
 
 The homepage links directly to the featured bottle. Bookmarks for the old tasting guides open the corresponding bottle in the collection.
 
@@ -26,9 +26,15 @@ npm run build
 
 The command can edit `name`, `name_ja`, `style`, `tasting_note`, `description`, `pairing` and `pairing_ja`. For adding bottles or changing relationships, open `data/sake.sqlite` with a SQLite editor and enable foreign keys.
 
-- Each `sakes` row is one label, edition and format. Keep the ID stable for shared links. Set `catalog_position` to a positive number to list the bottle. Use `NULL` to hide it. The brand and region determine the filter labels. Each brand needs its own logo URL in `brands.label_photo` and a reference page in `brands.label_source`.
+- Each `sakes` row is one label, edition and format. Keep the ID stable for shared links. Set `catalog_position` to a positive number to list the bottle. Use `NULL` to hide it. The brand and its prefecture determine the filter labels. Each brand needs its own logo URL in `brands.label_photo` and a reference page in `brands.label_source`.
 - `sources` holds the exact Kagataya product number, original Japanese listing title, canonical URL, full photograph URL and verification metadata. `specifications` records technical values in the source language with ranges, blends and disclosure status preserved. Missing measurements are null. The `products` view joins the records for review.
 - The first listed bottle by position in `tasting_guides` supplies the homepage feature and its two short tasting phrases. Keep at least one of these bottles in the catalog.
+
+## Prefecture names and lettering
+
+The `prefectures` table follows the 47 Japanese and English names in the [National Diet Library directory](https://ndlsearch.ndl.go.jp/en/rnavi/politics/440739). A prefecture appears when its first bottle is listed. For a new brand use the directory spelling in `brands.prefecture` and the full Japanese name in `brands.prefecture_ja`, for example Toyama and 富山県. The catalog link for [Niigata](https://kyne990323.github.io/hayashisake/sake/?prefecture=niigata) shows how the filter is shared.
+
+For the vertical lettering the browser uses Kōzan Aoyagi’s original [青柳衡山フォントT](https://opentype.jp/aoyagikouzanfontt), version 2.02. The file in `src/fonts/` is the unmodified OpenType asset from [Musashi System’s distribution](https://opentype.jp/bin/AoyagiKouzanTOTF.zip). It contains the brushwork for all 47 names. Each name remains Japanese text on the page.
 
 ## Catalog photography and verification
 

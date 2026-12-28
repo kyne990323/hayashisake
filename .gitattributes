@@ -5,3 +5,4 @@
 *.ts text eol=lf
 *.yml text eol=lf
 *.sqlite binary
+*.otf binary

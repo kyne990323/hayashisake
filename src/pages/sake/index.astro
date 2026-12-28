@@ -4,7 +4,7 @@ import BottlePhoto from '../../components/BottlePhoto.astro';
 import { readCatalog } from '../../catalog';
 import '../../styles/catalog.css';
 
-const { bottles, brands, regions } = readCatalog();
+const { bottles, brands, prefectures } = readCatalog();
 const measurements = (b: typeof bottles[number]) => [
   ['Source style', 'タイプ', b.sourceStyle],
   ['Rice', '原料米', b.rice],
@@ -18,16 +18,16 @@ const measurements = (b: typeof bottles[number]) => [
   ['Taste', '味わい', b.chart],
 ].filter(row => row[2]);
 const groups = [
-  { key: 'region', label: 'Region', ja: '産地', items: regions.map(r => ({ id: r.id, name: r.en, ja: r.ja, region: r.id, photo: null })) },
+  { key: 'prefecture', label: 'Prefecture', ja: '産地', items: prefectures.map(p => ({ ...p, prefectureId: p.id, photo: null })) },
   { key: 'brand', label: 'Brand', ja: '銘柄', items: brands },
 ];
 ---
 <Club title="Sake Collection | Hayashi Sake Club" onSake
-  description="Browse Japanese sake by region or brand, with tasting notes and brewing details from Kagataya.">
+  description="Browse Japanese sake by prefecture or brand, with tasting notes and brewing details from Kagataya.">
   <div class="catalog frame">
     <div class="catalog-intro">
       <h1>Sake <em>collection</em></h1>
-      <p class="catalog-deck">Explore Japanese sake by region and brand. Photography and tasting references from Kagataya.</p>
+      <p class="catalog-deck">Explore Japanese sake by prefecture and brand. Photography and tasting references from Kagataya.</p>
     </div>
     <div id="selection" class="filters">
       {groups.map(({key, label, ja, items}) => (
@@ -41,16 +41,16 @@ const groups = [
           </div>
           <div class="choices" id={key + '-choices'} role="group" aria-label={label} tabindex="-1">
             {items.map(item => (
-              <button data-facet={key} data-value={item.id} data-area={item.region} aria-pressed="false"
-                aria-label={key === 'region' ? item.ja + ' · ' + item.name : item.name + ' · ' + item.ja}>
+              <button data-facet={key} data-value={item.id} data-prefecture={item.prefectureId} aria-pressed="false"
+                aria-label={item.name + ' · ' + item.ja}>
                 {item.photo ? (
-                  <>
-                    <span class="brand-art" data-mark={item.id}>
-                      <img src={item.photo} alt={item.ja} loading="lazy" draggable="false" />
-                    </span>
-                    <span class="brand-name">{item.name}</span>
-                  </>
-                ) : <span lang="ja">{item.ja}</span>}
+                  <span class="brand-art" data-mark={item.id}>
+                    <img src={item.photo} alt={item.ja} loading="lazy" draggable="false" />
+                  </span>
+                ) : (
+                  <span class:list={['prefecture-art', {long: item.ja.length > 2}]} lang="ja">{item.ja}</span>
+                )}
+                <span class="choice-name">{item.name}</span>
               </button>
             ))}
           </div>
@@ -79,7 +79,7 @@ const groups = [
     </div>
     <div class="sake-shelf" data-view="grid">
       {bottles.map((b, i) => (
-        <article class="bottle-card" data-bottle={b.id} data-area={b.area.id} data-brand={b.brand}
+        <article class="bottle-card" data-bottle={b.id} data-area={b.area.id} data-prefecture={b.maker.prefectureId} data-brand={b.brand}
           data-keywords={[b.area.en, b.area.ja, b.maker.brewery, b.maker.breweryJa, b.maker.place,
             b.type, b.rice, b.code, b.sourceLabel, b.pairing, b.dish, b.detail].join(' ')}>
           <BottlePhoto bottle={b} eager={i < 4} />

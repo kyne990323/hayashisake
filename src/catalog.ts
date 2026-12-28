@@ -3,9 +3,10 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 type Region = { id: string; en: string; ja: string };
+type Prefecture = { id: string; name: string; ja: string };
 type Brand = {
   id: string; name: string; ja: string; brewery: string;
-  region: string; prefecture: string; place: string; photo: string; breweryJa: string; logoSource: string;
+  region: string; prefectureId: string; prefecture: string; place: string; photo: string; breweryJa: string; logoSource: string;
 };
 type Bottle = {
   id: string; brand: string; name: string; ja: string; edition: string;
@@ -48,9 +49,12 @@ export function readCatalog(file = 'data/sake.sqlite') {
       SELECT id, name AS en, name_ja AS ja FROM regions
       ORDER BY position
     `).all() as Region[];
+    const prefectures = db.prepare(`
+      SELECT id, name, name_ja AS ja FROM prefectures ORDER BY position
+    `).all() as Prefecture[];
     const brands = db.prepare(`
       SELECT b.id, b.name, b.name_ja AS ja, b.brewery, b.brewery_ja AS breweryJa, b.prefecture,
-             b.prefecture_ja AS place, b.region_id AS region,
+             b.prefecture_ja AS place, lower(b.prefecture) AS prefectureId, b.region_id AS region,
              b.label_photo AS photo, b.label_source AS logoSource
       FROM brands b JOIN sakes s ON s.brand_id = b.id
       WHERE s.catalog_position IS NOT NULL
@@ -68,6 +72,11 @@ export function readCatalog(file = 'data/sake.sqlite') {
       WHERE s.catalog_position IS NOT NULL ORDER BY s.catalog_position
     `).all() as Bottle[];
     for (const brand of brands) {
+      const origin = prefectures.find(p => p.name === brand.prefecture);
+      const shortName = brand.place === '北海道' ? brand.place : brand.place.replace(/[都府県]$/, '');
+      if (!origin || origin.ja !== shortName) {
+        throw new Error('Check the English and Japanese prefecture names for ' + brand.id);
+      }
       if (!brand.photo?.startsWith('https://') || !brand.logoSource?.startsWith('https://') ||
           rows.some(b => b.photo === brand.photo)) {
         throw new Error('Missing or invalid brand mark for ' + brand.id);
@@ -102,7 +111,8 @@ export function readCatalog(file = 'data/sake.sqlite') {
     `).all() as Feature[];
     if (!notes.length) throw new Error('The homepage needs a featured bottle from the catalog.');
     const areas = regions.filter(r => brands.some(b => b.region === r.id));
-    return { regions: areas, brands, bottles, notes };
+    const listed = prefectures.filter(p => brands.some(b => b.prefectureId === p.id));
+    return { regions: areas, prefectures: listed, brands, bottles, notes };
   } finally {
     db.close();
   }
