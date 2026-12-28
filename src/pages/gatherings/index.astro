@@ -1,0 +1,131 @@
+---
+import Club from '../../layouts/Club.astro';
+import Artwork from '../../components/GatheringArtwork.astro';
+import { readGatherings } from '../../gatherings';
+import { sakePath, sections } from '../../sections';
+import '../../styles/gatherings.css';
+
+const { upcoming, collections } = readGatherings();
+const number = (n: number) => String(n).padStart(2, '0');
+const samplesOnly = collections.length > 0 && collections.every(c => c.preview);
+const bottleCount = (n: number) => n === 1 ? '1 sake' : n + ' sakes';
+---
+<Club title="Gatherings | Hayashi Sake Club" page="gatherings"
+  description="Explore upcoming not-for-profit sake tastings and browse the club’s past tasting collections.">
+  <div class="gatherings frame">
+    <div class="g-heading">
+      <h1>Gatherings <span lang="ja">{sections.gatherings.ja}</span></h1>
+      <a class="link" href="#past">Past tastings <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+
+    <section class="g-upcoming" aria-labelledby="upcoming-heading">
+      <div class="g-program">
+        <h2 class="label" id="upcoming-heading">Upcoming tastings <small lang="ja">今後の予定</small></h2>
+        {upcoming.length > 1 && (
+          <div class="g-controls" role="group" aria-label="Browse upcoming tastings">
+            <span aria-live="polite"><span data-counter>01</span> / {number(upcoming.length)}</span>
+            <button class="circle" data-turn="-1" aria-label="Previous tasting">←</button>
+            <button class="circle" data-turn="1" aria-label="Next tasting">→</button>
+          </div>
+        )}
+      </div>
+      <div class="g-features" aria-live="polite">
+        {upcoming.map((event, i) => (
+          <article class="g-feature" id={event.id} hidden={i > 0}>
+            <button class="g-open-poster" data-open={event.id} aria-label={'View poster for ' + event.title}
+              aria-haspopup="dialog" aria-controls={'g-' + event.id}>
+              <Artwork image={event.poster} ja={event.ja} palette={event.palette} poster eager={i === 0} />
+            </button>
+            <div class="g-details">
+              <h3>{event.title}</h3>
+              <p class="g-japanese" lang="ja">{event.ja}{event.preview && <small lang="en">Sample tasting</small>}</p>
+              <p class="g-summary">{event.description}</p>
+              <dl>
+                <div><dt>Date &amp; time</dt><dd>{event.date ?? 'To be announced'}</dd></div>
+                <div><dt>Venue</dt><dd>{event.venue ?? 'To be confirmed'}</dd></div>
+                <div><dt>Format</dt><dd>Not-for-profit tasting</dd></div>
+              </dl>
+              <button class="link" data-open={event.id} aria-haspopup="dialog" aria-controls={'g-' + event.id}>
+                View tasting lineup <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        ))}
+        {!upcoming.length && <p>Our next tasting date will be announced here.</p>}
+      </div>
+    </section>
+
+    <section id="past" aria-labelledby="past-heading">
+      <div class="g-archive-title">
+        <h2 id="past-heading">Past tastings <span lang="ja">これまでの集い</span></h2>
+        {samplesOnly && <p>Sample collections</p>}
+      </div>
+      <div class="g-grid">
+        {collections.map(event => (
+          <button class="g-collection" data-open={event.id} aria-controls={'g-' + event.id} aria-haspopup="dialog">
+            <Artwork image={event.photos[0]} ja={event.ja} palette={event.palette} />
+            <span class="g-caption">{event.title} <span aria-hidden="true">↗</span></span>
+            <span class="g-index">
+              {event.preview && !samplesOnly && 'Sample · '}{event.date && <>{event.date} · </>}{bottleCount(event.lineup.length)} · {event.photos.length} {event.photos.length === 1 ? 'photo' : 'photos'}
+            </span>
+          </button>
+        ))}
+        {!collections.length && <p>Our tasting collections will appear here.</p>}
+      </div>
+    </section>
+    <footer>
+      <a class="link" href={sakePath} data-club-link>Sake Collection <span aria-hidden="true">→</span></a>
+      <a class="link" href="#top">Back to top <span class="arrow" aria-hidden="true"></span></a>
+    </footer>
+  </div>
+
+  <Fragment slot="dialogs">
+    {[...upcoming, ...collections].map(event => (
+      <dialog id={'g-' + event.id} class="folio g-viewer" aria-labelledby={'name-' + event.id}>
+        <div class="dialog-bar">
+          <span class="signature">{event.preview ? 'Sample lineup' : 'Tasting lineup'} <small lang="ja">お酒の一覧</small></span>
+          <button class="circle close" aria-label="Close tasting" data-close autofocus>×</button>
+        </div>
+        <div class="g-spread">
+          <div class="g-album">
+            <div aria-live="polite">
+              {event.images.map((image, i) => (
+                <figure hidden={i > 0}>
+                  <Artwork image={image} ja={event.ja} palette={event.palette} poster={'poster' in event} number={i+1} />
+                  {'photos' in event && <figcaption>{image.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+            {event.images.length > 1 && (
+              <div class="g-controls" role="group" aria-label="Browse tasting photos">
+                <button class="circle" data-turn="-1" aria-label="Previous photo">←</button>
+                <span><span data-counter>01</span> / {number(event.images.length)}</span>
+                <button class="circle" data-turn="1" aria-label="Next photo">→</button>
+              </div>
+            )}
+          </div>
+          <div class="g-list">
+            <h2 id={'name-' + event.id}>{event.title}</h2>
+            <p class="g-japanese" lang="ja">{event.ja}</p>
+            <p class="g-summary">{event.description}</p>
+            {(event.date || event.venue) && <p class="g-summary">{[event.date, event.venue].filter(Boolean).join(' · ')}</p>}
+            <ol>
+              {event.lineup.map((bottle, i) => (
+                <li>
+                  <a href={sakePath + '?bottle=' + bottle.id} data-club-link>
+                    <span aria-hidden="true">{number(i+1)}</span>
+                    <span>{bottle.title} {bottle.name}<small>{bottle.maker.prefecture} · {bottle.type}</small></span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </dialog>
+    ))}
+  </Fragment>
+</Club>
+<script>
+  import '../../scripts/gatherings';
+</script>

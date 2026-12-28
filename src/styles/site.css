@@ -1,3 +1,11 @@
+/* Unmodified brush lettering by Kōzan Aoyagi, published by Musashi System. */
+@font-face {
+  font-family: 'Aoyagi Kouzan';
+  src: url('../fonts/AoyagiKouzanTOTF.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* Theme tokens */
 :root {
   color-scheme: light;

@@ -1,0 +1,36 @@
+---
+import type { GatheringImage } from '../gatherings';
+import { gatheringsPath } from '../sections';
+
+interface Props {
+  image: GatheringImage;
+  ja: string;
+  palette: string;
+  poster?: boolean;
+  number?: number;
+  eager?: boolean;
+}
+const { image, ja, palette, poster = false, number, eager = false } = Astro.props;
+const offset = palette === 'saffron' ? 1 : palette === 'cedar' ? 2 : 0;
+const frame = (offset + (number ?? 1) - 1) % 3;
+const length = Math.max(1, Array.from(ja).length);
+---
+<span class:list={['g-art', poster ? 'g-poster' : 'g-photo']} data-tone={palette} data-frame={frame} style={{ '--letters': length }}>
+  {image.file ? (
+    <img src={gatheringsPath + image.file} alt={image.caption} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+  ) : poster ? (
+    <span class="g-paper" role="img" aria-label="Tasting poster placeholder">
+      <span class="g-imprint">Hayashi Sake Club</span>
+      <span class="g-sun"></span>
+      <span class="g-brush" lang="ja">{ja}</span>
+      <span class="g-stamp" lang="ja">林</span>
+      <span class="g-contours"></span>
+      <span class="g-proof">Poster preview</span>
+    </span>
+  ) : (
+    <span class="g-mount" role="img" aria-label={'Photo placeholder for ' + image.caption}>
+      <span class="g-brush" lang="ja">{ja}</span>
+      <span class="g-proof">{number ? 'Photo ' + String(number).padStart(2, '0') : 'Photo placeholder'}</span>
+    </span>
+  )}
+</span>

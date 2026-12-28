@@ -1,6 +1,6 @@
 ---
-import { sections, destination } from '../sections';
-const { onSake } = Astro.props as { onSake: boolean };
+import { sections, destination, type Page } from '../sections';
+const { page } = Astro.props as { page: Page };
 const destinations = { top: { en: 'Home', ja: 'はじめに' }, ...sections };
 const themes = { Dark: 'ダーク', Bright: 'ライト' };
 ---
@@ -12,7 +12,7 @@ const themes = { Dark: 'ダーク', Bright: 'ライト' };
   <div class="options-body">
     <div class="destinations">
       {Object.entries(destinations).map(([id, { en, ja }]) => (
-        <a href={destination(id, onSake)} data-club-link>{en}<small lang="ja">{ja}</small></a>
+        <a href={destination(id, page)} aria-current={id === page ? 'page' : undefined} data-club-link>{en}<small lang="ja">{ja}</small></a>
       ))}
     </div>
     <div>

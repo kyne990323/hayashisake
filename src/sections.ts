@@ -8,8 +8,11 @@ export const sections = {
 
 const homePath = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 export const sakePath = homePath + 'sake/';
+export const gatheringsPath = homePath + 'gatherings/';
+export type Page = 'home' | 'sake' | 'gatherings';
 
-export function destination(id: string, onSake: boolean) {
+export function destination(id: string, page: Page) {
   if (id === 'sake') return sakePath;
-  return (onSake ? homePath : '') + '#' + id;
+  if (id === 'gatherings') return gatheringsPath;
+  return (page === 'home' ? '' : homePath) + '#' + id;
 }

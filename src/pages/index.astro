@@ -2,7 +2,7 @@
 import Horizon from '../components/Horizon.astro';
 import SakeGallery from '../components/SakeGallery.astro';
 import Club from '../layouts/Club.astro';
-import { sections, sakePath } from '../sections';
+import { sections, sakePath, gatheringsPath } from '../sections';
 import { readCatalog } from '../catalog';
 
 const featured = readCatalog().notes[0];
@@ -103,8 +103,8 @@ const featured = readCatalog().notes[0];
         </div>
         <div class="copy">
           <h2 class="label" id="gatherings-heading">Gatherings <small lang="ja">{sections.gatherings.ja}</small></h2>
-          <h3>Next <em>tasting</em></h3>
-          <p>We’ll post the next date and how to join here.</p>
+          <h3>Sake <em>together</em></h3>
+          <p>Our tastings are small and not-for-profit. We open a few bottles and compare what we taste.</p>
           <details class="ritual">
             <summary>What to expect</summary>
             <ol>
@@ -113,7 +113,7 @@ const featured = readCatalog().notes[0];
               <li><em>Compare</em> Share what changed.</li>
             </ol>
           </details>
-          <a class="link" href="#contact">Contact <span class="arrow" aria-hidden="true"></span></a>
+          <a class="link" href={gatheringsPath} data-club-link>Explore gatherings <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>

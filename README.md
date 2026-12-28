@@ -51,12 +51,18 @@ Close the database editor and run the tests and build before committing. Pushing
 ## Homepage
 
 - Drag across the sky or select Spring, Summer, Autumn or Winter. The Four Seasons section follows the same selection. Swipe or use the arrows to browse Haruzake (はるざけ), Natsuzake (なつざけ), Hiyaoroshi (ひやおろし) and Shiboritate (しぼりたて). [Try the winter sake](https://kyne990323.github.io/hayashisake/?season=winter#gallery).
-- Tap the water in About to create ripples. Open Gatherings for a three-step introduction.
+- Tap the water in About to create ripples. Choose Explore gatherings to see the tasting program.
 - Use the header menu to turn off parallax, drifting scenery and overlapping sections. The device’s reduced motion setting takes priority.
 
 The season controls show 春, 夏, 秋 and 冬 with English names. The seasonal bottles retain the sake styles in vertical hiragana. The landscape, seasonal bottles and tasting slip use inline SVG and CSS.
 
 Style descriptions draw on the Japan Sake and Shochu Makers Association’s [label guide](https://japansake.or.jp/sake/en/basic/how-to-read-sake-bottle-labels/), [glossary](https://japansake.or.jp/sake/en/basic/glossary/) and [seasonal sake guide](https://japansake.or.jp/sake/en/topic/quick-guides/hiyaoroshi-enjoy-the-aroma-and-taste-of-autumn/).
+
+## Gatherings
+
+The [Gatherings page](https://kyne990323.github.io/hayashisake/gatherings/) shows sample tastings with typographic placeholders. Edit `upcoming` and `collections` in [src/gatherings.ts](src/gatherings.ts) to replace the examples. Each tasting has a unique ID and a list of `sakeIds` linking to the catalog. Add the public date, time and venue in `date` and `venue`, and set `preview` to false when the listing is confirmed.
+
+Put approved images in `public/gatherings/`. For a poster, set `poster: { file: 'nara.webp', caption: 'Sake of Nara tasting poster' }`. Use the same fields for each item in a collection’s `photos` array. The first photo is its cover. Omit `file` to keep a placeholder. The build checks image filenames and catalog IDs.
 
 ## Website plan
 
@@ -69,7 +75,7 @@ The homepage brings together five sections. Original photos, event dates and the
 | About | The host, the club and what to expect at a tasting |
 | Sake | English and Japanese bottle names, brewing details, tasting notes and sources |
 | Four Seasons | Seasonal sake styles and bottle artwork on the homepage |
-| Gatherings | Upcoming dates, themes and recaps of past events |
+| Gatherings | Upcoming tasting posters, event details and past tasting albums |
 | Contact | A direct email link for questions about a sake or a gathering |
 
 The design takes cues from fine-dining restaurant websites, with generous spacing, understated typography and original bottle photography.

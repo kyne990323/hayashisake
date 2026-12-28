@@ -1,6 +1,6 @@
 ---
 import Menu from '../components/Menu.astro';
-import { sections, destination } from '../sections';
+import { sections, destination, type Page } from '../sections';
 import '../styles/site.css';
 import '../styles/scroll.css';
 import '../styles/experience.css';
@@ -9,12 +9,12 @@ import '../styles/folio.css';
 interface Props {
   title?: string;
   description?: string;
-  onSake?: boolean;
+  page?: Page;
 }
 const {
   title = 'Hayashi Sake Club',
   description = 'Explore Japanese sake styles, tasting notes and small gatherings around a shared table.',
-  onSake = false,
+  page = 'home',
 } = Astro.props;
 ---
 <!doctype html>
@@ -50,14 +50,14 @@ const {
     <a href="#main" class="skip">Skip to content</a>
     <header>
       <div class="frame masthead">
-        <a class="wordmark" href={destination('top', onSake)} data-club-link aria-label="Hayashi Sake Club home">
+        <a class="wordmark" href={destination('top', page)} data-club-link aria-label="Hayashi Sake Club home">
           <span class="seal" lang="ja" aria-hidden="true">林</span>
           <span>Hayashi<small>Sake Club</small></span>
         </a>
         <nav id="navigation" aria-label="Club sections">
           {Object.entries(sections).map(([id, { en, ja }]) => (
-            <a href={destination(id, onSake)} class="nav-title" data-club-link data-section={id}
-              aria-current={onSake && id === 'sake' ? 'page' : undefined}>{en}<small lang="ja">{ja}</small></a>
+            <a href={destination(id, page)} class="nav-title" data-club-link data-section={id}
+              aria-current={id === page ? 'page' : undefined}>{en}<small lang="ja">{ja}</small></a>
           ))}
         </nav>
         <div class="tools">
@@ -81,7 +81,7 @@ const {
       <slot />
     </main>
     <slot name="dialogs" />
-    <Menu onSake={onSake} />
+    <Menu page={page} />
     <script>
       import '../scripts/club';
     </script>
