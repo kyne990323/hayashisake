@@ -1,0 +1,43 @@
+---
+import { clubEmail, inquirySubject } from '../contact';
+
+interface Props { arrow?: boolean }
+const { arrow } = Astro.props;
+const mailto = 'mailto:' + clubEmail + '?subject=' + encodeURIComponent(inquirySubject);
+const gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(clubEmail) + '&su=' + encodeURIComponent(inquirySubject);
+---
+<span data-club-email>
+  <a href={mailto}>{clubEmail}{arrow && <span aria-hidden="true">↗</span>}</a>
+  <a class="gmail-compose" hidden href={gmail} target="_blank" rel="noopener noreferrer">Open in Gmail ↗</a>
+</span>
+
+<script>
+  // A browser with no mail handler can silently ignore mailto links. Leave
+  // webmail as an explicit alternative without opening a second draft.
+  document.querySelectorAll('[data-club-email]').forEach(group => {
+    const mail = group.querySelector<HTMLAnchorElement>('a[href^="mailto:"]')!;
+    const gmail = group.querySelector<HTMLAnchorElement>('.gmail-compose')!;
+    const defaultSubject = new URL(mail.href).searchParams.get('subject')!;
+    for (const link of [mail, gmail]) {
+      link.addEventListener('click', () => {
+        const subject = document.querySelector<HTMLInputElement>('#inquiry-subject')?.value.trim() || defaultSubject;
+        const url = new URL(link.href);
+        url.searchParams.set(link === mail ? 'subject' : 'su', subject);
+        link.href = url.href.replaceAll('+', '%20');
+        gmail.hidden = false;
+      });
+    }
+  });
+</script>
+
+<style>
+  .gmail-compose {
+    display: inline-block;
+    margin-left: .6em;
+    color: var(--accent);
+    font: 14px/1.6 var(--sans);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+</style>

@@ -37,9 +37,11 @@
 .contact-intro .label { margin-bottom: 10px; }
 .contact-intro .label small { font-size: 15px; }
 .contact-intro dd { margin: 0; font: clamp(24px, 2.08vw, 32px)/1.24 var(--serif); overflow-wrap: anywhere; }
-.contact-intro dd a { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.contact-intro [data-club-email] { display: block; }
+.contact-intro dd a:not(.gmail-compose) { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .contact-intro dd a:hover, .contact-intro dd a span { color: var(--accent); }
 .contact-intro dd a span { font: 20px/1 var(--sans); }
+.contact-intro dd .gmail-compose { display: block; width: fit-content; margin: 6px 0 0 auto; }
 .contact-pending { color: var(--muted); font: 18px/1.4 var(--serif); }
 .contact-hills {
   display: block;
@@ -99,6 +101,24 @@
   box-shadow: 0 1px 0 var(--accent);
 }
 .letter-send { display: flex; align-items: center; gap: 28px; justify-content: space-between; margin-top: 4px; }
+.letter-privacy { margin: 0; }
+.letter-privacy summary {
+  width: fit-content;
+  gap: 9px;
+  padding: 10px 0;
+  border: none;
+  font: 14px/1.5 var(--sans);
+  color: var(--muted);
+}
+.letter-privacy summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+.letter-privacy[open] summary::after { transform: translateY(2px) rotate(225deg); }
 .letter-send p { max-width: 34ch; font: 13px/1.6 var(--sans); color: var(--muted); }
 .letter-send p a, .letter-status a { text-decoration: underline; text-underline-offset: 3px; }
 .letter-send p a:hover, .letter-status a { color: var(--accent); }
@@ -154,7 +174,7 @@
   .letter h2 { font-size: 30px; gap: 12px; }
   .letter h2 span { font-size: 14px; padding-left: 12px; }
   .letter-seal { width: 34px; height: 38px; font-size: 24px; }
-  .letter-send { flex-direction: column; align-items: stretch; }
+  .letter-send { flex-direction: column; align-items: stretch; gap: 9px; margin-top: -8px; }
   .letter-send p { max-width: none; }
   .letter form, .letter-pair { gap: 20px; }
   .letter input { padding: 8px 0; }

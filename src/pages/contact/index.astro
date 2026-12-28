@@ -1,6 +1,7 @@
 ---
 import Club from '../../layouts/Club.astro';
-import { clubEmail, wechatId, otherContacts } from '../../contact';
+import EmailLink from '../../components/EmailLink.astro';
+import { clubEmail, inquirySubject, wechatId, otherContacts } from '../../contact';
 import { contactPath, sections } from '../../sections';
 import '../../styles/contact.css';
 
@@ -15,7 +16,7 @@ const address = new URL(contactPath, Astro.site).href;
       <dl>
         <div>
           <dt class="label">Email <small lang="ja">メール</small></dt>
-          <dd><a href={'mailto:' + clubEmail}>{clubEmail} <span aria-hidden="true">↗</span></a></dd>
+          <dd><EmailLink arrow /></dd>
         </div>
         <div>
           <dt class="label">WeChat <small lang="zh-Hans">微信</small></dt>
@@ -51,7 +52,7 @@ const address = new URL(contactPath, Astro.site).href;
       </div>
       <form id="inquiry" method="post" action={'https://formsubmit.co/' + clubEmail}>
         <input type="hidden" name="_url" value={address} />
-        <input type="hidden" name="_subject" value="Hayashi Sake Club inquiry" />
+        <input type="hidden" name="_subject" value={inquirySubject} />
         <input type="text" name="_honey" autocomplete="off" tabindex="-1" hidden />
         <div class="letter-pair">
           <label>Name <small lang="ja">お名前</small>
@@ -68,13 +69,16 @@ const address = new URL(contactPath, Astro.site).href;
           <textarea name="message" rows="4" required maxlength="3000"></textarea>
         </label>
         <div class="letter-send">
-          <p id="delivery-note"><a href="https://formsubmit.co/documentation" target="_blank" rel="noreferrer">FormSubmit</a> forwards your message by email and keeps a copy for 30 days.</p>
-          <button type="submit" aria-describedby="delivery-note"><span>Send message</span> <span aria-hidden="true">→</span></button>
+          <details class="letter-privacy">
+            <summary>Privacy</summary>
+            <p><a href="https://formsubmit.co/documentation" target="_blank" rel="noreferrer">FormSubmit</a> forwards your message by email and keeps a copy for 30 days.</p>
+          </details>
+          <button type="submit"><span>Send message</span> <span aria-hidden="true">→</span></button>
         </div>
       </form>
       <div role="status" aria-live="polite" aria-atomic="true">
         <p class="letter-status" id="inquiry-status" tabindex="-1" hidden>
-          <span></span> <a href={'mailto:' + clubEmail}>{clubEmail}</a>
+          <span></span> <EmailLink />
         </p>
       </div>
       <button type="button" class="link" id="another-inquiry" hidden>Write another message <span aria-hidden="true">→</span></button>

@@ -5,7 +5,7 @@ const subject = get<HTMLInputElement>('#inquiry-subject');
 const send = get<HTMLButtonElement>('#inquiry button[type=submit]');
 const caption = send.querySelector('span')!;
 const notice = get('#inquiry-status');
-const direct = notice.querySelector('a')!;
+const direct = notice.querySelector<HTMLElement>('[data-club-email]')!;
 const another = get<HTMLButtonElement>('#another-inquiry');
 
 const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('label input, textarea');
