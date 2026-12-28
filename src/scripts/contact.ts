@@ -52,7 +52,13 @@ form.onsubmit = async event => {
   send.disabled = true;
   caption.textContent = 'Sending…';
   const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 18000);
+  // The form service can take over a minute to acknowledge a submission.
+  const waiting = window.setTimeout(() => {
+    notice.querySelector('span')!.textContent = 'Still waiting for confirmation. Please keep this page open.';
+    direct.hidden = true;
+    notice.hidden = false;
+  }, 12000);
+  const timeout = window.setTimeout(() => controller.abort(), 105000);
   try {
     const response = await fetch(endpoint, {
       method: 'POST', body: data, credentials: 'omit',
@@ -71,6 +77,7 @@ form.onsubmit = async event => {
   } catch {
     report('I couldn’t confirm delivery. Your message is still here. You can email me at', false);
   } finally {
+    window.clearTimeout(waiting);
     window.clearTimeout(timeout);
     fields.forEach(field => field.readOnly = false);
     send.disabled = false;
