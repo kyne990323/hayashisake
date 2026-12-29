@@ -238,11 +238,13 @@ footer .arrow { transform: rotate(180deg); }
   .hero { padding-block: 60px; }
   .intro p { max-width: 31ch; }
   h1 { font-size: 11.2vw; }
-  .chapter { grid-template-columns: 1fr; gap: 30px; padding-block: 50px; }
-  .copy { max-width: 550px; width: 100%; margin-inline: auto; }
+  .chapter { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 50px; }
+  /* Contact is itself a frame. Only nested copy should fill its column. */
+  .chapter .copy { min-width: 0; width: 100%; max-width: 550px; margin-inline: auto; }
   .label { margin-bottom: 16px; }
   h3 { font-size: clamp(38px, 9vw, 54px); }
   .copy p { font-size: 16px; line-height: 1.6; }
+  .copy .welcome, .byline :lang(ja) { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 }
 @media (max-width: 640px) {
   .hero { padding: 0; }
@@ -265,7 +267,7 @@ footer .arrow { transform: rotate(180deg); }
   .chapter { padding-inline: 0; }
   #sake h3 em { display: block; }
   .byline { flex-direction: column; align-items: start; gap: 4px; }
-  footer { font-size: 19px; }
+  footer { font-size: 19px; flex-wrap: wrap; gap: 8px 16px; padding-block: clamp(20px, 4svh, 38px); }
   .link { gap: 14px; }
 }
 @media (max-width: 365px) {

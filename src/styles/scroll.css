@@ -224,7 +224,7 @@ nav a[aria-current]::after {
 .orbits div + div::after { background: var(--surface); border: 1px solid var(--etch); }
 #contact .panel { grid-template-rows: 1fr auto; }
 #contact .copy { padding: 80px min(3vw, 48px); }
-#contact .copy a[href^="mailto:"] { color: var(--accent); white-space: nowrap; }
+#contact .copy a[href^="mailto:"] { color: var(--accent); display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
 #contact .copy a[href^="mailto:"]:hover { text-decoration: underline; }
 #contact .panel::before {
   content: "林";
@@ -244,10 +244,20 @@ nav a[aria-current]::after {
   .stationery { width: clamp(192px, 28svh, min(63vw, 260px)); grid-row: 1; margin-block: 10px; }
   .drop { height: 15%; top: 19%; }
   .chapter { align-content: center; }
-  #contact .copy { padding-inline: 0; }
+  #contact .copy { padding: clamp(24px, 7svh, 72px) 0; }
+  #contact .copy p:has([data-club-email]) { text-wrap: balance; }
   #contact .panel::before { top: 26%; right: 0; font-size: 70vw; }
 }
-@media (max-height: 520px) and (max-width: 820px) {
+@media (max-width: 640px) and (max-height: 730px) {
+  .chapter { padding-block: 20px; gap: 26px; }
+  .chapter .label { margin-bottom: 12px; }
+  .chapter .copy p, .chapter .copy .link, .ritual { margin-top: 12px; }
+  .stationery { width: clamp(168px, 26svh, 195px); margin-block: 0; }
+}
+@media (max-width: 640px) and (max-height: 600px) {
+  .orbits { width: 22svh; }
+}
+@media (max-height: 520px) and (max-width: 559px) {
   .art:not(.water, .stationery, .still-life) { display: none; }
 }
 
